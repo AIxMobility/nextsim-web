@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NextSIM — Hybrid Traffic Simulation</title>
-<meta name="description" content="NextSIM is a hybrid microscopic–mesoscopic traffic simulator from the KAIST AIxMobility Lab, built on research into dynamic multi-level traffic simulation.">
+<meta name="description" content="NextSIM is a traffic simulator from the KAIST AIxMobility Lab that computes a whole city at the road-segment level together with every vehicle in the areas you choose.">
 <meta name="theme-color" content="#05060f">
 <link rel="canonical" href="https://aixmobility.github.io/nextsim-web/">
 <meta property="og:url" content="https://aixmobility.github.io/nextsim-web/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="NextSIM — Hybrid Traffic Simulation">
-<meta property="og:description" content="NextSIM은 KAIST AIxMobility Lab에서 개발한 하이브리드 교통 시뮬레이터입니다. 도시 전체를 빠르게 계산하면서, 필요한 구간은 차량 한 대 단위로 정밀하게 분석합니다.">
+<meta property="og:description" content="NextSIM은 도시 전체 교통 흐름과 교차로 차량 한 대의 움직임을 함께 계산하는 교통 시뮬레이터입니다. 도로나 신호를 바꾸기 전에 그 효과를 먼저 확인할 수 있습니다.">
 <meta property="og:image" content="https://aixmobility.github.io/nextsim-web/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -38,383 +38,266 @@
         root.setAttribute('lang', lang);
     })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/v2.css">
 </head>
-<body>
+<body class="v2">
 <a class="skip-link" href="#main"><span class="i18n-ko">본문으로 건너뛰기</span><span class="i18n-en">Skip to content</span></a>
 
-<!-- ============================================================ 헤더 (index · features · research 가 같은 헤더를 쓴다)
-     홈에서만 topbar--overlay: 영상 위에서는 바탕 없이, 스크롤하면 다른 페이지와 같은 바탕이 생긴다 -->
-<header class="topbar topbar--overlay" id="top">
-    <div class="topbar__inner wrap">
-        <a class="brand" href="index.html">
-            <img src="assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="107" height="30">
-        </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav">
-            <span class="i18n-ko">메뉴</span><span class="i18n-en">Menu</span>
-        </button>
-        <nav class="sitenav" id="siteNav" aria-label="Site">
-            <a href="modules.html"><span class="i18n-ko">모듈</span><span class="i18n-en">Modules</span></a>
-            <a href="features.html"><span class="i18n-ko">기능</span><span class="i18n-en">Features</span></a>
-            <a href="research.html"><span class="i18n-ko">연구</span><span class="i18n-en">Research</span></a>
-            <a href="index.html#start"><span class="i18n-ko">시작하기</span><span class="i18n-en">Get started</span></a>
-            <a href="docs/index.html"><span class="i18n-ko">사용자 가이드</span><span class="i18n-en">User guide</span></a>
-            <div class="sitenav__end">
-                <div class="lang-switch" role="group" aria-label="Language / 언어">
-                    <button type="button" data-lang="ko" aria-pressed="true">KO</button>
-                    <button type="button" data-lang="en" aria-pressed="false">EN</button>
-                </div>
-                <a class="btn btn--accent btn--sm" href="docs/installation.html"><span class="i18n-ko">설치하기</span><span class="i18n-en">Install</span></a>
-            </div>
-        </nav>
-    </div>
+<!-- ============================================================ 첫 화면: micro 와 meso 의 경계.
+     왼쪽 = micro 구역 교차로 3D (낮 → 빠르게 감기 → 저녁), 오른쪽 = 도로망 전체 2D meso 상태 (위성 사진 위, 18배).
+     둘 다 소리 없는 반복 영상이고, v2.js 가 일시정지 버튼과 동작 줄이기 설정을 맡는다. -->
+<main>
+<section class="hero2">
+<div class="hero2__media" aria-hidden="true">
+<div class="hero2__half"><video data-hero-video src="assets/video/hero-micro.mp4" poster="assets/video/hero-micro.webp" muted loop playsinline preload="auto"></video></div>
+<div class="hero2__half"><video data-hero-video src="assets/video/hero-meso.mp4" poster="assets/video/hero-meso.webp" muted loop playsinline preload="auto"></video></div>
+</div>
+<div class="hero2__shade" aria-hidden="true"></div>
+<div class="hero2__seam" aria-hidden="true"></div>
+
+<!-- ============================================================ 공통 머리글 (모든 페이지에 같은 내용, aria-current 만 다르다) -->
+<header class="sh sh--overlay">
+<div class="sh__in">
+<a class="sh__brand" href="index.html"><img src="assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="100" height="28"></a>
+<button class="sh__menu menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav"><span class="i18n-ko">메뉴</span><span class="i18n-en">Menu</span></button>
+<nav class="sh__nav" id="siteNav" aria-label="Site">
+<a href="platform.html">Platform</a>
+<a href="modules.html">Modules</a>
+<a href="research.html">Research</a>
+<a href="download.html">Download</a>
+<a href="docs/index.html">User Guide</a>
+</nav>
+<div class="sh__end">
+<div class="sh__lang lang-switch" role="group" aria-label="Language / 언어">
+<button type="button" data-lang="ko" aria-pressed="true">KO</button>
+<button type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
+<a class="btn-gold sh__install" href="download.html"><span class="i18n-ko">설치하기</span><span class="i18n-en">Install</span></a>
+</div>
+</div>
 </header>
 
-<main id="main">
+<div class="hero2__labels">
+<div class="side-label side-label--l">
+<p>micro</p>
+<p><span class="i18n-ko">차량 한 대씩, 0.1초마다 계산합니다</span><span class="i18n-en">Every vehicle, every 0.1 s</span></p>
+</div>
+<div class="side-label side-label--r">
+<p>meso</p>
+<p><span class="i18n-ko">도로 구간 단위로, 5초마다 계산합니다</span><span class="i18n-en">By road segment, every 5 s</span></p>
+</div>
+</div>
 
-<!-- ============================================================ 히어로: 홍보 영상 첫 장면(항공 영상 → 시뮬레이션)을 소리 없이 반복해 깔고 소개를 얹는다 -->
-<section class="hero hero--cinema">
-    <div class="hero__stage" aria-hidden="true">
-        <!-- 홍보 영상(NextSIM_brand.mp4) 19.2–21.8초를 1280px로 줄이고 거꾸로 이어 붙인 사본(끊김 없이 반복). 동작 줄이기 설정에서는 site.js 가 멈춘다 -->
-        <video class="hero__loop" src="assets/video/hero-loop.mp4" poster="assets/video/hero-loop-poster.webp" muted loop playsinline autoplay preload="auto"></video>
-    </div>
-    <div class="wrap hero__inner">
-        <div class="hero__copy">
-            <h1 class="hero__logo"><img src="assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="400" height="112"></h1>
-            <p class="hero__tagline">Simulate first,<br>then change the city</p>
-            <p class="hero__lede i18n-ko">NextSIM은 KAIST AIxMobility Lab에서 개발한 하이브리드 교통 시뮬레이터입니다. 하나의 네트워크에 미시(micro) 모형과 중시(meso) 모형을 함께 적용하며, 입력 데이터 편집부터 시뮬레이션 실행과 결과 재생까지 모든 작업을 브라우저에서 진행할 수 있습니다.</p>
-            <p class="hero__lede i18n-en">A hybrid traffic simulator from the KAIST AIxMobility Lab. It runs microscopic and mesoscopic models
-                together in one network, and you edit the inputs, run, and replay the results in the browser.</p>
-            <div class="hero__cta">
-                <a class="btn btn--accent" href="docs/installation.html">
-                    <span class="i18n-ko">설치하기</span><span class="i18n-en">Install NextSIM</span>
-                </a>
-                <a class="btn btn--pill" href="docs/index.html">
-                    <span class="i18n-ko">사용자 가이드</span><span class="i18n-en">Read the guide</span>
-                    <span aria-hidden="true">→</span>
-                </a>
-            </div>
-            <button class="play" type="button" data-open-video="introVideo">
-                <span class="play__dot" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg></span>
-                <span class="i18n-ko">소개 영상 보기</span><span class="i18n-en">Watch the introduction</span>
-                <small>1:28</small>
-            </button>
-        </div>
-    </div>
+<div class="hero2__copy" id="main" tabindex="-1">
+<h1 lang="en">Simulate first, then change the city</h1>
+<p class="i18n-ko">NextSIM은 도시 전체 교통 흐름과 교차로 차량 한 대의 움직임을 함께 계산하는 교통 시뮬레이터입니다. 도로나 신호를 바꾸기 전에 그 효과를 먼저 확인할 수 있습니다.</p>
+<p class="i18n-en">NextSIM is a traffic simulator that computes the traffic flow of a whole city together with the movement of each vehicle at an intersection. You can check the effect of a road or signal change before you make it.</p>
+<button type="button" class="btn-white hero2__play" data-open-video="introVideo">
+<svg aria-hidden="true" width="12" height="14" viewBox="0 0 12 14"><path d="M1 1v12l10-6z" fill="currentColor"></path></svg>
+<span class="i18n-ko">소개 영상 보기</span><span class="i18n-en">Watch the introduction</span>
+<small>1:28</small>
+</button>
+</div>
+
+<div class="hero2__foot">
+<p><span class="i18n-ko">부천 도로망을 한 번 실행한 결과입니다. 왼쪽은 micro 구역의 교차로와 고가도로를 3D로 보여 주며, 빠르게 감는 동안 조명을 낮에서 저녁으로 바꿉니다. 오른쪽은 도로망 전체를 위성 사진 위에 2D로 18배 빠르게 보여 줍니다. meso 도로의 색은 5초마다 계산한 혼잡도로, 초록에서 빨강으로 갈수록 막힙니다. 파란 띠는 micro 구역입니다. 지도 데이터 © OpenStreetMap contributors, 위성 영상 © Esri, Maxar, Earthstar Geographics</span><span class="i18n-en">One run of the Bucheon road network. The left side shows a junction and overpass in the micro area in 3D; while it fast-forwards, the lighting changes from day to evening. The right side shows the whole network in 2D over satellite imagery at 18× speed. Meso road colours show congestion computed every 5 seconds, from green (free) to red (jammed). The blue band is the micro area. Map data © OpenStreetMap contributors, imagery © Esri, Maxar, Earthstar Geographics</span></p>
+<button type="button" class="btn-line" data-hero-toggle aria-pressed="false">일시정지</button>
+</div>
 </section>
 
-<!-- 소개 영상 전체. YouTube 로 옮기면 data-src 를 비우고 data-youtube="영상 ID" 를 넣는다 (site.js 가 플레이어로 바꾼다) -->
+<!-- 소개 영상 전체 (site.js 가 data-src 를 플레이어로 바꾸고, [data-open-video] 가 연다) -->
 <dialog class="video-dialog" id="introVideo" aria-label="NextSIM">
-    <button class="video-dialog__close" type="button" data-close-video>
-        <span class="i18n-ko">닫기</span><span class="i18n-en">Close</span> <span aria-hidden="true">✕</span>
-    </button>
-    <div class="video" data-youtube="" data-src="assets/video/NextSIM_brand.mp4" data-poster="assets/video/NextSIM_brand-poster.webp">
-        <div class="video__placeholder">
-            <img src="assets/logo/favicon.svg" alt="" width="56" height="56">
-            <p><span class="i18n-ko">NextSIM 소개 영상</span><span class="i18n-en">NextSIM introduction video</span></p>
-        </div>
-    </div>
+<button class="video-dialog__close" type="button" data-close-video><span class="i18n-ko">닫기</span><span class="i18n-en">Close</span> <span aria-hidden="true">✕</span></button>
+<div class="video" data-youtube="" data-src="assets/video/NextSIM_brand.mp4" data-poster="assets/video/NextSIM_brand-poster.webp">
+<div class="video__placeholder">
+<img src="assets/logo/favicon.svg" alt="" width="56" height="56">
+<p><span class="i18n-ko">NextSIM 소개 영상</span><span class="i18n-en">NextSIM introduction video</span></p>
+</div>
+</div>
 </dialog>
 
-<!-- ============================================================ 왜 NextSIM -->
-<section class="section" id="why">
-    <div class="wrap">
-        <header class="section__head">
-            <h2 class="display"><span class="i18n-ko">왜 NextSIM인가</span><span class="i18n-en">Why NextSIM</span></h2>
-            <p class="i18n-ko">도시 전체를 차량 단위로 계산하면 시간이 너무 오래 걸리고, 모든 구간을 집계 모형으로 계산하면 교차로 하나에서 일어나는 현상을 파악할 수 없습니다.
-                NextSIM은 두 모형을 한 네트워크 안에서 함께 사용하여 이 문제를 해결합니다.</p>
-            <p class="i18n-en">Simulating a whole city car by car is slow, and simulating it all in aggregate hides what happens at the
-                intersection you care about. NextSIM uses both models together in one network.</p>
-        </header>
-        <div class="scale">
-            <div class="scale__end">
-                <strong>micro</strong>
-                <span class="i18n-ko">차량 한 대, 차로 변경 하나까지 계산합니다.</span>
-                <span class="i18n-en">Every vehicle and every lane change.</span>
-            </div>
-            <div class="scale__bar"><b><span class="i18n-ko">NextSIM은 둘 다</span><span class="i18n-en">NextSIM runs both</span></b></div>
-            <div class="scale__end">
-                <strong>meso</strong>
-                <span class="i18n-ko">도시 전체를 빠르게 계산합니다.</span>
-                <span class="i18n-en">A whole city, fast.</span>
-            </div>
-        </div>
-        <div class="features">
-            <article class="feature">
-                <h3><span class="i18n-ko">정확도와 계산 비용의 균형</span><span class="i18n-en">Accuracy without the full cost</span></h3>
-                <p class="i18n-ko">링크와 시간대마다 micro 모형과 meso 모형 중 하나를 지정할 수 있고, NextCI를 사용하면 시뮬레이션 도중에도 바꿀 수 있습니다. NextSIM 논문에서는 교통 상황에 따라 단계를 동적으로 바꾸는 방식이 meso 모형보다 정확하면서 micro 모형보다 계산 비용이 적다는 결과를 보였습니다.</p>
-                <p class="i18n-en">Set micro or meso per link and per time period, or change it while the simulation runs through NextCI. The NextSIM paper shows that switching levels dynamically with the traffic is more accurate than a mesoscopic model and cheaper than a microscopic one.</p>
-            </article>
-            <article class="feature">
-                <h3><span class="i18n-ko">도로와 대중교통을 하나의 시뮬레이션에서</span><span class="i18n-en">Roads and transit in one simulation</span></h3>
-                <p class="i18n-ko">승용차뿐 아니라 버스·TRT·트램·철도 노선과 승객 수요, 교차로 신호를 함께 계산합니다. 정류장마다 기다리는 승객과 차내 승객의 변화를 지도 위에서 확인할 수 있습니다.</p>
-                <p class="i18n-en">Cars, bus, TRT, tram, and rail lines, passenger demand, and junction signals are simulated together, and waiting and on-board passengers per stop can be followed on the map.</p>
-            </article>
-            <article class="feature">
-                <h3><span class="i18n-ko">연구 실험에 맞춘 인터페이스</span><span class="i18n-en">Built for experiments</span></h3>
-                <p class="i18n-ko">Python에서 시뮬레이션을 한 스텝씩 진행하며 링크·검지기 값을 읽고 모형 단계를 바꿀 수 있습니다. 체크포인트로 같은 시점에서 여러 대안을 반복 실행할 수 있고, 가상 검지기는 현장 관측 자료와 같은 형식으로 값을 기록합니다.</p>
-                <p class="i18n-en">Step the simulation from Python, read link and detector values, and change the model level. Checkpoints let you rerun alternatives from the same moment, and virtual detectors record values in the same form as field data.</p>
-            </article>
-            <article class="feature">
-                <h3><span class="i18n-ko">설치 후 바로 쓰는 브라우저 도구</span><span class="i18n-en">Browser tools, ready after install</span></h3>
-                <p class="i18n-ko">네트워크 편집부터 시뮬레이션 실행과 결과 재생까지 브라우저에서 진행합니다. 국가표준 노드링크나 OpenStreetMap 데이터로 실제 도로망을 바로 불러올 수 있고, Windows에서는 설치 파일 하나로 시작할 수 있습니다.</p>
-                <p class="i18n-en">Edit the network, run the simulation, and replay the result in the browser. Real road networks come straight from Korea's standard node-link data or OpenStreetMap, and on Windows a single installer is all you need.</p>
-            </article>
-        </div>
-        <p class="more"><a class="textlink" href="features.html"><span class="i18n-ko">기능 자세히 보기</span><span class="i18n-en">See all features</span> →</a></p>
-    </div>
-</section>
-
-<!-- ============================================================ 작업 흐름: 왼쪽 단계를 스크롤하면 오른쪽에 고정된 화면이 바뀐다.
-     그림은 앱 화면을 1920×1080으로 캡처해 16:9 그대로 쓴다 (1 토론토 OSM, 2·3 부천 편집, 4–6 부천 결과 재생). 좁은 화면에서는 단계마다 그림을 바로 아래에 둔다 -->
-<section class="section" id="workflow">
-    <div class="wrap">
-        <header class="section__head">
-            <h2 class="display"><span class="i18n-ko">도로망을 불러오는 데서 결과 분석까지</span><span class="i18n-en">From road network to results</span></h2>
-            <p class="i18n-ko">모든 단계를 같은 브라우저 화면에서 진행합니다.</p>
-            <p class="i18n-en">Every step happens in the same browser window.</p>
-        </header>
-        <div class="story">
-            <ol class="story__steps">
-                <li class="story__step is-active" data-step="0">
-                    <span class="story__no" aria-hidden="true"></span>
-                    <h3><span class="i18n-ko">도로망 불러오기</span><span class="i18n-en">Import the road network</span></h3>
-                    <p class="i18n-ko">국가표준 노드링크나 OpenStreetMap 데이터를 불러오면 차로와 회전, 신호 계획이 만들어집니다. 그 뒤 차로 단위로 다듬을 수 있습니다.</p>
-                    <p class="i18n-en">Load Korea's standard node-link data or OpenStreetMap, and lanes, turns and a signal plan are generated. Then refine them lane by lane.</p>
-                    <figure class="story__shot"><img src="assets/img/workflow/step-1.webp" alt="" width="1600" height="900" loading="lazy">
-                        <figcaption><span class="i18n-ko">OpenStreetMap에서 불러온 토론토 도심 도로망</span><span class="i18n-en">Downtown Toronto, imported from OpenStreetMap</span></figcaption></figure>
-                </li>
-                <li class="story__step" data-step="1">
-                    <span class="story__no" aria-hidden="true"></span>
-                    <h3><span class="i18n-ko">수요와 대중교통 입력</span><span class="i18n-en">Add demand and transit</span></h3>
-                    <p class="i18n-ko">기종점 통행량과 버스·트램·철도 노선, 정류장, 시간표를 입력합니다.</p>
-                    <p class="i18n-en">Enter origin–destination demand and bus, tram and rail lines with their stops and timetables.</p>
-                    <figure class="story__shot"><img src="assets/img/workflow/step-2.webp" alt="" width="1600" height="900" loading="lazy">
-                        <figcaption><span class="i18n-ko">기종점 통행량 편집 화면</span><span class="i18n-en">Editing the OD matrix</span></figcaption></figure>
-                </li>
-                <li class="story__step" data-step="2">
-                    <span class="story__no" aria-hidden="true"></span>
-                    <h3><span class="i18n-ko">계산 단계 지정</span><span class="i18n-en">Choose the simulation level</span></h3>
-                    <p class="i18n-ko">자세히 볼 교차로 주변은 micro, 나머지는 meso로 지정합니다. 링크와 시간대마다 따로 정할 수 있습니다.</p>
-                    <p class="i18n-en">Set micro around the junctions you want to study and meso everywhere else, per link and per time period.</p>
-                    <figure class="story__shot"><img src="assets/img/workflow/step-3.webp" alt="" width="1600" height="900" loading="lazy">
-                        <figcaption><span class="i18n-ko">링크별 시뮬레이션 단계 지정</span><span class="i18n-en">Simulation level per link</span></figcaption></figure>
-                </li>
-                <li class="story__step" data-step="3">
-                    <span class="story__no" aria-hidden="true"></span>
-                    <h3><span class="i18n-ko">실행과 재생</span><span class="i18n-en">Run and replay</span></h3>
-                    <p class="i18n-ko">시뮬레이션을 실행하면 결과가 바로 지도 위에 재생됩니다. micro 구간과 meso 구간이 한 번의 실행 안에서 함께 움직입니다.</p>
-                    <p class="i18n-en">Run the simulation and replay the result on the map. Micro and meso links move together in a single run.</p>
-                    <figure class="story__shot"><img src="assets/img/workflow/step-4.webp" alt="" width="1600" height="900" loading="lazy">
-                        <figcaption><span class="i18n-ko">micro와 meso가 함께 실행된 결과 재생</span><span class="i18n-en">Replaying a run with micro and meso links</span></figcaption></figure>
-                </li>
-                <li class="story__step" data-step="4">
-                    <span class="story__no" aria-hidden="true"></span>
-                    <h3><span class="i18n-ko">차량 한 대까지 추적</span><span class="i18n-en">Follow a single vehicle</span></h3>
-                    <p class="i18n-ko">micro 구간에서는 차량 한 대를 골라 경로와 속도, 차로 변경을 따라갈 수 있습니다.</p>
-                    <p class="i18n-en">On micro links, pick any vehicle and follow its route, speed and lane changes.</p>
-                    <figure class="story__shot"><img src="assets/img/workflow/step-5.webp" alt="" width="1600" height="900" loading="lazy">
-                        <figcaption><span class="i18n-ko">선택한 차량의 경로와 정보</span><span class="i18n-en">A selected vehicle's route and details</span></figcaption></figure>
-                </li>
-                <li class="story__step" data-step="5">
-                    <span class="story__no" aria-hidden="true"></span>
-                    <h3><span class="i18n-ko">현장 자료처럼 측정</span><span class="i18n-en">Measure it like the field</span></h3>
-                    <p class="i18n-ko">가상 검지기가 현장 관측 자료와 같은 형식으로 교통량과 속도를 기록합니다. 결과를 관측 자료와 바로 비교할 수 있습니다.</p>
-                    <p class="i18n-en">Virtual detectors record volume and speed in the same form as field data, so results line up with observations.</p>
-                    <figure class="story__shot"><img src="assets/img/workflow/step-6.webp" alt="" width="1600" height="900" loading="lazy">
-                        <figcaption><span class="i18n-ko">가상 검지기 측정값</span><span class="i18n-en">Virtual detector readings</span></figcaption></figure>
-                </li>
-            </ol>
-            <!-- 넓은 화면에서만 보이는 고정 화면: 위 진행선, 16:9 앱 화면, 아래 그 화면에 나온 수치.
-                 site.js 가 지금 단계의 그림 · 수치 띠 · 설명을 켜고 숫자와 막대를 움직인다 -->
-            <div class="story__screen" aria-hidden="true">
-                <div class="story__sticky">
-                    <div class="story__flow"><div class="story__line"></div><div class="story__fill"></div>
-                        <div class="story__node"><span><span class="i18n-ko">도로망</span><span class="i18n-en">Network</span></span><i></i></div>
-                        <div class="story__node"><span><span class="i18n-ko">수요</span><span class="i18n-en">Demand</span></span><i></i></div>
-                        <div class="story__node"><span><span class="i18n-ko">계산 단계</span><span class="i18n-en">Level</span></span><i></i></div>
-                        <div class="story__node"><span><span class="i18n-ko">실행</span><span class="i18n-en">Run</span></span><i></i></div>
-                        <div class="story__node"><span><span class="i18n-ko">추적</span><span class="i18n-en">Follow</span></span><i></i></div>
-                        <div class="story__node"><span><span class="i18n-ko">측정</span><span class="i18n-en">Measure</span></span><i></i></div>
-                    </div>
-                    <div class="story__frame">
-                        <img class="is-on" src="assets/img/workflow/step-1.webp" alt="" width="1600" height="900">
-                        <img src="assets/img/workflow/step-2.webp" alt="" width="1600" height="900" loading="lazy">
-                        <img src="assets/img/workflow/step-3.webp" alt="" width="1600" height="900" loading="lazy">
-                        <img src="assets/img/workflow/step-4.webp" alt="" width="1600" height="900" loading="lazy">
-                        <img src="assets/img/workflow/step-5.webp" alt="" width="1600" height="900" loading="lazy">
-                        <img src="assets/img/workflow/step-6.webp" alt="" width="1600" height="900" loading="lazy">
-                    </div>
-                    <div class="story__data">
-                        <div class="story__panel is-on"><div class="story__dhead"><span><span class="i18n-ko">도로망 변환</span><span class="i18n-en">Network import</span></span><b>OpenStreetMap → network.xml</b></div><div class="story__nums"><div class="story__num"><strong data-count="1133">1,133</strong><span><span class="i18n-ko">노드</span><span class="i18n-en">nodes</span></span></div><div class="story__num"><strong data-count="2118">2,118</strong><span><span class="i18n-ko">링크</span><span class="i18n-en">links</span></span></div><div class="story__num"><strong><span class="i18n-ko">자동</span><span class="i18n-en">Auto</span></strong><span><span class="i18n-ko">차로 · 회전 · 신호 생성</span><span class="i18n-en">lanes, turns, signals</span></span></div></div><div class="story__bar"><i data-w="100" style="background: var(--blueprint)"></i></div></div>
-                        <div class="story__panel"><div class="story__dhead"><span><span class="i18n-ko">OD 행렬 · 시간대별</span><span class="i18n-en">OD matrices by time slice</span></span><b><span class="i18n-ko">행렬 #1 · 00:15부터 15분</span><span class="i18n-en">Matrix #1 · 15 min from 00:15</span></b></div><div class="story__nums"><div class="story__num"><strong data-count="4">4</strong><span><span class="i18n-ko">행렬</span><span class="i18n-en">matrices</span></span></div><div class="story__num"><strong data-count="22">22</strong><span><span class="i18n-ko">출발지</span><span class="i18n-en">origins</span></span></div><div class="story__num"><strong data-count="30770">30,770</strong><span><span class="i18n-ko">총 통행량</span><span class="i18n-en">total trips</span></span></div><div class="story__num"><strong>NV · AV</strong><span><span class="i18n-ko">차종별 행렬</span><span class="i18n-en">per vehicle type</span></span></div></div><div><div class="story__ruler"><i class="is-on" style="--k: 0"></i><i class="is-on" style="--k: 1"></i><i style="--k: 2"></i><i style="--k: 3"></i><i style="--k: 4"></i><i style="--k: 5"></i><i style="--k: 6"></i><i style="--k: 7"></i></div><div class="story__ticks"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span><span>01:15</span><span>01:30</span><span>01:45</span></div></div></div>
-                        <div class="story__panel"><div class="story__dhead"><span><span class="i18n-ko">링크 330개의 계산 단계</span><span class="i18n-en">Simulation level of 330 links</span></span><b><span class="i18n-ko">기간 #1 · 0초부터</span><span class="i18n-en">Period #1 · from 0 s</span></b></div><div class="story__nums"><div class="story__num"><strong data-count="86" style="color: var(--micro)">86</strong><span><span class="i18n-ko">micro 링크 · 차량 단위</span><span class="i18n-en">micro links · per vehicle</span></span></div><div class="story__num"><strong data-count="244" style="color: var(--meso)">244</strong><span><span class="i18n-ko">meso 링크 · 흐름 단위</span><span class="i18n-en">meso links · per flow</span></span></div></div><div class="story__bar"><i data-w="26.1" style="background: var(--micro)"></i><i data-w="73.9" style="background: var(--meso)"></i></div></div>
-                        <div class="story__panel"><div class="story__dhead"><span><span class="i18n-ko">결과 재생</span><span class="i18n-en">Replay</span></span><b><span class="story__clock">08:30:00</span></b></div><div class="story__play"><div class="story__track"><div class="story__done"></div><div class="story__head"></div></div><div class="story__scale"><span>08:00</span><span>08:30</span><span>09:00</span></div></div><div class="story__legend"><span><i style="background: var(--ci-1)"></i><span class="i18n-ko">원활</span><span class="i18n-en">Free flow</span> <em>CI 0</em></span><span><i style="background: var(--ci-2)"></i><span class="i18n-ko">약간</span><span class="i18n-en">Light</span> <em>0.25</em></span><span><i style="background: var(--ci-3)"></i><span class="i18n-ko">보통</span><span class="i18n-en">Moderate</span> <em>0.50</em></span><span><i style="background: var(--ci-4)"></i><span class="i18n-ko">지체</span><span class="i18n-en">Heavy</span> <em>0.75</em></span><span><i style="background: var(--ci-5)"></i><span class="i18n-ko">정체</span><span class="i18n-en">Congested</span> <em>1.00</em></span></div></div>
-                        <div class="story__panel"><div class="story__dhead"><span><span class="i18n-ko">차량 V 2641</span><span class="i18n-en">Vehicle V 2641</span></span><b>11000430 → 11000432</b></div><div class="story__cells"><div style="--k: 0"><strong>4.85<small>m</small></strong><span><span class="i18n-ko">길이</span><span class="i18n-en">Length</span></span></div><div style="--k: 1"><strong>54.8<small>km/h</small></strong><span><span class="i18n-ko">최고 속도</span><span class="i18n-en">Max speed</span></span></div><div style="--k: 2"><strong>3.13<small>m/s²</small></strong><span><span class="i18n-ko">최대 가속</span><span class="i18n-en">Max accel.</span></span></div><div style="--k: 3"><strong>3.71<small>m/s²</small></strong><span><span class="i18n-ko">최대 감속</span><span class="i18n-en">Max decel.</span></span></div><div style="--k: 4"><strong>3.26<small>m</small></strong><span><span class="i18n-ko">정지 간격</span><span class="i18n-en">Jam gap</span></span></div><div style="--k: 5"><strong>2.01<small>s</small></strong><span><span class="i18n-ko">반응 시간</span><span class="i18n-en">Reaction time</span></span></div></div></div>
-                        <div class="story__panel"><div class="story__dhead"><span><span class="i18n-ko">검지기 e1_1_l2 · 링크 20001498 · 차로 2 · 129 m</span><span class="i18n-en">Detector e1_1_l2 · link 20001498 · lane 2 · 129 m</span></span><b><span class="i18n-ko">5분 집계</span><span class="i18n-en">5-min bins</span></b></div><div class="story__chart"><svg viewBox="0 0 400 92" preserveAspectRatio="none"><line x1="0" y1="91" x2="400" y2="91" stroke="var(--edge-strong)" vector-effect="non-scaling-stroke"/><line x1="0" y1="28.5" x2="400" y2="28.5" stroke="var(--edge)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/><path d="M0 85.1 H33.3 V55.6 H66.7 V45.7 H100.0 V40.8 H133.3 V45.7 H166.7 V26.0 H200.0 V31.0 H233.3 V31.0 H266.7 V35.9 H300.0 V26.0 H333.3 V55.6 H366.7 V16.2 H400" fill="none" stroke="var(--blueprint)" stroke-width="2" vector-effect="non-scaling-stroke" pathLength="1"/></svg><div class="story__nums story__nums--grid"><div class="story__num"><strong data-count="119">119</strong><span><span class="i18n-ko">통과 차량</span><span class="i18n-en">vehicles passed</span></span></div><div class="story__num"><strong>49.0<small>km/h</small></strong><span><span class="i18n-ko">평균 속도</span><span class="i18n-en">mean speed</span></span></div><div class="story__num"><strong>119.0<small>veh/h</small></strong><span><span class="i18n-ko">평균 교통량</span><span class="i18n-en">mean flow</span></span></div><div class="story__num"><strong>420.0<small>veh/h</small></strong><span><span class="i18n-ko">최대 교통량</span><span class="i18n-en">peak flow</span></span></div></div></div></div>
-                    </div>
-                    <p class="story__caption"></p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================================ 모듈 -->
-<section class="section" id="modules">
-    <div class="wrap">
-        <header class="section__head">
-            <h2 class="display"><span class="i18n-ko">NextSIM 모듈</span><span class="i18n-en">NextSIM modules</span></h2>
-            <p class="i18n-ko">시뮬레이션 결과를 더 깊이 활용할 수 있도록, 목적에 맞는 모듈을 함께 제공합니다.</p>
-<p class="i18n-en">Modules for specific jobs, built on the same simulation.</p>
-        </header>
-<div class="mods">
-    <article class="mod">
-        <h3 class="mod__name"><a href="nextdta.html">NextDTA</a></h3>
-        <div class="mod__body">
-            <p class="mod__lead"><span class="i18n-ko">차량이 어떤 길을 고를지, 시뮬레이션으로 찾아냅니다.</span><span class="i18n-en">Find out which roads traffic will take, by simulation.</span></p>
-            <p class="i18n-ko">기점과 종점 사이의 경로 선택 비율을 시뮬레이션을 반복하며 구하는 동적 통행 배정 모듈입니다.</p>
-            <p class="i18n-en">Dynamic traffic assignment: route shares between origins and destinations, found by repeated simulation.</p>
-            <a class="textlink" href="nextdta.html"><span class="i18n-ko">자세히 보기</span><span class="i18n-en">Learn more</span> →</a>
-        </div>
-        <a class="mod__shot" href="nextdta.html" tabindex="-1" aria-hidden="true"><img src="assets/img/modules/dta-routes.webp" alt="" loading="lazy"></a>
-    </article>
-    <article class="mod">
-        <h3 class="mod__name"><a href="nextassess.html">NextAssess</a></h3>
-        <div class="mod__body">
-            <p class="mod__lead"><span class="i18n-ko">시뮬레이션 결과를 영향평가 지표로 바꿔 보여 줍니다.</span><span class="i18n-en">Turn simulation results into impact indicators.</span></p>
-            <p class="i18n-ko">대중교통 서비스, 도로 서비스 수준(LoS), 도로 안전성을 시뮬레이션 결과로 평가하고 지도와 표로 보여 줍니다.</p>
-            <p class="i18n-en">Assesses transit service, road level of service and road safety from a simulation and shows them on the map and in tables.</p>
-            <a class="textlink" href="nextassess.html"><span class="i18n-ko">자세히 보기</span><span class="i18n-en">Learn more</span> →</a>
-        </div>
-        <a class="mod__shot" href="nextassess.html" tabindex="-1" aria-hidden="true"><img src="assets/img/modules/impact-los.webp" alt="" loading="lazy"></a>
-    </article>
-    <article class="mod">
-        <h3 class="mod__name"><a href="scenariolab.html">ScenarioLab</a><span class="mod__state"><span class="i18n-ko">개발 중</span><span class="i18n-en">In development</span></span></h3>
-        <div class="mod__body">
-            <p class="mod__lead"><span class="i18n-ko">새 교통 기능을 코딩 없이 설정하고 실험합니다.</span><span class="i18n-en">Configure and test traffic features without writing code.</span></p>
-            <p class="i18n-ko">V2X, 주행 안내(Guidance), 제어권 전환(TOR) 같은 기능을 파라미터만 바꿔 가며 실험하고 비교하는 시나리오 실험 환경입니다.</p>
-            <p class="i18n-en">A scenario lab for trying features such as V2X, guidance and take-over requests by changing their parameters and comparing the runs.</p>
-            <a class="textlink" href="scenariolab.html"><span class="i18n-ko">자세히 보기</span><span class="i18n-en">Learn more</span> →</a>
-        </div>
-    </article>
-    <article class="mod">
-        <h3 class="mod__name"><a href="nextsignal.html">NextSignal</a><span class="mod__state"><span class="i18n-ko">준비 중</span><span class="i18n-en">Coming soon</span></span></h3>
-        <div class="mod__body">
-            <p class="mod__lead"><span class="i18n-ko">교차로 신호를 평가하고 최적화합니다.</span><span class="i18n-en">Evaluate and optimise junction signals.</span></p>
-            <a class="textlink" href="nextsignal.html"><span class="i18n-ko">자세히 보기</span><span class="i18n-en">Learn more</span> →</a>
-        </div>
-    </article>
-    <article class="mod">
-        <h3 class="mod__name"><a href="nextdrt.html">NextDRT</a><span class="mod__state"><span class="i18n-ko">준비 중</span><span class="i18n-en">Coming soon</span></span></h3>
-        <div class="mod__body">
-            <p class="mod__lead"><span class="i18n-ko">수요응답형 교통(DRT) 운영을 설계하고 평가합니다.</span><span class="i18n-en">Design and evaluate demand-responsive transit.</span></p>
-            <a class="textlink" href="nextdrt.html"><span class="i18n-ko">자세히 보기</span><span class="i18n-en">Learn more</span> →</a>
-        </div>
-    </article>
+<!-- ============================================================ 1. 도시 교통은 이어져 있다 -->
+<section class="story story--first">
+<div class="wrap2">
+<div class="story__split">
+<h2 class="story__h2"><span class="i18n-ko">도시의 도로는 모두 이어져 있습니다</span><span class="i18n-en">Every road in a city is connected</span></h2>
+<p class="story__p i18n-ko">교차로 한 곳의 신호 시간을 바꾸면 그 앞의 대기 행렬은 줄어들지만, 다음 교차로에 차량이 더 몰릴 수 있습니다. 공사로 차로 하나를 막으면 몇 블록 떨어진 도로의 통행 시간까지 달라집니다. 한 지점에서 생긴 변화는 이어진 도로를 따라 주변으로 퍼집니다.</p>
+<p class="story__p i18n-en">Changing the signal timing at one intersection shortens the queue in front of it, but more vehicles may then pile up at the next one. Closing a lane for construction changes travel times on roads several blocks away. A change at one point spreads outward along the connected roads.</p>
 </div>
-    </div>
+<figure class="story__fig">
+<img src="assets/img/story-closure.webp" width="1920" height="960" loading="lazy" alt="공사로 차로 하나를 막은 시뮬레이션 장면. 막힌 차로 앞에서 차량이 옆 차로로 옮겨 간다.">
+<figcaption><span class="i18n-ko">공사로 차로를 막은 장면입니다. 막힌 차로로 오던 차량이 옆 차로로 옮겨 가고, 그 뒤로 대기 행렬이 생깁니다.</span><span class="i18n-en">A lane closed for construction. Vehicles heading for the closed lane move to the next lane, and a queue forms behind them.</span></figcaption>
+</figure>
+</div>
 </section>
 
-<!-- ============================================================ 연구 -->
-<section class="section" id="research">
-    <div class="wrap">
-        <div class="paper-teaser paper-teaser--home">
-            <div>
-                <h2 class="display"><span class="i18n-ko">연구에서 출발한 시뮬레이터</span><span class="i18n-en">Built on published research</span></h2>
-                <p class="i18n-ko">NextSIM은 micro 모형과 meso 모형을 하나의 프레임워크로 묶고, 도로 구간마다 교통 상황에 따라 계산 단계를 바꾸는
-                    동적 다단계 교통 시뮬레이션 연구를 바탕으로 개발되었습니다. 이 연구는 IEEE Transactions on Intelligent Transportation Systems에 게재되었습니다.</p>
-                <p class="i18n-en">NextSIM grew out of research on dynamic multi-level traffic simulation, which joins microscopic and
-                    mesoscopic models in one framework and changes the level of each road segment as traffic changes. The work is
-                    published in IEEE Transactions on Intelligent Transportation Systems.</p>
-                <p class="more">
-                    <a class="textlink" href="research.html"><span class="i18n-ko">연구 소개 보기</span><span class="i18n-en">About the research</span> →</a>
-                    <a class="textlink" href="research.html#cite"><span class="i18n-ko">인용 정보</span><span class="i18n-en">How to cite</span> →</a>
-                </p>
-            </div>
-            <blockquote class="paper-card paper-card--quote">
-                <p class="paper-card__journal">IEEE Transactions on Intelligent Transportation Systems · 2026</p>
-                <p class="paper-card__title">NextSim: Multi-Level Traffic Simulation for Urban Networks Using Dynamic Level Assignment</p>
-                <p class="paper-card__authors">Yeeun Kim, Seongjin Choi, Sujae Jeon, Hwasoo Yeo</p>
-            </blockquote>
-        </div>
-    </div>
+<!-- ============================================================ 2. 그래서 먼저 시험한다 -->
+<section class="story">
+<div class="wrap2">
+<p class="story__statement"><span class="i18n-ko">교통 시뮬레이션은 도로를 바꾸기 전에 그 결과를 컴퓨터 안에서 먼저 확인하는 방법입니다.</span><span class="i18n-en">Traffic simulation lets you see the outcome of a road change on a computer before you build it.</span></p>
+<p class="story__p i18n-ko" style="margin-top: 32px; max-width: 36em">도로를 넓히거나 신호 체계를 바꾸는 일에는 큰 비용과 오랜 시간이 들고, 한 번 바꾼 도로는 되돌리기 어렵습니다. 여러 대안을 미리 실행해 보고 결과를 비교하면, 실제 도로에는 그중 가장 나은 안을 적용할 수 있습니다.</p>
+<p class="story__p i18n-en" style="margin-top: 32px; max-width: 36em">Widening a road or changing a signal plan costs a lot of money and time, and a road is hard to change back once it is rebuilt. Running several alternatives in advance and comparing the results lets you apply the best one to the real road.</p>
+</div>
+</section>
+
+<!-- ============================================================ 3. 자세함과 범위 -->
+<section class="story">
+<div class="wrap2">
+<h2 class="story__h2" style="max-width: 18em"><span class="i18n-ko">자세히 볼수록 넓게 보기 어렵습니다</span><span class="i18n-en">The more detail you want, the less area you can cover</span></h2>
+<div class="pair">
+<div>
+<p class="pair__name"><span class="mark mark--micro" aria-hidden="true"></span><span class="i18n-ko">미시 시뮬레이션</span><span class="i18n-en">Microscopic simulation</span></p>
+<p class="i18n-ko">차량 한 대 한 대의 위치와 속도를 아주 짧은 간격으로 계산합니다. 차로 변경과 신호 대기까지 볼 수 있지만, 도시 전체를 계산하기에는 시간이 너무 많이 걸립니다.</p>
+<p class="i18n-en">Computes the position and speed of every vehicle at very short intervals. You can see lane changes and signal queues, but computing a whole city takes far too long.</p>
+</div>
+<div>
+<p class="pair__name"><span class="mark mark--meso" aria-hidden="true"></span><span class="i18n-ko">중간 수준 시뮬레이션</span><span class="i18n-en">Mesoscopic simulation</span></p>
+<p class="i18n-ko">도로를 짧은 구간으로 나누고 구간마다 차량 대수를 계산합니다. 도시 전체를 빠르게 계산할 수 있지만, 교차로에서 차량 한 대가 어떻게 움직이는지는 보여 주지 못합니다.</p>
+<p class="i18n-en">Divides roads into short segments and computes the number of vehicles in each. It covers a whole city quickly, but it cannot show how a single vehicle moves through an intersection.</p>
+</div>
+</div>
+<p class="story__p i18n-ko" style="margin-top: 40px; max-width: 36em">그래서 보통은 분석할 때마다 자세함과 범위 가운데 하나를 골라야 합니다.</p>
+<p class="story__p i18n-en" style="margin-top: 40px; max-width: 36em">So each analysis usually has to choose between detail and coverage.</p>
+</div>
+</section>
+
+<!-- ============================================================ 4. NextSIM 은 둘을 함께 (토론토 실제 실행) -->
+<section class="story">
+<div class="wrap2">
+<div class="story__split">
+<h2 class="story__h2"><span class="i18n-ko">NextSIM은 한 도시 안에서 둘을 함께 계산합니다</span><span class="i18n-en">NextSIM computes both in one city</span></h2>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px">
+<p class="story__p i18n-ko">자세히 봐야 하는 구역만 micro로 계산하고, 나머지 도시는 meso로 계산합니다. 두 구역은 하나의 네트워크로 이어져 있어서, 차량은 경계를 지나 다음 도로로 그대로 이어서 움직입니다. 도시 전체 교통 흐름을 유지하면서 필요한 곳만 차량 단위로 자세히 볼 수 있습니다.</p>
+<p class="story__p i18n-en">Only the area you need to see in detail runs as micro, and the rest of the city runs as meso. The two areas form one network, so vehicles cross the boundary and carry on to the next road. You keep the traffic flow of the whole city and see vehicle-level detail only where you need it.</p>
+<p class="t15 i18n-ko" style="max-width: 34em">이 계산 방법은 2026년 <a href="research.html" class="text-link" lang="en">IEEE Transactions on Intelligent Transportation Systems</a>에 논문으로 실렸습니다.</p>
+<p class="t15 i18n-en" style="max-width: 34em">The method was published in <a href="research.html" class="text-link">IEEE Transactions on Intelligent Transportation Systems</a> in 2026.</p>
+</div>
+</div>
+<figure class="run-fig">
+<div class="run-fig__stage">
+<canvas data-run="assets/data/toronto-0802.json" aria-hidden="true"></canvas>
+<div class="run-fig__vignette" aria-hidden="true"></div>
+</div>
+<figcaption>
+<div class="run-fig__text">
+<span class="i18n-ko">OpenStreetMap에서 불러온 토론토 도심 도로망에서 가운데 구역(약 950 × 640 m)만 micro로 지정해 실행한 결과입니다. 오전 8시 2분부터 60초 동안을 반복해 보여 줍니다.</span>
+<span class="i18n-en">A run of the downtown Toronto network imported from OpenStreetMap, with only the central area (about 950 × 640 m) set to micro. It loops the 60 seconds from 8:02 a.m.</span>
+<span class="run-fig__legend">
+<span><span class="mark mark--sm mark--micro" aria-hidden="true"></span><b>micro</b> <span class="i18n-ko">차량 한 대씩, 0.1초마다</span><span class="i18n-en">each vehicle, every 0.1 s</span></span>
+<span><span class="mark mark--sm mark--meso" aria-hidden="true"></span><b>meso</b> <span class="i18n-ko">도로 구간 단위, 5초마다. 진할수록 차량이 많습니다</span><span class="i18n-en">by road segment, every 5 s; darker means more vehicles</span></span>
+</span>
+</div>
+<div class="run-fig__ctrl">
+<span class="run-fig__clock" data-run-clock>08:02:00</span>
+<span><span class="i18n-ko">micro 구역 차량</span><span class="i18n-en">Vehicles in the micro area</span> <b data-run-count>0</b><span class="i18n-ko">대</span></span>
+<button type="button" class="btn-line" data-run-toggle aria-pressed="false">일시정지</button>
+</div>
+</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- ============================================================ 5. 바꾸기 전에 답할 수 있는 질문 -->
+<section class="story">
+<div class="wrap2 qs-wrap">
+<div class="qs-head">
+<h2 class="story__h2"><span class="i18n-ko">바꾸기 전에 이런 질문에 답할 수 있습니다</span><span class="i18n-en">Questions you can answer before making a change</span></h2>
+</div>
+<ul class="qs">
+<li>
+<p><span class="i18n-ko">이 교차로의 신호 시간을 바꾸면 주변 도로는 어떻게 달라질까요?</span><span class="i18n-en">If we change the signal timing at this intersection, how will the nearby roads change?</span></p>
+<p><span class="i18n-ko">신호 계획을 바꿔 실행하고, 링크마다 속도와 대기 행렬을 바꾸기 전 결과와 비교합니다.</span><span class="i18n-en">Run the new signal plan and compare the speed and queues on each link with the results before the change.</span></p>
+</li>
+<li>
+<p><span class="i18n-ko">공사로 차로 하나를 막으면 정체는 어디까지 이어질까요?</span><span class="i18n-en">If construction closes a lane, how far will the congestion reach?</span></p>
+<p><span class="i18n-ko">막을 차로를 정해 실행하고, 정체가 퍼지는 범위를 지도에서 확인합니다.</span><span class="i18n-en">Choose the lane to close, run the simulation, and see on the map how far the congestion spreads.</span></p>
+</li>
+<li>
+<p><span class="i18n-ko">버스 노선을 바꾸거나 트램을 새로 놓으면 도로는 어떻게 달라질까요?</span><span class="i18n-en">If we change a bus route or add a tram line, how will the roads change?</span></p>
+<p><span class="i18n-ko">승용차와 버스, TRT, 트램, 철도를 한 네트워크에서 함께 계산합니다.</span><span class="i18n-en">Cars, buses, TRT, trams and rail are computed together in one network.</span></p>
+</li>
+<li>
+<p><span class="i18n-ko">길이 막히면 운전자들은 어떤 길로 돌아갈까요?</span><span class="i18n-en">When a road is blocked, which routes will drivers take instead?</span></p>
+<p><span class="i18n-ko">경로 선택이 안정될 때까지 시뮬레이션을 반복해, 차량마다 고르는 길을 찾습니다.</span><span class="i18n-en">The simulation is repeated until route choices settle, to find the route each vehicle takes.</span></p>
+</li>
+<li>
+<p><span class="i18n-ko">새 건물이나 시설이 들어서면 주변 교통이 감당할 수 있을까요?</span><span class="i18n-en">Can the surrounding traffic handle a new building or facility?</span></p>
+<p><span class="i18n-ko">시뮬레이션 결과로 도로 서비스 수준과 대중교통 서비스, 도로 안전성을 평가합니다.</span><span class="i18n-en">The simulation results are used to assess road level of service, transit service and road safety.</span></p>
+</li>
+</ul>
+</div>
+</section>
+
+<!-- ============================================================ 6. 기관과 개인 사용자 -->
+<section class="story">
+<div class="wrap2">
+<h2 class="story__h2" style="max-width: 18em"><span class="i18n-ko">기관도, 개인도 같은 도구로 시작합니다</span><span class="i18n-en">Agencies and individuals start with the same tool</span></h2>
+<div class="pair">
+<div>
+<h3><span class="i18n-ko">기관</span><span class="i18n-en">Agencies</span></h3>
+<p class="i18n-ko">지자체와 공공기관, 교통 컨설팅 회사는 교통 계획과 영향평가에서 여러 대안을 실제 도로에 적용하기 전에 비교할 수 있습니다. 도로망은 OpenStreetMap에서 불러오고, 편집과 실행, 결과 분석까지 브라우저 화면 하나에서 진행합니다.</p>
+<p class="i18n-en">Local governments, public agencies and traffic consultancies can compare alternatives in traffic plans and impact assessments before applying them to real roads. Road networks are imported from OpenStreetMap, and editing, running and analysing results all happen in one browser window.</p>
+</div>
+<div>
+<h3><span class="i18n-ko">개인 사용자</span><span class="i18n-en">Individuals</span></h3>
+<p class="i18n-ko">연구자와 학생, 엔지니어는 자신의 컴퓨터에 설치해 바로 써 볼 수 있습니다. 소스를 받아 빌드하면 Python에서 시뮬레이션을 한 단계씩 제어하며 자신의 모델을 연결할 수도 있습니다.</p>
+<p class="i18n-en">Researchers, students and engineers can install it on their own computer and try it right away. If you build from source, you can also control the simulation step by step from Python and connect your own models.</p>
+</div>
+</div>
+</div>
 </section>
 
 <!-- ============================================================ 시작하기 -->
-<section class="section" id="start">
-    <div class="wrap start">
-        <div class="start__dl">
-            <h2 class="display"><span class="i18n-ko">시작하기</span><span class="i18n-en">Get started</span></h2>
-            <p class="i18n-ko">Windows 10/11 64비트에서는 설치 파일 하나로 바로 시작할 수 있습니다. Linux·WSL용 배포판, Docker, 소스 빌드 방법은 설치 가이드에서 안내합니다.</p>
-            <p class="i18n-en">On 64-bit Windows 10 and 11, a single installer gets you started. The installation guide covers the
-                Linux and WSL package, Docker, and building from source.</p>
-            <div class="hero__cta hero__cta--start">
-                <a class="btn btn--accent" href="https://github.com/AIxMobility/nextsim-web/releases/latest" target="_blank" rel="noopener"><span class="i18n-ko">Windows 설치 파일 받기</span><span class="i18n-en">Download for Windows</span></a>
-                <a class="btn btn--pill" href="docs/installation.html"><span class="i18n-ko">다른 설치 방법</span><span class="i18n-en">Other ways to install</span> <span aria-hidden="true">→</span></a>
-            </div>
-            <p class="req-note i18n-ko"><strong>AVX2를 지원하는 x86-64 CPU</strong>가 필요합니다. 2013년 이후 출시된 인텔·AMD CPU는 대부분 AVX2를 지원합니다.</p>
-            <p class="req-note i18n-en">Needs an <strong>x86-64 CPU with AVX2</strong> (most Intel and AMD CPUs since 2013).</p>
-        </div>
-
-        <div class="guide guide--side">
-            <h3 class="guide__h"><span class="i18n-ko">사용자 가이드</span><span class="i18n-en">User guide</span></h3>
-            <ol class="guide__steps">
-                <li><a href="docs/index.html"><b>1</b><strong><span class="i18n-ko">개요</span><span class="i18n-en">Overview</span></strong><span><span class="i18n-ko">NextSIM의 구성과 입력 데이터</span><span class="i18n-en">How the parts fit together</span></span></a></li>
-                <li><a href="docs/installation.html"><b>2</b><strong><span class="i18n-ko">설치</span><span class="i18n-en">Installation</span></strong><span><span class="i18n-ko">네 가지 설치 방법과 첫 실행</span><span class="i18n-en">Four ways to install, first run</span></span></a></li>
-                <li><a href="docs/editor-guide.html"><b>3</b><strong><span class="i18n-ko">Edit 모드</span><span class="i18n-en">Edit mode</span></strong><span><span class="i18n-ko">입력 데이터 작성과 편집</span><span class="i18n-en">Building the inputs</span></span></a></li>
-                <li><a href="docs/visualizer-guide.html"><b>4</b><strong><span class="i18n-ko">Run 모드</span><span class="i18n-en">Run mode</span></strong><span><span class="i18n-ko">시뮬레이션 실행과 결과 분석</span><span class="i18n-en">Running and analysis</span></span></a></li>
-                <li><a href="docs/nextci/index.html"><b>5</b><strong>NextCI</strong><span><span class="i18n-ko">Python으로 시뮬레이션 제어</span><span class="i18n-en">Controlling the simulation from Python</span></span></a></li>
-            </ol>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================================ 연구실 / 라이선스 -->
-<section class="section section--last" id="about">
-    <div class="wrap">
-        <div class="about">
-            <div>
-                <h2 class="display display--sm">KAIST AIxMobility Lab</h2>
-                <p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab에서 개발하고 있습니다. 공동 연구나 사용 방법에 관해 문의할 사항이 있다면 연구실 홈페이지를 통해 연락해 주세요.</p>
-                <p class="i18n-en">NextSIM is developed at the AIxMobility Lab of KAIST (Korea Advanced Institute of Science
-                    and Technology). For collaboration or questions about using it, contact us through the lab website.</p>
-                <a class="btn btn--pill" href="http://aimobility.kaist.ac.kr" target="_blank" rel="noopener">aimobility.kaist.ac.kr <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="about__license">
-                <h3 class="about__h"><span class="i18n-ko">라이선스</span><span class="i18n-en">License</span></h3>
-                <p class="i18n-ko">NextSIM은 <strong>비상업적 용도</strong>로만 사용할 수 있습니다. 상업적으로 이용하려면 연구실에 문의해 주세요.</p>
-                <p class="i18n-en"><strong>Non-commercial use only.</strong> For commercial use, please contact the lab.</p>
-                <p class="i18n-ko">연구에 활용했다면 <a href="research.html#cite">논문을 인용</a>해 주세요.</p>
-                <p class="i18n-en">If you use it in research, please <a href="research.html#cite">cite the paper</a>.</p>
-                <p class="copyright">© 2026 KAIST AIxMobility Lab</p>
-            </div>
-        </div>
-    </div>
+<section class="band" aria-label="Download">
+<div class="wrap2">
+<div class="band__row">
+<div class="band__copy">
+<p><span class="i18n-ko">Windows 10/11에서는 설치 파일 하나로 바로 시작할 수 있습니다.</span><span class="i18n-en">On Windows 10/11, one installer is all you need to get started.</span></p>
+<p>NextSIM v1.4 · 2026.11.06</p>
+</div>
+<div class="band__btns">
+<a href="download.html" class="btn-gold"><span class="i18n-ko">설치 파일 받기</span><span class="i18n-en">Download the installer</span></a>
+<a href="download.html#methods" class="btn-line"><span class="i18n-ko">다른 설치 방법 →</span><span class="i18n-en">Other ways to install →</span></a>
+</div>
+</div>
+</div>
 </section>
 
 </main>
 
-<footer class="footer">
-    <div class="wrap">
-        <div class="footer__row">
-            <span>NextSIM · KAIST AIxMobility Lab</span>
-            <nav aria-label="Footer">
-                <a href="modules.html"><span class="i18n-ko">모듈</span><span class="i18n-en">Modules</span></a>
-                <a href="features.html"><span class="i18n-ko">기능</span><span class="i18n-en">Features</span></a>
-                <a href="research.html"><span class="i18n-ko">연구</span><span class="i18n-en">Research</span></a>
-                <a href="docs/index.html"><span class="i18n-ko">사용자 가이드</span><span class="i18n-en">User guide</span></a>
-                <a href="docs/installation.html"><span class="i18n-ko">설치</span><span class="i18n-en">Installation</span></a>
-                <a href="https://github.com/AIxMobility/nextsim-web/releases/latest" target="_blank" rel="noopener"><span class="i18n-ko">다운로드</span><span class="i18n-en">Downloads</span></a>
-            </nav>
-        </div>
-    </div>
+<!-- ============================================================ 공통 바닥글 -->
+<footer class="sf">
+<div class="sf__in">
+<div class="sf__top">
+<div class="sf__about">
+<img src="assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="93" height="26">
+<p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab에서 개발하고 있습니다. 공동 연구나 사용 방법에 관해 문의할 사항이 있다면 연구실 홈페이지를 통해 연락해 주세요.</p>
+<p class="i18n-en">NextSIM is developed at the KAIST AIxMobility Lab. For research collaboration or questions about using it, please contact us through the lab website.</p>
+<a href="http://aimobility.kaist.ac.kr">aimobility.kaist.ac.kr ↗</a>
+</div>
+<nav class="sf__nav" aria-label="Footer">
+<div class="sf__col">
+<span>NextSIM</span>
+<a href="platform.html">Platform</a>
+<a href="modules.html">Modules</a>
+<a href="research.html">Research</a>
+</div>
+<div class="sf__col">
+<span><span class="i18n-ko">시작하기</span><span class="i18n-en">Get started</span></span>
+<a href="download.html">Download</a>
+<a href="docs/index.html">User Guide</a>
+</div>
+</nav>
+</div>
+<div class="sf__bottom">
+<p><span class="i18n-ko">NextSIM은 비상업적 용도로만 사용할 수 있습니다. 상업적으로 이용하려면 연구실에 문의해 주세요. 연구에 활용했다면 <a href="research.html#cite">논문을 인용</a>해 주세요.</span><span class="i18n-en">NextSIM is for non-commercial use only. For commercial use, please contact the lab. If you use it in research, please <a href="research.html#cite">cite the paper</a>.</span></p>
+<p>© 2026 KAIST AIxMobility Lab</p>
+</div>
+</div>
 </footer>
 
 <script src="assets/site.js"></script>
+<script src="assets/v2.js"></script>
 </body>
 </html>

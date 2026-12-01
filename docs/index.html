@@ -19,6 +19,9 @@
             } else {
                 var saved = window.localStorage.getItem('nextsim-doc-lang-choice');
                 if (saved === 'en' || saved === 'ko') lang = saved;
+                // 설명서에서 고른 적이 없으면 NextSIM 화면 언어(Setup › Language, 사이트 공통 'nextsim.lang')를 따른다
+                var site = window.localStorage.getItem('nextsim.lang');
+                if (!lang && (site === 'en' || site === 'ko')) lang = site;
             }
         } catch (e) { /* 스토리지 차단 환경 무시 */ }
         if (!lang) {
@@ -630,7 +633,7 @@
         <div class="masthead">
             <h1><span class="i18n-ko">NextSIM 문서</span><span class="i18n-en">NextSIM Documentation</span></h1>
             <p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab에서 개발한 <strong>하이브리드 교통 시뮬레이터</strong>입니다.
-                하나의 네트워크 안에서 링크마다 미시(micro)·중시(meso) 모형을 골라 쓸 수 있어, 분석이 필요한
+                하나의 네트워크 안에서 링크마다 micro·meso 모형을 골라 쓸 수 있어, 분석이 필요한
                 구간만 차량 단위로 정밀하게 분석하고 나머지 구간은 빠르게 계산할 수 있습니다.
                 이 문서에서는 NextSIM의 구조를 소개하고, <a href="installation.html">설치</a> 방법과 도구별 사용법은 이어지는 가이드에서 다룹니다.
                 입력 편집과 시뮬레이션 실행·결과 재생은 모두 브라우저의 <strong>NextSIM</strong> 화면(<code>/nextsim/</code>) 한 곳에서
@@ -707,7 +710,7 @@
             <ul class="i18n-ko">
                 <li><strong>하이브리드 해상도</strong>: 링크별·시간대별로 micro/meso를 지정합니다.</li>
                 <li><strong>대중교통 통합</strong>: 버스·TRT·트램·철도 노선과 승객 수요를 함께 시뮬레이션합니다.</li>
-                <li><strong>신호 제어</strong>: 현시·플랜·시간대(TOD) 기반 신호를 지원하고, 실시간 제어와 연동할 수 있습니다.</li>
+                <li><strong>신호 제어</strong>: 현시·신호계획·시간대(TOD) 기반 신호를 지원하고, 실시간 제어와 연동할 수 있습니다.</li>
                 <li><strong>검지기</strong>: E1(단면)·E2(구간)·E3(영역) 가상 검지기로 관측값을 수집합니다.</li>
                 <li><strong>외부 제어 (NextCI)</strong>: TCP로 스텝 단위 제어, 상태 조회, 체크포인트 기능을 제공하므로
                     강화학습이나 공동 시뮬레이션에 활용할 수 있습니다.</li>
@@ -716,7 +719,7 @@
                 <li><strong>Hybrid resolution</strong> — micro/meso is chosen per link and per time period.</li>
                 <li><strong>Transit built in</strong> — bus, TRT, tram, and rail lines with passenger demand.</li>
                 <li><strong>Signal control</strong> — phases, plans, and time-of-day schedules, with a hook for real-time control.</li>
-                <li><strong>Detectors</strong> — virtual E1 (point), E2 (section), and E3 (area) detectors collect observations.</li>
+                <li><strong>Detector</strong> — virtual E1 (point), E2 (section), and E3 (area) detectors collect observations.</li>
                 <li><strong>External control (NextCI)</strong> — step the simulation, query state, and checkpoint over TCP,
                     for reinforcement learning or co-simulation.</li>
             </ul>
@@ -732,9 +735,9 @@
                 <strong>how often they update</strong>. Which link runs under which model is set per period in
                 <span class="mono">mode.xml</span> (the Mode workspace in Edit mode).</p>
             <div class="tablewrap i18n-ko"><table>
-                <tr><th></th><th>Micro (미시)</th><th>Meso (중시)</th></tr>
+                <tr><th></th><th>Micro</th><th>Meso</th></tr>
                 <tr><td>상태</td><td>차량 개별 위치·속도·가속도, 차로 단위</td><td>링크를 셀로 나눈 뒤 셀별 차량 <em>대수</em></td></tr>
-                <tr><td>거동</td><td>차량추종·차로변경 모형 (상태 기계)</td><td>셀 간 유입·유출 흐름과 확률적 차로변경</td></tr>
+                <tr><td>거동</td><td>차량추종·차로 변경 모형 (상태 기계)</td><td>셀 간 유입·유출 흐름과 확률적 차로 변경</td></tr>
                 <tr><td>갱신 주기</td><td>0.1초 (교차로 내부는 1.0초)</td><td>5.0초</td></tr>
                 <tr><td>얻는 결과</td><td>차량별 궤적, 차로 단위의 상세 정보</td><td>링크 단위로 집계한 교통 상태 변화, 낮은 계산 비용</td></tr>
             </table></div>
@@ -828,29 +831,33 @@
             <h2><span class="i18n-ko">디렉터리 구조</span><span class="i18n-en">Directory layout</span></h2>
             <div class="tablewrap i18n-ko"><table>
                 <tr><th>경로</th><th>내용</th></tr>
-                <tr><td class="mono">Captain/</td><td>C++17 시뮬레이션 엔진입니다. <span class="mono">Sources/</span>·<span class="mono">Includes/</span>는 엔진 본체, <span class="mono">Tests/</span>는 실행 파일 5개, <span class="mono">Libraries/</span>는 서브모듈 4개입니다.</td></tr>
+                <tr><td class="mono">Captain/</td><td>C++17 시뮬레이션 엔진입니다. <span class="mono">Sources/</span>·<span class="mono">Includes/</span>는 엔진 본체, <span class="mono">Tests/</span>는 실행 파일 6개, <span class="mono">Libraries/</span>는 서브모듈 4개입니다.</td></tr>
                 <tr><td class="mono">SimulationInput/</td><td>모든 입력 파일. <span class="mono">config.txt</span>(활성 네트워크 지정), <span class="mono">networks/</span>(네트워크 폴더), <span class="mono">nodelink/</span>·<span class="mono">osm/</span>(가져오기 원본).</td></tr>
                 <tr><td class="mono">SimulationOutput/</td><td>실행 결과. 결과 DB와 궤적 청크 DB, <span class="mono">SimulationInfo.xml</span>, 그리고 웹 재생용 <span class="mono">visualization_data/</span>.</td></tr>
                 <tr><td class="mono">Visualizer/WebVisualization/</td><td>브라우저 도구 전체: <span class="mono">nextsim/</span>(NextSIM 화면), <span class="mono">editor/</span>(Edit 모드), <span class="mono">visualizer/</span>(Run 모드), <span class="mono">js/</span>, 그리고 이 문서(<span class="mono">docs/</span>).</td></tr>
-                <tr><td class="mono">web_server.py</td><td>통합 Flask 서버(웹 UI, 편집 API, 실행 중계).</td></tr>
+                <tr><td class="mono">web_server.py</td><td>통합 Flask 서버의 진입점(설정·보안, 모듈 등록).</td></tr>
+                <tr><td class="mono">server/</td><td>웹 서버 모듈입니다. 기능별 패키지: <span class="mono">core/</span>(파일 쓰기·엔진 프로세스·라우트·결과 DB), <span class="mono">network/</span>, <span class="mono">editor/</span>, <span class="mono">runs/</span>, <span class="mono">results/</span>, <span class="mono">dta/</span>, <span class="mono">impact/</span>, <span class="mono">assistant/</span>, <span class="mono">scenariolab/</span>, <span class="mono">observed_speed/</span>.</td></tr>
                 <tr><td class="mono">NextCI/</td><td>외부 제어용 Python 클라이언트 패키지입니다. 스텝 단위 제어, 상태 조회, 체크포인트를 지원합니다.</td></tr>
-                <tr><td class="mono">Scripts/</td><td>전처리·CI 스크립트 (보행 네트워크 생성, 철도역 정렬 등).</td></tr>
-                <tr><td class="mono">background_traffic_generator/</td><td><span class="mono">backgroundTraffic.xml</span>을 생성하는 도구입니다. 네트워크가 빈 상태로 시작하지 않도록 초기 교통량을 만듭니다.</td></tr>
-                <tr><td class="mono">Main/</td><td>오프라인 분석 스크립트 (numpy·pandas·geopandas 필요). 경로가 예전 구조로 하드코딩된 부분이 있어 그대로는 실행되지 않을 수 있습니다.</td></tr>
-                <tr><td class="mono">document/</td><td>내부 설계 노트(개발자용이며 사용자 문서가 아닙니다).</td></tr>
+                <tr><td class="mono">ImpactAnalysis/, ScenarioLab/</td><td>영향 분석 패키지와 시나리오 실험 패키지입니다.</td></tr>
+                <tr><td class="mono">tools/</td><td>서버가 쓰지 않는 단독 실행 도구입니다. <span class="mono">background_traffic/</span>(네트워크가 빈 상태로 시작하지 않도록 <span class="mono">backgroundTraffic.xml</span> 생성), <span class="mono">its_observed.py</span>(ITS 관측 속도 매칭), 링크 유형 분류 등.</td></tr>
+                <tr><td class="mono">experiments/</td><td>제품에 들어가지 않는 연구·데모 작업입니다: 고려대 DAS 연동, SPH-Graph 신호 학습, KAIST 영상, Assistant 평가.</td></tr>
+                <tr><td class="mono">docs/</td><td>내부 설계 노트와 작업 계획(개발자용이며 사용자 문서가 아닙니다).</td></tr>
+                <tr><td class="mono">legacy/</td><td>더 이상 관리하지 않는 옛 분석·그림 스크립트입니다. 지금 구조에서는 그대로 실행되지 않을 수 있습니다.</td></tr>
             </table></div>
             <div class="tablewrap i18n-en"><table>
                 <tr><th>Path</th><th>Contents</th></tr>
-                <tr><td class="mono">Captain/</td><td>The C++17 engine. <span class="mono">Sources/</span> and <span class="mono">Includes/</span> are the engine itself, <span class="mono">Tests/</span> holds the five executables, <span class="mono">Libraries/</span> the four submodules.</td></tr>
+                <tr><td class="mono">Captain/</td><td>The C++17 engine. <span class="mono">Sources/</span> and <span class="mono">Includes/</span> are the engine itself, <span class="mono">Tests/</span> holds the six executables, <span class="mono">Libraries/</span> the four submodules.</td></tr>
                 <tr><td class="mono">SimulationInput/</td><td>Every input. <span class="mono">config.txt</span> (which network is active) plus <span class="mono">networks/</span> (one folder per network) and <span class="mono">nodelink/</span> / <span class="mono">osm/</span> (raw import sources).</td></tr>
                 <tr><td class="mono">SimulationOutput/</td><td>Run output: the result DB and trajectory chunk DBs, <span class="mono">SimulationInfo.xml</span>, and <span class="mono">visualization_data/</span> for web replay.</td></tr>
                 <tr><td class="mono">Visualizer/WebVisualization/</td><td>All the browser tooling — <span class="mono">nextsim/</span> (the NextSIM page), <span class="mono">editor/</span> (Edit mode), <span class="mono">visualizer/</span> (Run mode), <span class="mono">js/</span>, and this <span class="mono">docs/</span>.</td></tr>
-                <tr><td class="mono">web_server.py</td><td>The unified Flask server (web UI, editing API, run orchestration).</td></tr>
+                <tr><td class="mono">web_server.py</td><td>Entry point of the unified Flask server (settings, security, module registration).</td></tr>
+                <tr><td class="mono">server/</td><td>The web server modules, one package per feature: <span class="mono">core/</span> (file writes, engine process, routes, result DB), <span class="mono">network/</span>, <span class="mono">editor/</span>, <span class="mono">runs/</span>, <span class="mono">results/</span>, <span class="mono">dta/</span>, <span class="mono">impact/</span>, <span class="mono">assistant/</span>, <span class="mono">scenariolab/</span>, <span class="mono">observed_speed/</span>.</td></tr>
                 <tr><td class="mono">NextCI/</td><td>Python client package for external control: stepping, state queries, checkpoints.</td></tr>
-                <tr><td class="mono">Scripts/</td><td>Preprocessing and CI scripts (footpath network builder, rail station alignment, and so on).</td></tr>
-                <tr><td class="mono">background_traffic_generator/</td><td>Builds <span class="mono">backgroundTraffic.xml</span> so a network does not start empty.</td></tr>
-                <tr><td class="mono">Main/</td><td>Offline analysis scripts (needs numpy/pandas/geopandas). Some paths are hard-coded to an older layout, so they may not run as-is.</td></tr>
-                <tr><td class="mono">document/</td><td>Internal design notes — developer material, not user documentation.</td></tr>
+                <tr><td class="mono">ImpactAnalysis/, ScenarioLab/</td><td>The impact analysis package and the scenario experiment package.</td></tr>
+                <tr><td class="mono">tools/</td><td>Standalone tools the server does not use: <span class="mono">background_traffic/</span> (builds <span class="mono">backgroundTraffic.xml</span> so a network does not start empty), <span class="mono">its_observed.py</span> (ITS observed-speed matching), link type classification, and so on.</td></tr>
+                <tr><td class="mono">experiments/</td><td>Research and demo work that does not ship: the Korea University DAS coupling, SPH-Graph signal learning, the KAIST video, the Assistant evaluation.</td></tr>
+                <tr><td class="mono">docs/</td><td>Internal design notes and work plans — developer material, not user documentation.</td></tr>
+                <tr><td class="mono">legacy/</td><td>Old analysis and plotting scripts that are no longer maintained. They may not run as-is with the current layout.</td></tr>
             </table></div>
         </section>
 
@@ -896,7 +903,7 @@ SimulationInput/networks/&lt;network&gt;/parameter_xml/    <span class="c"># thi
             <div class="tablewrap i18n-ko"><table>
                 <tr><th>파일</th><th>내용</th></tr>
                 <tr><td class="mono">param.xml</td><td>meso 모형 파라미터(용량·차량길이·후방파속도)와 시뮬레이션 파라미터(micro/meso 시간 간격, 황색시간 등).</td></tr>
-                <tr><td class="mono">vehicletypes.xml</td><td>차종 정의(길이·가속·감속·자유속도·동력원 비율 등). OD 매트릭스에 지정된 차종은 이 파일의 정의를 참조합니다.</td></tr>
+                <tr><td class="mono">vehicletypes.xml</td><td>차종 정의(길이·가속·감속·자유속도·동력원 비율 등). OD 행렬에 지정된 차종은 이 파일의 정의를 참조합니다.</td></tr>
                 <tr><td class="mono">recordMode.xml</td><td>결과 DB에 기록할 테이블과 항목.</td></tr>
             </table></div>
             <div class="tablewrap i18n-en"><table>
@@ -913,8 +920,8 @@ SimulationInput/networks/&lt;network&gt;/parameter_xml/    <span class="c"># thi
                 <tr><td class="mono">odmatrix.xml</td><td>차량 수요(기·종점 쌍과 시간대별 교통량)</td><td>Edit 모드 · OD Matrix</td></tr>
                 <tr><td class="mono">mode.xml</td><td><strong>링크별 micro/meso 배정</strong> (기간별)</td><td>Edit 모드 · Mode</td></tr>
                 <tr><td class="mono">config_scenario.json</td><td>시나리오(시작 시각과 길이, 사용할 OD/TOD, 기능 토글)</td><td>Edit 모드 · Scenario</td></tr>
-                <tr><td class="mono">signal.xml · signalTOD.xml</td><td>신호 현시·플랜과 시간대 배정</td><td>Edit 모드 · Signal</td></tr>
-                <tr><td class="mono">roadStation.xml · railStation.xml</td><td>버스 정류장, 철도역과 출구</td><td>Edit 모드 · Station</td></tr>
+                <tr><td class="mono">signal.xml · signalTOD.xml</td><td>신호 현시·신호계획과 시간대 배정</td><td>Edit 모드 · Signal</td></tr>
+                <tr><td class="mono">roadStation.xml · railStation.xml</td><td>버스정류장, 지하철역과 출구</td><td>Edit 모드 · Stop &amp; Station</td></tr>
                 <tr><td class="mono">roadPTline.xml · railPTline.xml</td><td>버스/TRT/트램 노선, 철도 노선과 시각표</td><td>Edit 모드 · PT Line</td></tr>
                 <tr><td class="mono">detector.xml</td><td>검지기 E1·E2·E3</td><td>Edit 모드 · Infrastructure</td></tr>
                 <tr><td class="mono">events.xml</td><td>돌발상황·공사·속도제한 이벤트</td><td>Edit 모드 · Events</td></tr>
@@ -934,11 +941,11 @@ SimulationInput/networks/&lt;network&gt;/parameter_xml/    <span class="c"># thi
                 <tr><td class="mono">mode.xml</td><td><strong>Per-link micro/meso assignment</strong>, per period</td><td>Edit mode · Mode</td></tr>
                 <tr><td class="mono">config_scenario.json</td><td>Scenarios — start and length, which OD/TOD to use, feature toggles</td><td>Edit mode · Scenario</td></tr>
                 <tr><td class="mono">signal.xml · signalTOD.xml</td><td>Signal phases and plans, and their time-of-day assignment</td><td>Edit mode · Signal</td></tr>
-                <tr><td class="mono">roadStation.xml · railStation.xml</td><td>Bus stops; rail stations and their exits</td><td>Edit mode · Station</td></tr>
+                <tr><td class="mono">roadStation.xml · railStation.xml</td><td>Bus stops; subway stations and their exits</td><td>Edit mode · Stop &amp; Station</td></tr>
                 <tr><td class="mono">roadPTline.xml · railPTline.xml</td><td>Bus/TRT/tram lines; rail lines with timetables</td><td>Edit mode · PT Line</td></tr>
                 <tr><td class="mono">detector.xml</td><td>E1, E2, and E3 detectors</td><td>Edit mode · Infrastructure</td></tr>
                 <tr><td class="mono">events.xml</td><td>Incidents, work zones, and speed-limit events</td><td>Edit mode · Events</td></tr>
-                <tr><td class="mono">passenger.xml</td><td>Transit passenger demand between station pairs</td><td>—</td></tr>
+                <tr><td class="mono">passenger.xml</td><td>Transit passenger demand between bus stop pairs</td><td>—</td></tr>
                 <tr><td class="mono">agents.xml</td><td>Individually scripted vehicles with fixed routes (optional, instead of OD)</td><td>—</td></tr>
                 <tr><td class="mono">backgroundTraffic.xml</td><td>Initial per-link vehicle loading at t=0</td><td>generator tool</td></tr>
                 <tr><td class="mono">footpathNetwork.xml</td><td>Walking network for station access</td><td>Scripts</td></tr>
@@ -1018,8 +1025,8 @@ SimulationInput/networks/&lt;network&gt;/parameter_xml/    <span class="c"># thi
                 <strong>Simulation › Load last result</strong> in Run mode.</p>
 
             <h3><span class="i18n-ko">시뮬레이션에 차량이 하나도 나타나지 않습니다</span><span class="i18n-en">The simulation produces no vehicles</span></h3>
-            <p class="i18n-ko">시나리오의 <span class="mono">odMatrixID</span>가 실제로 수요가 들어 있는 매트릭스를
-                가리키는지 먼저 확인하세요. OD 매트릭스가 여러 개일 때 가장 흔한 원인입니다. 또한
+            <p class="i18n-ko">시나리오의 <span class="mono">odMatrixID</span>가 실제로 수요가 들어 있는 행렬을
+                가리키는지 먼저 확인하세요. OD 행렬이 여러 개일 때 가장 흔한 원인입니다. 또한
                 기·종점 쌍마다 경로가 있어야 하므로 RouteGenerator를 한 번은 실행해야 합니다.</p>
             <p class="i18n-en">First check that the scenario's <span class="mono">odMatrixID</span> points at a
                 matrix that actually contains demand — the most common cause when a file holds several. Also, each

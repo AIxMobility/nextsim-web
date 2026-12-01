@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NextSIM — Modules</title>
-<meta name="description" content="NextSIM modules: NextDTA, NextAssess, NextSignal, NextDRT and ScenarioLab.">
+<meta name="description" content="NextSIM modules: NextDTA for dynamic traffic assignment and NextAssess for impact assessment, with more in development.">
 <meta name="theme-color" content="#05060f">
 <meta property="og:title" content="NextSIM — Modules">
-<meta property="og:description" content="NextSIM의 모듈: NextDTA, NextAssess, NextSignal, NextDRT, ScenarioLab">
+<meta property="og:description" content="시뮬레이션 결과를 더 깊이 활용할 수 있도록, 목적에 맞는 모듈을 함께 제공합니다.">
 <meta property="og:image" content="assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,120 +35,146 @@
         root.setAttribute('lang', lang);
     })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/v2.css">
 </head>
-<body>
-<div class="page-bg" aria-hidden="true"></div>
-
+<body class="v2">
 <a class="skip-link" href="#main"><span class="i18n-ko">본문으로 건너뛰기</span><span class="i18n-en">Skip to content</span></a>
 
-<!-- ============================================================ 헤더 (index · features · research 가 같은 헤더를 쓴다) -->
-<header class="topbar" id="top">
-    <div class="topbar__inner wrap">
-        <a class="brand" href="index.html">
-            <img src="assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="107" height="30">
-        </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav">
-            <span class="i18n-ko">메뉴</span><span class="i18n-en">Menu</span>
-        </button>
-        <nav class="sitenav" id="siteNav" aria-label="Site">
-            <a href="modules.html" aria-current="page"><span class="i18n-ko">모듈</span><span class="i18n-en">Modules</span></a>
-            <a href="features.html"><span class="i18n-ko">기능</span><span class="i18n-en">Features</span></a>
-            <a href="research.html"><span class="i18n-ko">연구</span><span class="i18n-en">Research</span></a>
-            <a href="index.html#start"><span class="i18n-ko">시작하기</span><span class="i18n-en">Get started</span></a>
-            <a href="docs/index.html"><span class="i18n-ko">사용자 가이드</span><span class="i18n-en">User guide</span></a>
-            <div class="sitenav__end">
-                <div class="lang-switch" role="group" aria-label="Language / 언어">
-                    <button type="button" data-lang="ko" aria-pressed="true">KO</button>
-                    <button type="button" data-lang="en" aria-pressed="false">EN</button>
-                </div>
-                <a class="btn btn--accent btn--sm" href="docs/installation.html"><span class="i18n-ko">설치하기</span><span class="i18n-en">Install</span></a>
-            </div>
-        </nav>
-    </div>
+<!-- ============================================================ 공통 머리글 (모든 페이지에 같은 내용, aria-current 만 다르다) -->
+<header class="sh">
+<div class="sh__in">
+<a class="sh__brand" href="index.html"><img src="assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="100" height="28"></a>
+<button class="sh__menu menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav"><span class="i18n-ko">메뉴</span><span class="i18n-en">Menu</span></button>
+<nav class="sh__nav" id="siteNav" aria-label="Site">
+<a href="platform.html">Platform</a>
+<a href="modules.html" aria-current="page">Modules</a>
+<a href="research.html">Research</a>
+<a href="download.html">Download</a>
+<a href="docs/index.html">User Guide</a>
+</nav>
+<div class="sh__end">
+<div class="sh__lang lang-switch" role="group" aria-label="Language / 언어">
+<button type="button" data-lang="ko" aria-pressed="true">KO</button>
+<button type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
+<a class="btn-gold sh__install" href="download.html"><span class="i18n-ko">설치하기</span><span class="i18n-en">Install</span></a>
+</div>
+</div>
 </header>
 
 <main id="main">
-<header class="page-head">
-    <div class="wrap">
-        <h1 class="display display--xl"><span class="i18n-ko">모듈</span><span class="i18n-en">Modules</span></h1>
-        <p class="i18n-ko">NextSIM은 시뮬레이션 엔진과 편집·실행 화면을 중심으로, 목적에 맞게 골라 쓰는 모듈을 함께 제공합니다. 각 모듈은 NextSIM 시뮬레이션과 같은 네트워크·시나리오를 사용합니다.</p>
-<p class="i18n-en">Around the simulation engine and its editing and running screens, NextSIM offers modules for specific jobs. Every module works on the same networks and scenarios as the simulation.</p>
-    </div>
-</header>
-<section class="section section--first section--last">
-    <div class="wrap">
-<div class="rows">
-    <section class="row">
-        <h3 class="row__title"><a href="nextdta.html">NextDTA</a></h3>
-        <div class="row__body">
-            <p class="module-tagline module-tagline--sm"><span class="i18n-ko">차량이 어떤 길을 고를지, 시뮬레이션으로 찾아냅니다.</span><span class="i18n-en">Find out which roads traffic will take, by simulation.</span></p>
-            <p class="i18n-ko">기점과 종점 사이의 경로 선택 비율을 시뮬레이션을 반복하며 구하는 동적 통행 배정 모듈입니다.</p>
-<p class="i18n-en">Dynamic traffic assignment: route shares between origins and destinations, found by repeated simulation.</p>
-            <a class="textlink" href="nextdta.html"><span class="i18n-ko">자세히 보기</span><span class="i18n-en">Learn more</span> →</a>
-        </div>
-    </section>
-    <section class="row">
-        <h3 class="row__title"><a href="nextassess.html">NextAssess</a></h3>
-        <div class="row__body">
-            <p class="module-tagline module-tagline--sm"><span class="i18n-ko">시뮬레이션 결과를 영향평가 지표로 바꿔 보여 줍니다.</span><span class="i18n-en">Turn simulation results into impact indicators.</span></p>
-            <p class="i18n-ko">대중교통 서비스, 도로 서비스 수준(LoS), 도로 안전성을 시뮬레이션 결과로 평가하고 지도와 표로 보여 줍니다.</p>
-<p class="i18n-en">Assesses transit service, road level of service and road safety from a simulation and shows them on the map and in tables.</p>
-            <a class="textlink" href="nextassess.html"><span class="i18n-ko">자세히 보기</span><span class="i18n-en">Learn more</span> →</a>
-        </div>
-    </section>
-    <section class="row">
-        <h3 class="row__title"><a href="nextsignal.html">NextSignal</a></h3>
-        <div class="row__body">
-            <p class="module-tagline module-tagline--sm"><span class="i18n-ko">교차로 신호를 평가하고 최적화합니다.</span><span class="i18n-en">Evaluate and optimise junction signals.</span></p>
-            <p class="i18n-ko note">모듈 소개를 준비하고 있습니다.</p>
-<p class="i18n-en note">Introduction coming soon.</p>
-            <a class="textlink" href="nextsignal.html"><span class="i18n-ko">자세히 보기</span><span class="i18n-en">Learn more</span> →</a>
-        </div>
-    </section>
-    <section class="row">
-        <h3 class="row__title"><a href="nextdrt.html">NextDRT</a></h3>
-        <div class="row__body">
-            <p class="module-tagline module-tagline--sm"><span class="i18n-ko">수요응답형 교통(DRT) 운영을 설계하고 평가합니다.</span><span class="i18n-en">Design and evaluate demand-responsive transit.</span></p>
-            <p class="i18n-ko note">모듈 소개를 준비하고 있습니다.</p>
-<p class="i18n-en note">Introduction coming soon.</p>
-            <a class="textlink" href="nextdrt.html"><span class="i18n-ko">자세히 보기</span><span class="i18n-en">Learn more</span> →</a>
-        </div>
-    </section>
-    <section class="row">
-        <h3 class="row__title"><a href="scenariolab.html">ScenarioLab</a></h3>
-        <div class="row__body">
-            <p class="module-tagline module-tagline--sm"><span class="i18n-ko">새 교통 기능을 코딩 없이 설정하고 실험합니다.</span><span class="i18n-en">Configure and test traffic features without writing code.</span></p>
-            <p class="i18n-ko">V2X, 주행 안내(Guidance), 제어권 전환(TOR) 같은 기능을 파라미터만 바꿔 가며 실험하고 비교하는 시나리오 실험 환경입니다.</p>
-<p class="i18n-en">A scenario lab for trying features such as V2X, guidance and take-over requests by changing their parameters and comparing the runs.</p>
-            <a class="textlink" href="scenariolab.html"><span class="i18n-ko">자세히 보기</span><span class="i18n-en">Learn more</span> →</a>
-        </div>
-    </section>
+<!-- 제목 띠 -->
+<section class="tb">
+<h1>Modules</h1>
+<p class="i18n-ko">시뮬레이션 결과를 더 깊이 활용할 수 있도록, 목적에 맞는 모듈을 함께 제공합니다.</p>
+<p class="i18n-en">Modules built for specific tasks help you get more out of your simulation results.</p>
+</section>
+
+<!-- 구간 이동 -->
+<nav class="subnav" aria-label="On this page">
+<div class="subnav__in">
+<a href="#dta">NextDTA</a>
+<a href="#assess">NextAssess</a>
+<a href="#dev"><span class="i18n-ko">개발 중인 모듈</span><span class="i18n-en">In development</span></a>
 </div>
-    </div>
+</nav>
+
+<!-- 공개된 모듈 -->
+<section id="dta" class="mod">
+<div class="mod__copy">
+<p class="mod__kind"><span class="i18n-ko">동적 통행 배정</span><span class="i18n-en">Dynamic traffic assignment</span></p>
+<h2>NextDTA</h2>
+<p class="mod__line"><span class="i18n-ko">차량이 어떤 길을 고를지, 시뮬레이션으로 찾아냅니다.</span><span class="i18n-en">Finds the routes vehicles will choose, through simulation.</span></p>
+<p class="mod__desc i18n-ko">기점과 종점 사이의 경로 선택 비율을 시뮬레이션을 반복하며 구하는 동적 통행 배정 모듈입니다. 반복할 때마다 수렴 지표가 어떻게 변하는지, 링크별·경로별 결과가 어떻게 달라지는지 웹 화면에서 확인할 수 있습니다.</p>
+<p class="mod__desc i18n-en">A dynamic traffic assignment module that finds route choice shares between origins and destinations by repeating the simulation. In the web interface you can follow how the convergence measure changes with each iteration and how link and route results differ.</p>
+<a class="mod__more" href="nextdta.html"><span class="i18n-ko">자세히 보기 →</span><span class="i18n-en">Learn more →</span></a>
+</div>
+<figure><img class="shot" src="assets/img/modules/dta-convergence.webp" width="1600" height="1000" loading="lazy" alt="NextDTA 화면"></figure>
+</section>
+
+<div class="mod-rule"><div></div></div>
+
+<section id="assess" class="mod mod--rev">
+<div class="mod__copy">
+<p class="mod__kind"><span class="i18n-ko">영향평가</span><span class="i18n-en">Impact assessment</span></p>
+<h2>NextAssess</h2>
+<p class="mod__line"><span class="i18n-ko">시뮬레이션 결과를 영향평가 지표로 바꿔 보여 줍니다.</span><span class="i18n-en">Turns simulation results into impact assessment indicators.</span></p>
+<p class="mod__desc i18n-ko">대중교통 서비스, 도로 서비스 수준(LoS), 도로 안전성을 시뮬레이션 결과로 평가하고 지도와 표로 보여 줍니다.</p>
+<p class="mod__desc i18n-en">Evaluates transit service, road level of service (LoS) and road safety from simulation results, and presents them on maps and in tables.</p>
+<a class="mod__more" href="nextassess.html"><span class="i18n-ko">자세히 보기 →</span><span class="i18n-en">Learn more →</span></a>
+</div>
+<figure><img class="shot" src="assets/img/modules/impact-los.webp" width="1600" height="1000" loading="lazy" alt="NextAssess 도로 서비스 수준 화면"></figure>
+</section>
+
+<!-- 개발 중인 모듈 -->
+<section id="dev" class="sec">
+<div class="sec__row">
+<div class="sec__head">
+<h2 class="sec__h2"><span class="i18n-ko">개발 중인 모듈</span><span class="i18n-en">Modules in development</span></h2>
+</div>
+<div class="rows">
+<a class="devrow" href="scenariolab.html">
+<span class="devrow__name"><b>ScenarioLab</b><span><span class="i18n-ko">시나리오 실험 · 개발 중</span><span class="i18n-en">Scenario experiments · In development</span></span></span>
+<span class="devrow__line"><span class="i18n-ko">새 교통 기능을 코딩 없이 설정하고 실험합니다.</span><span class="i18n-en">Set up and test new traffic features without coding.</span></span>
+<span class="devrow__desc"><span class="i18n-ko">V2X, 주행 안내(Guidance), 제어권 전환(TOR) 같은 기능을 파라미터만 바꿔 가며 실험하고 비교하는 시나리오 실험 환경입니다.</span><span class="i18n-en">A scenario lab for testing and comparing features such as V2X, guidance and take-over requests (TOR) by changing only their parameters.</span></span>
+<span class="devrow__more"><span class="i18n-ko">자세히 보기 →</span><span class="i18n-en">Learn more →</span></span>
+</a>
+<a class="devrow" href="nextsignal.html">
+<span class="devrow__name"><b>NextSignal</b><span><span class="i18n-ko">교차로 신호 · 준비 중</span><span class="i18n-en">Intersection signals · Planned</span></span></span>
+<span class="devrow__line"><span class="i18n-ko">교차로 신호를 평가하고 최적화합니다.</span><span class="i18n-en">Evaluates and optimizes intersection signals.</span></span>
+<span class="devrow__more"><span class="i18n-ko">자세히 보기 →</span><span class="i18n-en">Learn more →</span></span>
+</a>
+<a class="devrow" href="nextdrt.html">
+<span class="devrow__name"><b>NextDRT</b><span><span class="i18n-ko">수요응답형 교통 · 준비 중</span><span class="i18n-en">Demand-responsive transport · Planned</span></span></span>
+<span class="devrow__line"><span class="i18n-ko">수요응답형 교통(DRT) 운영을 설계하고 평가합니다.</span><span class="i18n-en">Designs and evaluates demand-responsive transport (DRT) operations.</span></span>
+<span class="devrow__more"><span class="i18n-ko">자세히 보기 →</span><span class="i18n-en">Learn more →</span></span>
+</a>
+</div>
+</div>
+</section>
+
+<!-- 다음 페이지 -->
+<section class="next-page">
+<a class="next-page__link" href="research.html">
+<span class="next-page__label"><span class="i18n-ko">다음 페이지</span><span class="i18n-en">Next</span></span>
+<span class="next-page__big">Research →</span>
+</a>
 </section>
 </main>
 
-<footer class="footer">
-    <div class="wrap">
-        <div class="footer__row">
-            <span>NextSIM · KAIST AIxMobility Lab</span>
-            <nav aria-label="Footer">
-                <a href="modules.html"><span class="i18n-ko">모듈</span><span class="i18n-en">Modules</span></a>
-                <a href="features.html"><span class="i18n-ko">기능</span><span class="i18n-en">Features</span></a>
-                <a href="research.html"><span class="i18n-ko">연구</span><span class="i18n-en">Research</span></a>
-                <a href="docs/index.html"><span class="i18n-ko">사용자 가이드</span><span class="i18n-en">User guide</span></a>
-                <a href="docs/installation.html"><span class="i18n-ko">설치</span><span class="i18n-en">Installation</span></a>
-                <a href="https://github.com/AIxMobility/nextsim-web/releases/latest" target="_blank" rel="noopener"><span class="i18n-ko">다운로드</span><span class="i18n-en">Downloads</span></a>
-            </nav>
-        </div>
-    </div>
+<!-- ============================================================ 공통 바닥글 -->
+<footer class="sf">
+<div class="sf__in">
+<div class="sf__top">
+<div class="sf__about">
+<img src="assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="93" height="26">
+<p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab에서 개발하고 있습니다. 공동 연구나 사용 방법에 관해 문의할 사항이 있다면 연구실 홈페이지를 통해 연락해 주세요.</p>
+<p class="i18n-en">NextSIM is developed at the KAIST AIxMobility Lab. For research collaboration or questions about using it, please contact us through the lab website.</p>
+<a href="http://aimobility.kaist.ac.kr">aimobility.kaist.ac.kr ↗</a>
+</div>
+<nav class="sf__nav" aria-label="Footer">
+<div class="sf__col">
+<span>NextSIM</span>
+<a href="platform.html">Platform</a>
+<a href="modules.html">Modules</a>
+<a href="research.html">Research</a>
+</div>
+<div class="sf__col">
+<span><span class="i18n-ko">시작하기</span><span class="i18n-en">Get started</span></span>
+<a href="download.html">Download</a>
+<a href="docs/index.html">User Guide</a>
+</div>
+</nav>
+</div>
+<div class="sf__bottom">
+<p><span class="i18n-ko">NextSIM은 비상업적 용도로만 사용할 수 있습니다. 상업적으로 이용하려면 연구실에 문의해 주세요. 연구에 활용했다면 <a href="research.html#cite">논문을 인용</a>해 주세요.</span><span class="i18n-en">NextSIM is for non-commercial use only. For commercial use, please contact the lab. If you use it in research, please <a href="research.html#cite">cite the paper</a>.</span></p>
+<p>© 2026 KAIST AIxMobility Lab</p>
+</div>
+</div>
 </footer>
 
 <script src="assets/site.js"></script>
+<script src="assets/v2.js"></script>
 </body>
 </html>

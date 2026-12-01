@@ -19,6 +19,9 @@
             } else {
                 var saved = window.localStorage.getItem('nextsim-doc-lang-choice');
                 if (saved === 'en' || saved === 'ko') lang = saved;
+                // 설명서에서 고른 적이 없으면 NextSIM 화면 언어(Setup › Language, 사이트 공통 'nextsim.lang')를 따른다
+                var site = window.localStorage.getItem('nextsim.lang');
+                if (!lang && (site === 'en' || site === 'ko')) lang = site;
             }
         } catch (e) { /* 스토리지 차단 환경 무시 */ }
         if (!lang) {
@@ -662,7 +665,7 @@
             <div class="meta">
                 <span class="chip">v1.4</span>
                 <span class="chip">Windows 10/11 · Linux · WSL2 · Docker</span>
-                <span class="chip"><span class="i18n-ko">x86-64 + AVX2 CPU</span><span class="i18n-en">x86-64 CPU with AVX2</span></span>
+                <span class="chip"><span class="i18n-ko">x86-64 CPU</span><span class="i18n-en">x86-64 CPU</span></span>
             </div>
         </div>
 
@@ -699,12 +702,12 @@
                     <span class="methodcard__need">C++17 · CMake 3.21+ · <span class="i18n-ko">저장소 권한</span><span class="i18n-en">repo access</span></span>
                 </a>
             </div>
-            <div class="tip i18n-ko"><strong>공통 요구 사항: AVX2를 지원하는 x86-64 CPU.</strong>
-                2013년(Intel Haswell) 이후의 인텔·AMD CPU는 대부분 해당합니다. ARM 기기(Apple Silicon Mac,
-                Snapdragon 노트북 등)에서는 현재 실행되지 않습니다.</div>
-            <div class="tip i18n-en"><strong>Every method needs an x86-64 CPU with AVX2.</strong> Almost every Intel
-                or AMD CPU since 2013 (Intel Haswell) qualifies. ARM machines — Apple Silicon Macs, Snapdragon
-                laptops — are not supported today.</div>
+            <div class="tip i18n-ko"><strong>공통 요구 사항: x86-64 CPU.</strong>
+                ARM 기기(Apple Silicon Mac, Snapdragon 노트북 등)에서는 현재 실행되지 않습니다.
+                v1.4까지의 설치판과 이미지는 AVX2를 지원하는 CPU(2013년 Intel Haswell 이후 대부분)가 필요합니다.</div>
+            <div class="tip i18n-en"><strong>Every method needs an x86-64 CPU.</strong> ARM machines — Apple Silicon
+                Macs, Snapdragon laptops — are not supported today. Installers and images up to v1.4 also need a CPU
+                with AVX2 (almost every Intel or AMD CPU since the 2013 Intel Haswell).</div>
         </section>
 
         <hr class="divider">
@@ -878,9 +881,8 @@ NEXTSIM_WORKSPACE=~/nextsim-data ./start_web.sh</pre>
             <div class="tablewrap i18n-ko"><table>
                 <tr><th>항목</th><th>요구</th><th>비고</th></tr>
                 <tr><td>OS</td><td>Linux 또는 WSL</td><td>개발·검증이 이 환경에서 이뤄집니다.</td></tr>
-                <tr><td>CPU</td><td><strong>AVX2 지원 x86-64</strong></td>
-                    <td>빌드 옵션에 <span class="mono">-mavx -mavx2</span>가 고정되어 있습니다.
-                        Haswell(2013) 이전 CPU나 ARM에서는 그대로 빌드되지 않습니다.</td></tr>
+                <tr><td>CPU</td><td><strong>x86-64</strong></td>
+                    <td>AVX2는 필요 없습니다. ARM에서는 빌드를 확인하지 않았습니다.</td></tr>
                 <tr><td>컴파일러</td><td>C++17 + OpenMP (g++ / clang++)</td>
                     <td><span class="mono">-Wall -Werror</span>가 기본으로 켜져 있어 경고가 나도 빌드가 멈춥니다.</td></tr>
                 <tr><td>CMake</td><td><strong>3.21 이상</strong></td><td>아래 프리셋(<span class="mono">--preset</span>)을 쓰려면 필요합니다.</td></tr>
@@ -891,9 +893,8 @@ NEXTSIM_WORKSPACE=~/nextsim-data ./start_web.sh</pre>
             <div class="tablewrap i18n-en"><table>
                 <tr><th>Item</th><th>Requirement</th><th>Notes</th></tr>
                 <tr><td>OS</td><td>Linux or WSL</td><td>That is where development and verification happen.</td></tr>
-                <tr><td>CPU</td><td><strong>x86-64 with AVX2</strong></td>
-                    <td>The build hard-codes <span class="mono">-mavx -mavx2</span>. It will not build as-is on
-                        pre-Haswell (2013) x86 or on ARM.</td></tr>
+                <tr><td>CPU</td><td><strong>x86-64</strong></td>
+                    <td>AVX2 is not needed. Builds on ARM have not been checked.</td></tr>
                 <tr><td>Compiler</td><td>C++17 with OpenMP (g++ / clang++)</td>
                     <td><span class="mono">-Wall -Werror</span> is on by default, so warnings stop the build.</td></tr>
                 <tr><td>CMake</td><td><strong>3.21 or newer</strong></td><td>Required for the <span class="mono">--preset</span> workflow below.</td></tr>
@@ -1084,14 +1085,12 @@ cmake --build build/captain/release -j</pre>
             <h2><span class="i18n-ko">설치 문제 해결</span><span class="i18n-en">Install troubleshooting</span></h2>
 
             <h3><span class="i18n-ko">"Illegal instruction" 오류가 나거나 실행 파일이 바로 종료됩니다</span><span class="i18n-en">"Illegal instruction", or the engine dies immediately</span></h3>
-            <p class="i18n-ko">CPU가 AVX2를 지원하지 않는 경우입니다. Linux에서는
+            <p class="i18n-ko">v1.4까지의 설치판·이미지를 AVX2를 지원하지 않는 CPU에서 실행한 경우입니다. Linux에서는
                 <span class="mono">grep -o 'avx2' /proc/cpuinfo | head -1</span> 명령으로 확인할 수 있습니다.
-                소스에서 빌드한다면 이 플래그가 <span class="mono">Captain/CMake/CompileOptions.cmake</span>에 고정되어 있으므로
-                이 파일을 직접 수정해야 합니다.</p>
-            <p class="i18n-en">Your CPU lacks AVX2; on Linux check with
-                <span class="mono">grep -o 'avx2' /proc/cpuinfo | head -1</span>. For a source build the flag is
-                hard-coded in <span class="mono">Captain/CMake/CompileOptions.cmake</span>, so you have to edit that
-                file yourself.</p>
+                지금 소스에서 빌드한 실행 파일은 AVX2가 필요 없습니다.</p>
+            <p class="i18n-en">An installer or image up to v1.4 was run on a CPU without AVX2; on Linux check with
+                <span class="mono">grep -o 'avx2' /proc/cpuinfo | head -1</span>. Engines built from the current
+                source do not need AVX2.</p>
 
             <h3><span class="i18n-ko">Run이 "실행 파일이 없습니다" 오류로 실패합니다</span><span class="i18n-en">Run fails with "executable not found"</span></h3>
             <p class="i18n-ko"><strong>Windows:</strong> 설치 폴더의 <span class="mono">engine\</span> 안에 exe 3개가 있는지,

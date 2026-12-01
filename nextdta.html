@@ -40,36 +40,33 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/v2.css">
 </head>
 <body>
 <div class="page-bg" aria-hidden="true"></div>
 
 <a class="skip-link" href="#main"><span class="i18n-ko">본문으로 건너뛰기</span><span class="i18n-en">Skip to content</span></a>
 
-<!-- ============================================================ 헤더 (index · features · research 가 같은 헤더를 쓴다) -->
-<header class="topbar" id="top">
-    <div class="topbar__inner wrap">
-        <a class="brand" href="index.html">
-            <img src="assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="107" height="30">
-        </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav">
-            <span class="i18n-ko">메뉴</span><span class="i18n-en">Menu</span>
-        </button>
-        <nav class="sitenav" id="siteNav" aria-label="Site">
-            <a href="modules.html" aria-current="page"><span class="i18n-ko">모듈</span><span class="i18n-en">Modules</span></a>
-            <a href="features.html"><span class="i18n-ko">기능</span><span class="i18n-en">Features</span></a>
-            <a href="research.html"><span class="i18n-ko">연구</span><span class="i18n-en">Research</span></a>
-            <a href="index.html#start"><span class="i18n-ko">시작하기</span><span class="i18n-en">Get started</span></a>
-            <a href="docs/index.html"><span class="i18n-ko">사용자 가이드</span><span class="i18n-en">User guide</span></a>
-            <div class="sitenav__end">
-                <div class="lang-switch" role="group" aria-label="Language / 언어">
-                    <button type="button" data-lang="ko" aria-pressed="true">KO</button>
-                    <button type="button" data-lang="en" aria-pressed="false">EN</button>
-                </div>
-                <a class="btn btn--accent btn--sm" href="docs/installation.html"><span class="i18n-ko">설치하기</span><span class="i18n-en">Install</span></a>
-            </div>
-        </nav>
-    </div>
+<!-- ============================================================ 공통 머리글 (모든 페이지에 같은 내용, aria-current 만 다르다) -->
+<header class="sh">
+<div class="sh__in">
+<a class="sh__brand" href="index.html"><img src="assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="100" height="28"></a>
+<button class="sh__menu menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav"><span class="i18n-ko">메뉴</span><span class="i18n-en">Menu</span></button>
+<nav class="sh__nav" id="siteNav" aria-label="Site">
+<a href="platform.html">Platform</a>
+<a href="modules.html" aria-current="page">Modules</a>
+<a href="research.html">Research</a>
+<a href="download.html">Download</a>
+<a href="docs/index.html">User Guide</a>
+</nav>
+<div class="sh__end">
+<div class="sh__lang lang-switch" role="group" aria-label="Language / 언어">
+<button type="button" data-lang="ko" aria-pressed="true">KO</button>
+<button type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
+<a class="btn-gold sh__install" href="download.html"><span class="i18n-ko">설치하기</span><span class="i18n-en">Install</span></a>
+</div>
+</div>
 </header>
 
 <main id="main">
@@ -181,20 +178,35 @@
 </section>
 </main>
 
-<footer class="footer">
-    <div class="wrap">
-        <div class="footer__row">
-            <span>NextSIM · KAIST AIxMobility Lab</span>
-            <nav aria-label="Footer">
-                <a href="modules.html"><span class="i18n-ko">모듈</span><span class="i18n-en">Modules</span></a>
-                <a href="features.html"><span class="i18n-ko">기능</span><span class="i18n-en">Features</span></a>
-                <a href="research.html"><span class="i18n-ko">연구</span><span class="i18n-en">Research</span></a>
-                <a href="docs/index.html"><span class="i18n-ko">사용자 가이드</span><span class="i18n-en">User guide</span></a>
-                <a href="docs/installation.html"><span class="i18n-ko">설치</span><span class="i18n-en">Installation</span></a>
-                <a href="https://github.com/AIxMobility/nextsim-web/releases/latest" target="_blank" rel="noopener"><span class="i18n-ko">다운로드</span><span class="i18n-en">Downloads</span></a>
-            </nav>
-        </div>
-    </div>
+<!-- ============================================================ 공통 바닥글 -->
+<footer class="sf">
+<div class="sf__in">
+<div class="sf__top">
+<div class="sf__about">
+<img src="assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="93" height="26">
+<p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab에서 개발하고 있습니다. 공동 연구나 사용 방법에 관해 문의할 사항이 있다면 연구실 홈페이지를 통해 연락해 주세요.</p>
+<p class="i18n-en">NextSIM is developed at the KAIST AIxMobility Lab. For research collaboration or questions about using it, please contact us through the lab website.</p>
+<a href="http://aimobility.kaist.ac.kr">aimobility.kaist.ac.kr ↗</a>
+</div>
+<nav class="sf__nav" aria-label="Footer">
+<div class="sf__col">
+<span>NextSIM</span>
+<a href="platform.html">Platform</a>
+<a href="modules.html">Modules</a>
+<a href="research.html">Research</a>
+</div>
+<div class="sf__col">
+<span><span class="i18n-ko">시작하기</span><span class="i18n-en">Get started</span></span>
+<a href="download.html">Download</a>
+<a href="docs/index.html">User Guide</a>
+</div>
+</nav>
+</div>
+<div class="sf__bottom">
+<p><span class="i18n-ko">NextSIM은 비상업적 용도로만 사용할 수 있습니다. 상업적으로 이용하려면 연구실에 문의해 주세요. 연구에 활용했다면 <a href="research.html#cite">논문을 인용</a>해 주세요.</span><span class="i18n-en">NextSIM is for non-commercial use only. For commercial use, please contact the lab. If you use it in research, please <a href="research.html#cite">cite the paper</a>.</span></p>
+<p>© 2026 KAIST AIxMobility Lab</p>
+</div>
+</div>
 </footer>
 
 <script src="assets/site.js"></script>

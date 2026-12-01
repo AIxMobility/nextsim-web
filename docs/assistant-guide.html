@@ -19,6 +19,9 @@
             } else {
                 var saved = window.localStorage.getItem('nextsim-doc-lang-choice');
                 if (saved === 'en' || saved === 'ko') lang = saved;
+                // 설명서에서 고른 적이 없으면 NextSIM 화면 언어(Setup › Language, 사이트 공통 'nextsim.lang')를 따른다
+                var site = window.localStorage.getItem('nextsim.lang');
+                if (!lang && (site === 'en' || site === 'ko')) lang = site;
             }
         } catch (e) { /* 스토리지 차단 환경 무시 */ }
         if (!lang) {
@@ -537,7 +540,7 @@
         <div class="masthead">
             <h1><span class="i18n-ko">NextSIM Assistant 가이드</span><span class="i18n-en">NextSIM Assistant Guide</span></h1>
             <p class="i18n-ko">홈 화면과 NextSIM 화면 오른쪽의 <strong>Assistant</strong> 패널에 말로 묻고 시킵니다.
-                결과에서 막히는 곳을 찾고, 시뮬레이션을 돌려 비교하고, seed를 바꿔 여러 번 돌린 평균을 내고,
+                결과에서 막히는 곳을 찾고, 시뮬레이션을 돌려 비교하고, 시드를 바꿔 여러 번 돌린 평균을 내고,
                 링크·신호·노선을 고치는 일까지 할 수 있습니다. 숫자는 늘 결과 DB와 입력 파일을 조회한 값만 씁니다.</p>
             <p class="i18n-en">Ask the <strong>Assistant</strong> panel on the right of the home page and the NextSIM page,
                 in plain words. It finds where a result is congested, runs and compares simulations, repeats a run with
@@ -562,9 +565,9 @@
             <div class="tablewrap i18n-ko"><table>
                 <thead><tr><th>할 수 있는 일</th><th>예</th></tr></thead>
                 <tbody>
-                    <tr><td>네트워크·결과 질문</td><td>"부천 네트워크 설명해줘", "제일 막히는 링크 어디야?", "정류장 배차 간격이 들쭉날쭉한 곳은?"</td></tr>
-                    <tr><td>실행과 비교</td><td>"seed 7로 다시 돌려서 비교해줘"</td></tr>
-                    <tr><td>배치 실험</td><td>"seed 5개로 반복해서 평균이랑 신뢰구간 보여줘", "시나리오 1과 3을 seed 5개로 비교해줘"</td></tr>
+                    <tr><td>네트워크·결과 질문</td><td>"부천 네트워크 설명해줘", "제일 막히는 링크 어디야?", "가장 막히는 교차로는?", "이 차량 왜 늦었어?", "정류장 운행간격이 들쭉날쭉한 곳은?"</td></tr>
+                    <tr><td>실행과 비교</td><td>"시드 7로 다시 돌려서 비교해줘"</td></tr>
+                    <tr><td>배치 실험</td><td>"시드 5개로 반복해서 평균이랑 신뢰구간 보여줘", "시나리오 1과 3을 시드 5개로 비교해줘"</td></tr>
                     <tr><td>편집</td><td>"이 링크 차로를 4개로 늘려줘", "정류장 두 곳을 잇는 버스 노선 만들어줘", "수요 10% 올린 시나리오 만들어줘"</td></tr>
                     <tr><td>화면 조작</td><td>"8시 15분으로 옮겨줘", "이 교차로 3D로 보여줘", "지금 화면 캡처해줘"</td></tr>
                 </tbody>
@@ -572,7 +575,7 @@
             <div class="tablewrap i18n-en"><table>
                 <thead><tr><th>What</th><th>For example</th></tr></thead>
                 <tbody>
-                    <tr><td>Questions on networks and results</td><td>"Describe the bucheon network", "Where is the worst congestion?", "Which stops have the most irregular headways?"</td></tr>
+                    <tr><td>Questions on networks and results</td><td>"Describe the bucheon network", "Where is the worst congestion?", "Which intersection is most congested?", "Why was this vehicle late?", "Which stops have the most irregular headways?"</td></tr>
                     <tr><td>Runs and comparisons</td><td>"Run again with seed 7 and compare"</td></tr>
                     <tr><td>Batch experiments</td><td>"Repeat with 5 seeds and show the mean and confidence interval", "Compare scenarios 1 and 3 over 5 seeds"</td></tr>
                     <tr><td>Edits</td><td>"Give this link 4 lanes", "Make a bus line between these two stops", "Make a scenario with 10% more demand"</td></tr>
@@ -593,7 +596,7 @@
                 <li>상단바의 <strong>Assistant</strong> 버튼을 누르거나 <kbd>Ctrl</kbd>+<kbd>J</kbd>로 패널을 엽니다.</li>
                 <li>처음에는 <strong>Before you start</strong> 카드가 뜹니다. 어떤 데이터가 바깥 AI 서비스로 가는지 읽고
                     <strong>I understand, continue</strong>를 누릅니다(<a href="#privacy">보내는 데이터</a>).</li>
-                <li>패널 위쪽 톱니바퀴(<strong>Assistant settings</strong>)를 엽니다. <strong>AI provider</strong>에서
+                <li>패널 위쪽 톱니바퀴(<strong>Assistant setting</strong>)를 엽니다. <strong>AI provider</strong>에서
                     <strong>Anthropic API key</strong> 또는 <strong>OpenAI API key</strong>를 고르고, 키를 붙여 넣은 뒤 <strong>Save</strong>를 누릅니다.
                     키는 console.anthropic.com 또는 platform.openai.com에서 만듭니다.</li>
                 <li>입력창에 질문을 쓰고 <kbd>Enter</kbd>로 보냅니다. 줄을 바꾸려면 <kbd>Shift</kbd>+<kbd>Enter</kbd>입니다.</li>
@@ -602,7 +605,7 @@
                 <li>Press <strong>Assistant</strong> in the top bar, or <kbd>Ctrl</kbd>+<kbd>J</kbd>.</li>
                 <li>The first time, a <strong>Before you start</strong> card explains what is sent to the outside AI
                     service. Read it and press <strong>I understand, continue</strong> (<a href="#privacy">data sent</a>).</li>
-                <li>Open the cog (<strong>Assistant settings</strong>) at the top of the panel. Under <strong>AI provider</strong>
+                <li>Open the cog (<strong>Assistant setting</strong>) at the top of the panel. Under <strong>AI provider</strong>
                     choose <strong>Anthropic API key</strong> or <strong>OpenAI API key</strong>, paste the key and press
                     <strong>Save</strong>. Keys are made at console.anthropic.com or platform.openai.com.</li>
                 <li>Type a question and press <kbd>Enter</kbd>. <kbd>Shift</kbd>+<kbd>Enter</kbd> starts a new line.</li>
@@ -613,7 +616,7 @@
                     <tr><td>Model</td><td>제공자의 모델 이름. 비워 두면 기본 모델을 씁니다.</td></tr>
                     <tr><td>Effort</td><td>low · medium · high. 높을수록 오래 생각하고 토큰을 더 씁니다.</td></tr>
                     <tr><td>Tool calls per answer</td><td>답 하나에서 부를 수 있는 도구 수 (기본 12).</td></tr>
-                    <tr><td>Tokens per conversation</td><td>대화 하나의 토큰 상한 (기본 1,000,000). 넘으면 새 대화를 시작합니다.</td></tr>
+                    <tr><td>Tokens per conversation</td><td>대화 하나의 토큰 상한 (기본 1,000,000). 캐시에서 다시 읽은 토큰은 1/10로 셉니다. 넘으면 새 대화를 시작합니다.</td></tr>
                 </tbody>
             </table></div>
             <div class="tablewrap i18n-en"><table>
@@ -622,7 +625,7 @@
                     <tr><td>Model</td><td>The provider's model id. Leave it empty for the default.</td></tr>
                     <tr><td>Effort</td><td>low, medium or high. Higher effort thinks longer and uses more tokens.</td></tr>
                     <tr><td>Tool calls per answer</td><td>How many tools one answer may call (default 12).</td></tr>
-                    <tr><td>Tokens per conversation</td><td>Token limit of one conversation (default 1,000,000). Start a new conversation when it is reached.</td></tr>
+                    <tr><td>Tokens per conversation</td><td>Token limit of one conversation (default 1,000,000). Tokens read again from the cache count as one tenth. Start a new conversation when it is reached.</td></tr>
                 </tbody>
             </table></div>
             <div class="tip i18n-ko"><strong>키는 이 컴퓨터에만 있습니다.</strong> 설정은 Windows에서는
@@ -641,21 +644,22 @@
         <section id="panel">
             <h2><span class="i18n-ko">패널 구성</span><span class="i18n-en">The panel</span></h2>
             <ul class="i18n-ko">
-                <li><strong>위쪽 버튼</strong>: 지난 대화(<strong>Past conversations</strong>), 새 대화(<strong>New conversation</strong>),
+                <li><strong>위쪽 버튼</strong>: 지난 대화(<strong>Past conversation</strong>), 새 대화(<strong>New conversation</strong>),
                     설정, 넓히기(차트와 표를 크게 볼 때), 접기(<strong>Collapse to a bar</strong>: 지도 아래 입력 바만 남김), 닫기(대화는 남습니다).</li>
-                <li><strong>맥락 칩</strong>: 입력창 위에 지금 네트워크·모드·시나리오·선택한 링크나 노드·재생 시각이 보입니다.
-                    Assistant는 "이 링크", "여기", "지금"을 이 칩으로 알아듣습니다. 선택과 시각 칩은 × 로 빼고 물을 수 있습니다.</li>
+                <li><strong>맥락 칩</strong>: 입력창 위에 지금 네트워크·모드·시나리오·선택한 링크나 노드(Run 모드에서는 차량 정보 패널에 띄운 차량)·재생 시각이 보입니다.
+                    Assistant는 "이 링크", "이 차량", "여기", "지금"을 이 칩으로 알아듣습니다. 선택과 시각 칩은 × 로 빼고 물을 수 있습니다.</li>
                 <li><strong>입력창</strong>: <em>Ask, or type / for commands</em>. 답하는 동안 보내기 버튼이 <strong>Stop</strong>으로 바뀝니다.
                     Stop은 답과 그 답이 시작한 실행을 함께 멈춥니다.</li>
                 <li><strong>아래 줄</strong>: 쓰고 있는 제공자와 모델, 이 대화의 토큰 수(Anthropic 키면 대략의 비용),
                     <strong>Report a wrong answer</strong>.</li>
             </ul>
             <ul class="i18n-en">
-                <li><strong>Top buttons</strong>: <strong>Past conversations</strong>, <strong>New conversation</strong>,
+                <li><strong>Top buttons</strong>: <strong>Past conversation</strong>, <strong>New conversation</strong>,
                     settings, widen (for large charts and tables), <strong>Collapse to a bar</strong> (leaves only an input bar
                     under the map) and close (the conversation stays).</li>
                 <li><strong>Context chips</strong> above the input show the network, mode, scenario, the selected link or node
-                    and the playback time. "This link", "here" and "now" refer to them. Remove the selection or time chip with ×
+                    (in Run mode, the vehicle in the vehicle info panel) and the playback time. "This link", "this vehicle",
+                    "here" and "now" refer to them. Remove the selection or time chip with ×
                     to ask without it.</li>
                 <li><strong>Input</strong>: <em>Ask, or type / for commands</em>. While an answer is running the send button
                     turns into <strong>Stop</strong>, which stops the answer and any run it started.</li>
@@ -686,7 +690,45 @@
                 <li><strong>Charts</strong>: delay of a few links over time (for example per 5 minutes); easier to read in the
                     widened panel.</li>
             </ul>
-            <div class="tip i18n-ko"><strong>어느 결과인지 확인하세요.</strong> 결과 카드 아래에는 그 결과의 네트워크·시나리오·seed가 적힙니다.
+            <h3 id="quick-answers"><span class="i18n-ko">빠른 답 (AI 없이)</span><span class="i18n-en">Quick answers (no AI)</span></h3>
+            <p class="i18n-ko">NextSIM 의 빈 대화에는 <strong>주제별 도움말</strong> 칩이 설명서와 화면 구조대로 묶여 있습니다.
+                <em>공통</em>(시작하기, 파일과 Assistant), <em>Edit 모드</em>(왼쪽 워크스페이스 줄과 같은 도로망 · 운영 · 수요 · 대중교통 · 시나리오),
+                <em>Run 모드</em>(실행 · 재생과 보기 · 결과 분석)이고, 칩 옆에 그 영역의 탭 이름이 작게 붙습니다.
+                칩을 누르면 그 영역에서 자주 묻는 질문 목록이 뜨고, 질문을 고르면 답이 열립니다. 입력창에 "신호", "버스전용차로", "차가 안 보여요"처럼
+                치기만 해도 설명서에서 맞는 답이 입력창 위에 후보로 뜹니다. 띄어쓰기나 조사가 달라도 찾고, 영어로 쳐도 됩니다.</p>
+            <ul class="i18n-ko">
+                <li>후보를 누르거나 ↑↓ 로 고르고 Enter 를 누르면 모델을 부르지 않고 바로 답 카드가 열립니다. 고르지 않고 Enter 를 누르면 지금처럼 AI 에게 묻습니다.
+                    데이터 안내에 동의하기 전에는 첫 후보가 미리 골라져 있습니다.</li>
+                <li>카드에는 짧은 답, 단계마다 그 단추를 짚는 <strong>보기</strong>(<strong>Find</strong> 와 같은 목록), 설명서의 그 절로 가는 링크가 있습니다.</li>
+                <li><strong>내 입력 점검</strong> 은 네트워크·입력 탭·저장 안 한 탭·마지막 실패를, <strong>결과 점검</strong> 은 생성·움직임·도착·끝에 남음·제거 차량 수를 보이고,
+                    문제는 <em>문제 → 근거 → 고치는 법 → 다시 실행한 뒤 볼 것</em> 순서로 적습니다.</li>
+                <li>안내 언어는 NextSIM 화면 언어(<strong>Setup</strong> 메뉴 맨 아래 <strong>Language</strong>, 기본 영어)와 같은 설정입니다.
+                    칩 머리, 후보 목록, 카드 머리의 <strong>한국어 | English</strong> 로 바꿔도 화면 전체가 함께 바뀌고, 고른 언어는 이 브라우저에 남습니다.
+                    글 없이 / 명령만 보낼 때 Assistant 가 답하는 언어도 이것을 따릅니다.</li>
+                <li>아무것도 밖으로 보내지 않으므로 키나 동의 없이 쓸 수 있고, 대화 기록에는 남지 않습니다. 더 물을 것이 있으면
+                    <strong>Assistant에게 묻기</strong> 로 친 질문을 모델에 넘깁니다.</li>
+            </ul>
+            <p class="i18n-en">An empty NextSIM conversation shows nine <strong>Help by topic</strong> chips grouped like the guides and the screen:
+                <em>Everywhere</em> (getting started, files and the Assistant), <em>Edit mode</em> (road network, operations, demand,
+                public transit and scenarios, as on the workspace rail) and <em>Run mode</em> (running, playback and display,
+                analysing results). Each chip shows the tabs it covers. A chip lists the common questions of
+                that area; pick one to open its answer. As you type words such as "signal", "bus lane" or "vehicles not visible", matching
+                answers from the guides appear above the input box, in Korean or English.</p>
+            <ul class="i18n-en">
+                <li>Click a suggestion, or pick it with ↑↓ and press Enter, to open the answer at once without the model. Enter without
+                    picking asks the AI as before. Until you accept the data notice, the first suggestion is picked for you.</li>
+                <li>The card has a short answer, a <strong>Show</strong> button per step that points at the control (the same list as
+                    <strong>Find</strong>), and a link to that section of the guide.</li>
+                <li><strong>Check my inputs</strong> (network, input tabs, unsaved tabs, last run failure) and <strong>Check the result</strong>
+                    (generated, moved, arrived, still on the road, removed) list problems as <em>problem → evidence → fix → what to
+                    check after running again</em>.</li>
+                <li>The guide language is the NextSIM screen language (<strong>Language</strong> at the bottom of the <strong>Setup</strong> menu,
+                    English by default). <strong>한국어 | English</strong> on the chips, the suggestions and each card switches the whole screen
+                    with it; the choice is kept in this browser, and a bare / command is answered in it too.</li>
+                <li>Nothing leaves the computer, so this works without a key or the data notice, and it is not saved in the conversation
+                    history. <strong>Ask the Assistant</strong> passes your question to the model.</li>
+            </ul>
+            <div class="tip i18n-ko"><strong>어느 결과인지 확인하세요.</strong> 결과 카드 아래에는 그 결과의 네트워크·시나리오·시드가 적힙니다.
                 화면의 네트워크와 다른 결과라면 Assistant가 먼저 알려 줍니다. 답이 틀렸다고 생각되면 <strong>Report a wrong answer</strong>로
                 대화를 이 작업 폴더의 <code>.assistant/reports</code>에 남겨 주세요.</div>
             <div class="tip i18n-en"><strong>Check which result it is.</strong> Result cards name the network, scenario and
@@ -708,10 +750,12 @@
                 <tbody>
                     <tr><td><code>/summary</code></td><td></td><td>지금 결과의 KPI 카드와 한두 문장 판단</td></tr>
                     <tr><td><code>/bottleneck</code></td><td>[시간대] [개수]</td><td>지체가 큰 링크 순위, 지도에 번호 핀</td></tr>
+                    <tr><td><code>/why</code></td><td>[링크 또는 노드 id] [시간대]</td><td>막히는 원인 추정과 근거, 하류 대기 행렬이면 시작점까지</td></tr>
                     <tr><td><code>/compare</code></td><td>[실행 A] [실행 B]</td><td>두 실행 비교 (기본: 이전 실행과 지금 결과)</td></tr>
                     <tr><td><code>/run</code></td><td>[시나리오] [seed]</td><td>화면의 네트워크를 실행한 뒤 KPI 카드</td></tr>
                     <tr><td><code>/batch</code></td><td>[실행 수] [시나리오 A] [시나리오 B]</td><td>seed 여러 개로 반복해 평균과 95% 구간</td></tr>
-                    <tr><td><code>/stops</code></td><td>[노선]</td><td>배차 간격이 고르지 않은 정류장</td></tr>
+                    <tr><td><code>/closure</code></td><td>&lt;링크 id&gt; [차로] [시작 시각] [지속 분]</td><td>차로를 막았을 때의 영향: 지체, 대기 행렬 범위, 우회, 회복. 입력 파일은 그대로</td></tr>
+                    <tr><td><code>/stops</code></td><td>[노선]</td><td>실제 운행간격이 고르지 않은 정류장</td></tr>
                     <tr><td><code>/network</code></td><td>[네트워크]</td><td>네트워크 카드와 설명</td></tr>
                     <tr><td><code>/howto</code></td><td>[할 일]</td><td>NextSIM에서 그 일을 하는 순서</td></tr>
                 </tbody>
@@ -721,32 +765,50 @@
                 <tbody>
                     <tr><td><code>/summary</code></td><td></td><td>KPI card of the current result and a short verdict</td></tr>
                     <tr><td><code>/bottleneck</code></td><td>[time window] [count]</td><td>Links ranked by delay, pinned on the map</td></tr>
+                    <tr><td><code>/why</code></td><td>[link or node id] [time window]</td><td>Likely cause of the congestion with its evidence, traced to where a downstream queue starts</td></tr>
                     <tr><td><code>/compare</code></td><td>[run A] [run B]</td><td>Compare two runs (default: the previous run and the current one)</td></tr>
                     <tr><td><code>/run</code></td><td>[scenario] [seed]</td><td>Run the network on screen, then its KPI card</td></tr>
                     <tr><td><code>/batch</code></td><td>[runs] [scenario A] [scenario B]</td><td>Repeat with several seeds: mean and 95% interval</td></tr>
+                    <tr><td><code>/closure</code></td><td>&lt;link id&gt; [lanes] [start time] [duration min]</td><td>Impact of closing lanes: delay, queue reach, detours and recovery. The input files stay unchanged</td></tr>
                     <tr><td><code>/stops</code></td><td>[line]</td><td>Stops with the most irregular headways</td></tr>
                     <tr><td><code>/network</code></td><td>[network]</td><td>Network card and description</td></tr>
                     <tr><td><code>/howto</code></td><td>[task]</td><td>Steps to do that task in NextSIM</td></tr>
                 </tbody>
             </table></div>
+            <p class="i18n-ko">실행이 두 번 이상 필요한 요청(<code>/closure</code>, 여러 seed, 바꾸고 돌려서 비교)은 먼저 <strong>Experiment plan</strong>
+                카드를 보여 줍니다. 목표, 비교할 것, 시나리오, seed, 판단 지표, 실행 횟수를 확인하고 <strong>Start</strong>를 누르면
+                그 계획의 실행은 다시 묻지 않고 이어서 돕니다. <strong>Edit</strong>를 누르고 바꿀 내용을 말하면 계획을 다시 냅니다.
+                네트워크 편집은 지금처럼 변경 카드에서 따로 받습니다.</p>
+            <p class="i18n-en">A request that needs two or more runs (<code>/closure</code>, several seeds, edit then run and
+                compare) first shows an <strong>Experiment plan</strong> card. Check the goal, what is compared, the scenario,
+                seeds, deciding metrics and the number of runs, then press <strong>Start</strong>: the runs of that plan follow
+                without asking again. Press <strong>Edit</strong> and say what to change to get a new plan. Edits to the
+                network are still accepted on their own change card.</p>
+            <p class="i18n-ko"><code>/why</code>의 원인은 실행 결과에 규칙을 적용해 읽은 추정입니다. 카드의 근거(대기 행렬이 링크를 채운 정도,
+                포화도 v/c, 녹색시간, 적신호 한 번보다 오래 기다린 차량 비율)를 함께 보세요. <code>/closure</code>는 같은 seed로 이벤트
+                없이 한 번, 있게 한 번을 사본에서 돌립니다. seed 하나의 작은 차이는 무작위 변동일 수 있습니다.</p>
+            <p class="i18n-en">The causes of <code>/why</code> are rule-based readings of the run, not measurements. Read them
+                with the evidence on the card (how full the queue made the link, v/c, green time, the share of vehicles that
+                waited longer than one red). <code>/closure</code> runs once without and once with the event, in copies, with
+                the same seed. A small difference from one seed can be random variation.</p>
         </section>
 
         <!-- ================================================== 실행 -->
         <section id="runs">
             <h2><span class="ws-badge" style="--ws: var(--hue-play)">Run</span> <span class="i18n-ko">실행과 비교</span><span class="i18n-en">Runs and comparisons</span></h2>
-            <p class="i18n-ko">"seed 2로 다시 돌려서 비교해줘"처럼 말하면 Assistant가 <strong>실행 카드</strong>를 띄웁니다. 대화에서 처음 실행할 때는
+            <p class="i18n-ko">"시드 2로 다시 돌려서 비교해줘"처럼 말하면 Assistant가 <strong>실행 카드</strong>를 띄웁니다. 대화에서 처음 실행할 때는
                 카드의 <strong>Run</strong>을 눌러야 시작하고, 같은 대화의 다음 실행부터는 바로 시작합니다. 진행률은 카드와 Run 모드의 진행 표시에 함께 보이고
-                <strong>Cancel run</strong>으로 멈춥니다.</p>
+                <strong>Stop run</strong>(시뮬레이션 중단)으로 멈춥니다.</p>
             <p class="i18n-en">Say something like "run again with seed 2 and compare" and the Assistant shows a
                 <strong>run card</strong>. The first run of a conversation starts only when you press <strong>Run</strong>;
                 later runs in the same conversation start at once. Progress shows on the card and in Run mode, and
-                <strong>Cancel run</strong> stops it.</p>
+                <strong>Stop run</strong> stops it.</p>
             <ul class="i18n-ko">
                 <li>실행은 <em>저장된</em> 파일로 돕니다. 저장하지 않은 편집이 있으면 카드에 <strong>Run saved files</strong>와
                     <strong>Save all &amp; run</strong>이 나옵니다. 뒤의 것은 모든 탭을 저장한 뒤 실행합니다.</li>
                 <li>새 결과가 지금 결과를 대신하고, 바로 전 결과는 비교용으로 남습니다(최근 두 개). 오래 둘 결과는 "이 결과 baseline으로 남겨줘"처럼 말하면 이름을 붙여 보관합니다.</li>
                 <li><strong>비교 카드</strong>는 두 실행의 KPI와 차이, 지체가 가장 많이 바뀐 링크를 보여 주고, 두 실행의 입력이 어디서 다른지 적습니다.
-                    seed만 다른 두 실행의 차이는 무작위 변동이므로 결론을 내리려면 <a href="#batch">배치 실험</a>을 쓰세요.</li>
+                    시드만 다른 두 실행의 차이는 무작위 변동이므로 결론을 내리려면 <a href="#batch">배치 실험</a>을 쓰세요.</li>
             </ul>
             <ul class="i18n-en">
                 <li>Runs use the <em>saved</em> files. With unsaved edits the card offers <strong>Run saved files</strong> and
@@ -762,15 +824,15 @@
         <!-- ================================================== 배치 -->
         <section id="batch">
             <h2><span class="ws-badge" style="--ws: var(--hue-play)">Batch</span> <span class="i18n-ko">배치 실험</span><span class="i18n-en">Batch experiments</span></h2>
-            <p class="i18n-ko">같은 입력을 seed만 바꿔 여러 번 돌리고, KPI마다 평균과 95% 신뢰구간, 최솟값–최댓값을 냅니다.
-                "seed 5개로 반복해서 평균 보여줘"나 <code>/batch</code>로 시작합니다.</p>
+            <p class="i18n-ko">같은 입력을 시드만 바꿔 여러 번 돌리고, KPI마다 평균과 95% 신뢰구간, 최솟값–최댓값을 냅니다.
+                "시드 5개로 반복해서 평균 보여줘"나 <code>/batch</code>로 시작합니다.</p>
             <p class="i18n-en">Runs the same inputs several times with different seeds and reports each KPI's mean, 95%
                 confidence interval and range. Start it with "repeat with 5 seeds and show the mean", or <code>/batch</code>.</p>
             <ul class="i18n-ko">
                 <li>배치는 오래 걸리므로 대화에서 실행을 허락했어도 <strong>매번</strong> 실행 카드에서 묻습니다.</li>
                 <li>실행마다 저장된 입력을 따로 복사해 돌리므로 <strong>지금 결과와 이전 결과는 그대로</strong> 남습니다. 배치는 KPI만 남기고 실행 파일은 지웁니다.</li>
                 <li>컴퓨터 코어 수에 따라 최대 4개를 동시에 돌립니다. 배치가 도는 동안에는 다른 실행을 시작할 수 없습니다.</li>
-                <li><strong>두 시나리오 비교</strong>: "시나리오 1과 3을 seed 5개로 비교해줘". 같은 seed끼리 짝지어 B − A를 냅니다.</li>
+                <li><strong>두 시나리오 비교</strong>: "시나리오 1과 3을 시드 5개로 비교해줘". 같은 seed끼리 짝지어 B − A를 냅니다.</li>
                 <li><strong>편집 전후 비교</strong>: 편집 전에 배치를 한 번 돌리고, 편집·저장 뒤 "아까 배치와 비교해줘"라고 하면 그 배치를 기준으로 비교합니다.</li>
             </ul>
             <ul class="i18n-en">
@@ -783,7 +845,7 @@
                     with the earlier batch" uses it as the baseline.</li>
             </ul>
             <div class="tip i18n-ko"><strong>회색 차이는 차이가 아닙니다.</strong> 비교 카드의 B − A 아래 ±값은 95% 구간입니다.
-                구간이 0을 넘나들면 회색으로 그려지고, 그 차이는 seed에 따른 흔들림과 구별되지 않습니다. 실행 수를 늘리면 구간이 좁아집니다.</div>
+                구간이 0을 넘나들면 회색으로 그려지고, 그 차이는 시드에 따른 흔들림과 구별되지 않습니다. 실행 수를 늘리면 구간이 좁아집니다.</div>
             <div class="tip i18n-en"><strong>A grey difference is not a difference.</strong> The ± under B − A is the 95%
                 interval. When it crosses 0 the value is grey: it cannot be told apart from seed-to-seed variation. More runs
                 narrow the interval.</div>
@@ -800,19 +862,21 @@
             <div class="tablewrap i18n-ko"><table>
                 <thead><tr><th>대상</th><th>할 수 있는 편집</th></tr></thead>
                 <tbody>
-                    <tr><td>링크·노드</td><td>차로 수·속도 등 속성 변경, 링크 추가·삭제·방향 뒤집기·나누기, 노드 합치기</td></tr>
-                    <tr><td>신호</td><td>현시 시간·주기·옵셋 변경, 신호 추가</td></tr>
-                    <tr><td>대중교통</td><td>정류장 추가·삭제, 정류장을 잇는 버스 노선 만들기·지우기</td></tr>
-                    <tr><td>시나리오</td><td>시나리오 복제, 행렬별 수요 배율 (예: OD 1 × 1.1)</td></tr>
+                    <tr><td>링크·노드</td><td>차로 수·속도 등 속성 변경, 링크 추가·삭제·방향 뒤집기·나누기, 노드 합치기, 버스·트램·HOV 전용 차로(운영 시간 포함), micro/meso 지정</td></tr>
+                    <tr><td>신호</td><td>현시 시간·주기·옵셋 변경(시간대별 계획 중 하나), 신호 추가</td></tr>
+                    <tr><td>대중교통</td><td>정류장 추가·삭제, 정류장을 잇는 버스 노선 만들기·지우기, 노선 배차간격·이름 변경</td></tr>
+                    <tr><td>시나리오·수요</td><td>시나리오 복제, 시작 시각·기간·워밍업·차량 OD 행렬 변경, 행렬별 수요 배율 (예: OD 1 × 1.1), OD 쌍의 수요 변경</td></tr>
+                    <tr><td>이벤트</td><td>사고·차로 차단·기상·교통 통제·속도 제한 이벤트 추가</td></tr>
                 </tbody>
             </table></div>
             <div class="tablewrap i18n-en"><table>
                 <thead><tr><th>What</th><th>Edits</th></tr></thead>
                 <tbody>
-                    <tr><td>Links and nodes</td><td>Lanes, speed and other attributes; add, delete, reverse or split links; merge nodes</td></tr>
-                    <tr><td>Signals</td><td>Phase durations, cycle and offset; add a signal</td></tr>
-                    <tr><td>Transit</td><td>Add or delete stops; make or delete a bus line through given stops</td></tr>
-                    <tr><td>Scenarios</td><td>Clone a scenario; demand scale per matrix (for example OD 1 × 1.1)</td></tr>
+                    <tr><td>Links and nodes</td><td>Lanes, speed and other attributes; add, delete, reverse or split links; merge nodes; bus, tram or HOV lanes (with operating hours); micro or meso</td></tr>
+                    <tr><td>Signals</td><td>Phase durations, cycle and offset (one time-of-day plan at a time); add a signal</td></tr>
+                    <tr><td>Transit</td><td>Add or delete stops; make or delete a bus line through given stops; change a line's dispatch interval or name</td></tr>
+                    <tr><td>Scenarios and demand</td><td>Clone a scenario; start time, duration, warm-up and vehicle OD matrix; demand scale per matrix (for example OD 1 × 1.1); demand of single OD pairs</td></tr>
+                    <tr><td>Events</td><td>Add an incident, lane closure, weather, traffic control or speed limit event</td></tr>
                 </tbody>
             </table></div>
             <ul class="i18n-ko">
@@ -864,11 +928,11 @@
         <!-- ================================================== 대화 -->
         <section id="conversations">
             <h2><span class="i18n-ko">대화 기록</span><span class="i18n-en">Conversations</span></h2>
-            <p class="i18n-ko">대화는 이 작업 폴더의 <code>.assistant/conversations</code>에 남습니다. <strong>Past conversations</strong>에서 제목과 내용으로 찾고,
+            <p class="i18n-ko">대화는 이 작업 폴더의 <code>.assistant/conversations</code>에 남습니다. <strong>Past conversation</strong>에서 제목과 내용으로 찾고,
                 이름을 바꾸거나 지울 수 있습니다. 홈에서 시작한 대화는 NextSIM으로 넘어가도 같은 대화로 이어집니다.
                 패널을 닫아도 대화는 남고, 답하는 중에 페이지를 떠나면 그 답은 거기서 멈춥니다(시작한 실행은 서버에서 계속 돕니다).</p>
             <p class="i18n-en">Conversations are kept in <code>.assistant/conversations</code> of this workspace.
-                <strong>Past conversations</strong> searches titles and messages, and renames or deletes conversations. A
+                <strong>Past conversation</strong> searches titles and messages, and renames or deletes conversations. A
                 conversation started on the home page continues when you move to NextSIM. Closing the panel keeps the
                 conversation; leaving the page during an answer stops the answer there (a run it started keeps going on the server).</p>
         </section>
@@ -880,8 +944,8 @@
                 <li><strong>보내는 것</strong>: 사용자가 쓴 글, 화면 상태(모드, 네트워크 이름, 선택, 재생 시각), 결과 요약과 조회 결과, NextSim 가이드 문서.</li>
                 <li><strong>보내지 않는 것</strong>: 네트워크 XML 등 입력 파일 원본, API 키.</li>
                 <li>보내는 곳은 설정에서 고른 제공자(Anthropic 또는 OpenAI)뿐입니다. 연구 데이터를 바깥으로 보내면 안 되는 과제라면 쓰기 전에 확인하세요.</li>
-                <li><strong>비용</strong>은 사용자의 키로 제공자에게 청구됩니다. 질문 하나는 보통 도구 몇 번과 수만 토큰이고, 같은 대화에서는 앞부분이 캐시되어 싸집니다.
-                    대화마다 토큰 상한이 있어 정해 둔 양을 넘지 않습니다.</li>
+                <li><strong>비용</strong>은 사용자의 키로 제공자에게 청구됩니다. 질문 하나는 보통 도구 몇 번과 수만 토큰이고, 같은 대화에서는 앞부분이 캐시되어 싸지고,
+                    지난 질문의 긴 도구 결과는 줄여서 보냅니다. 대화마다 토큰 상한이 있어 정해 둔 양을 넘지 않습니다.</li>
             </ul>
             <ul class="i18n-en">
                 <li><strong>Sent</strong>: your messages, the screen state (mode, network name, selection, playback time),
@@ -890,8 +954,9 @@
                 <li>Data goes only to the provider chosen in the settings (Anthropic or OpenAI). Check first if your project
                     does not allow research data to leave the lab.</li>
                 <li><strong>Cost</strong> is billed by the provider to your key. A question usually takes a few tool calls and
-                    tens of thousands of tokens; within one conversation the earlier part is cached and cheaper. Each
-                    conversation has a token limit, so it never goes past the amount you set.</li>
+                    tens of thousands of tokens; within one conversation the earlier part is cached and cheaper, and long tool results
+                    from earlier questions are shortened. Each conversation has a token limit, so it never goes past the amount
+                    you set.</li>
             </ul>
         </section>
 
@@ -907,7 +972,7 @@
                     <tr><td><em>This conversation reached its token limit</em></td><td>새 대화(<strong>+</strong>)를 시작하거나 설정의 상한을 올립니다.</td></tr>
                     <tr><td>3D가 열리지 않음</td><td>WebGL을 쓸 수 없는 브라우저입니다. Chrome·Edge 최신판을 쓰세요. 3D는 Run 모드에서만 됩니다.</td></tr>
                     <tr><td>캡처 파일이 어디 있나요?</td><td>브라우저의 다운로드 폴더입니다. 파일 이름은 <code>nextsim-&lt;네트워크&gt;-t&lt;시각&gt;-&lt;날짜&gt;</code> 꼴입니다.</td></tr>
-                    <tr><td>답이 영어로 나옴</td><td>한국어로 물으면 한국어로 답합니다. / 명령만 쓸 때는 브라우저 언어를 따릅니다.</td></tr>
+                    <tr><td>답이 영어로 나옴</td><td>한국어로 물으면 한국어로 답합니다. / 명령만 쓸 때는 빠른 답의 <strong>한국어 | English</strong> 에서 고른 언어를 따릅니다.</td></tr>
                     <tr><td>숫자가 의심스러움</td><td>카드 아래의 실행 정보(네트워크·시나리오·seed)를 확인하고, <strong>Report a wrong answer</strong>로 남겨 주세요.</td></tr>
                 </tbody>
             </table></div>
@@ -920,7 +985,7 @@
                     <tr><td><em>This conversation reached its token limit</em></td><td>Start a new conversation (<strong>+</strong>) or raise the limit in the settings.</td></tr>
                     <tr><td>3D does not open</td><td>The browser cannot start WebGL; use a current Chrome or Edge. 3D works in Run mode only.</td></tr>
                     <tr><td>Where are the captures?</td><td>In the browser's downloads folder, named like <code>nextsim-&lt;network&gt;-t&lt;time&gt;-&lt;date&gt;</code>.</td></tr>
-                    <tr><td>Answers come in the wrong language</td><td>The Assistant answers in the language you write in; a bare / command follows the browser language.</td></tr>
+                    <tr><td>Answers come in the wrong language</td><td>The Assistant answers in the language you write in; a bare / command follows the language picked with <strong>한국어 | English</strong> on the quick answers.</td></tr>
                     <tr><td>A number looks wrong</td><td>Check the run under the card (network, scenario, seed) and send it with <strong>Report a wrong answer</strong>.</td></tr>
                 </tbody>
             </table></div>

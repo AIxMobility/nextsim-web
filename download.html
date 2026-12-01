@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NextSIM — Download</title>
+<meta name="description" content="Download NextSIM: the Windows installer, the Linux/WSL distribution, Docker and building from source, with requirements and release history.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:title" content="NextSIM — Download">
+<meta property="og:description" content="Windows 10/11 64비트에서는 설치 파일 하나로 바로 시작할 수 있습니다. Linux·WSL용 배포판, Docker, 소스 빌드 방법도 함께 안내합니다.">
+<meta property="og:image" content="assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<script>
+    /* 언어를 body 파싱 전에 정해 잘못된 언어가 잠깐 보이는 것을 막는다.
+       사용자 가이드(docs/)와 같은 키를 써서 사이트 전체에서 선택이 유지된다.
+       우선순위: ?lang= → 저장된 선택 → 브라우저 언어 → 한국어 */
+    (function () {
+        var root = document.documentElement;
+        var lang = null;
+        try {
+            var q = new URLSearchParams(window.location.search).get('lang');
+            if (q === 'en' || q === 'ko') lang = q;
+            if (!lang) {
+                var saved = window.localStorage.getItem('nextsim-doc-lang');
+                if (saved === 'en' || saved === 'ko') lang = saved;
+            }
+        } catch (e) { /* 스토리지 차단 환경 무시 */ }
+        if (!lang) lang = /^ko\b/i.test(navigator.language || '') ? 'ko' : 'en';
+        root.setAttribute('data-lang', lang);
+        root.setAttribute('lang', lang);
+    })();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/v2.css">
+</head>
+<body class="v2">
+<a class="skip-link" href="#main"><span class="i18n-ko">본문으로 건너뛰기</span><span class="i18n-en">Skip to content</span></a>
+
+<!-- ============================================================ 공통 머리글 (모든 페이지에 같은 내용, aria-current 만 다르다) -->
+<header class="sh">
+<div class="sh__in">
+<a class="sh__brand" href="index.html"><img src="assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="100" height="28"></a>
+<button class="sh__menu menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav"><span class="i18n-ko">메뉴</span><span class="i18n-en">Menu</span></button>
+<nav class="sh__nav" id="siteNav" aria-label="Site">
+<a href="platform.html">Platform</a>
+<a href="modules.html">Modules</a>
+<a href="research.html">Research</a>
+<a href="download.html" aria-current="page">Download</a>
+<a href="docs/index.html">User Guide</a>
+</nav>
+<div class="sh__end">
+<div class="sh__lang lang-switch" role="group" aria-label="Language / 언어">
+<button type="button" data-lang="ko" aria-pressed="true">KO</button>
+<button type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
+<a class="btn-gold sh__install" href="download.html"><span class="i18n-ko">설치하기</span><span class="i18n-en">Install</span></a>
+</div>
+</div>
+</header>
+
+<main id="main">
+<!-- 제목 띠 -->
+<section class="tb">
+<h1>Download</h1>
+<p class="i18n-ko">Windows 10/11 64비트에서는 설치 파일 하나로 바로 시작할 수 있습니다. Linux·WSL용 배포판, Docker, 소스 빌드 방법도 함께 안내합니다.</p>
+<p class="i18n-en">On 64-bit Windows 10/11, one installer is all you need to get started. This page also covers the Linux/WSL distribution, Docker and building from source.</p>
+</section>
+
+<!-- 구간 이동 -->
+<nav class="subnav" aria-label="On this page">
+<div class="subnav__in">
+<a href="#latest"><span class="i18n-ko">설치 파일</span><span class="i18n-en">Installer</span></a>
+<a href="#methods"><span class="i18n-ko">설치 방법</span><span class="i18n-en">Install options</span></a>
+<a href="#requirements"><span class="i18n-ko">요구 사항</span><span class="i18n-en">Requirements</span></a>
+<a href="#releases"><span class="i18n-ko">릴리스 기록</span><span class="i18n-en">Release history</span></a>
+</div>
+</nav>
+
+<!-- 01 설치 파일 -->
+<section id="latest" class="sec sec--first">
+<div class="latest">
+<div class="latest__copy">
+<span class="sec__num"><span class="i18n-ko">01 · 최신 버전</span><span class="i18n-en">01 · Latest version</span></span>
+<h2>NextSIM v1.4</h2>
+<p class="latest__meta"><span class="i18n-ko">Windows 10/11 64비트</span><span class="i18n-en">Windows 10/11 64-bit</span> · NextSim-Setup-v1.4.exe · 31 MB · 2026.11.06</p>
+<p class="latest__sha">SHA-256 75570efb36efb27abae3525887ee3e9a1eb80c9d776597ac90ac328ed673d265</p>
+</div>
+<div class="latest__btns">
+<a class="btn-gold" href="https://github.com/AIxMobility/nextsim-web/releases/download/v1.4/NextSim-Setup-v1.4.exe"><span class="i18n-ko">설치 파일 받기</span><span class="i18n-en">Download the installer</span></a>
+<a class="btn-line" href="https://github.com/AIxMobility/nextsim-web/releases/tag/v1.4" target="_blank" rel="noopener"><span class="i18n-ko">릴리스 노트</span><span class="i18n-en">Release notes</span></a>
+</div>
+</div>
+<p class="t14 i18n-ko" style="margin-top: 16px">이전 버전이 설치되어 있으면 그 위에 설치하세요. 프로그램 파일만 바뀌고, 패키지 폴더와 결과는 그대로 남습니다.</p>
+<p class="t14 i18n-en" style="margin-top: 16px">If an earlier version is installed, install over it. Only the program files change; your package folders and results stay as they are.</p>
+</section>
+
+<!-- 02 설치 방법 -->
+<section id="methods" class="sec">
+<div class="sec__row">
+<div class="sec__head">
+<span class="sec__num">02</span>
+<h2 class="sec__h2"><span class="i18n-ko">설치 방법</span><span class="i18n-en">Install options</span></h2>
+<p class="t15 i18n-ko" style="margin-top: 6px">어떤 방법을 골라도 같은 화면을 브라우저에서 씁니다.</p>
+<p class="t15 i18n-en" style="margin-top: 6px">Whichever option you choose, you use the same interface in the browser.</p>
+</div>
+<div class="rows">
+<a class="row-link" href="docs/installation.html#windows">
+<span class="row-link__name"><span class="i18n-ko">Windows 설치 파일</span><span class="i18n-en">Windows installer</span><span class="tag"><span class="i18n-ko">가장 쉬움</span><span class="i18n-en">Easiest</span></span></span>
+<span class="row-link__desc"><span class="i18n-ko">Windows 10/11 64비트. Python, WSL, Docker를 따로 설치할 필요가 없습니다.</span><span class="i18n-en">Windows 10/11 64-bit. No need to install Python, WSL or Docker.</span></span>
+<span class="row-link__more"><span class="i18n-ko">설치 가이드 →</span><span class="i18n-en">Install guide →</span></span>
+</a>
+<a class="row-link" href="docs/installation.html#zip">
+<span class="row-link__name"><span class="i18n-ko">Linux · WSL 배포판</span><span class="i18n-en">Linux / WSL distribution</span></span>
+<span class="row-link__desc"><span class="i18n-ko">미리 빌드된 ZIP 파일의 압축을 풀고 스크립트 하나만 실행하면 됩니다.</span><span class="i18n-en">Unzip the prebuilt package and run a single script.</span></span>
+<span class="row-link__more"><span class="i18n-ko">설치 가이드 →</span><span class="i18n-en">Install guide →</span></span>
+</a>
+<a class="row-link" href="docs/installation.html#docker">
+<span class="row-link__name">Docker</span>
+<span class="row-link__desc"><span class="i18n-ko">Docker가 설치되어 있다면 운영체제와 관계없이 사용할 수 있습니다. 소스 저장소 접근 권한이 필요합니다.</span><span class="i18n-en">If Docker is installed, you can use it on any operating system. Requires access to the source repository.</span></span>
+<span class="row-link__more"><span class="i18n-ko">설치 가이드 →</span><span class="i18n-en">Install guide →</span></span>
+</a>
+<a class="row-link" href="docs/installation.html#source">
+<span class="row-link__name"><span class="i18n-ko">소스 빌드</span><span class="i18n-en">Build from source</span></span>
+<span class="row-link__desc"><span class="i18n-ko">엔진을 수정하거나 NextCI를 사용할 때 선택합니다. 소스 저장소 접근 권한이 필요합니다.</span><span class="i18n-en">Choose this to modify the engine or to use NextCI. Requires access to the source repository.</span></span>
+<span class="row-link__more"><span class="i18n-ko">설치 가이드 →</span><span class="i18n-en">Install guide →</span></span>
+</a>
+</div>
+</div>
+</section>
+
+<!-- 03 요구 사항 -->
+<section id="requirements" class="sec">
+<div class="sec__row">
+<div class="sec__head">
+<span class="sec__num">03</span>
+<h2 class="sec__h2"><span class="i18n-ko">요구 사항</span><span class="i18n-en">Requirements</span></h2>
+</div>
+<dl class="reqs">
+<div><dt>CPU</dt><dd><span class="i18n-ko">AVX2를 지원하는 x86-64 CPU. 2013년 이후 출시된 인텔·AMD CPU는 대부분 AVX2를 지원합니다.</span><span class="i18n-en">An x86-64 CPU with AVX2. Most Intel and AMD CPUs released since 2013 support AVX2.</span></dd></div>
+<div><dt><span class="i18n-ko">운영체제</span><span class="i18n-en">Operating system</span></dt><dd>Windows 10/11 · Linux · WSL2 · Docker</dd></div>
+<div><dt><span class="i18n-ko">엔진</span><span class="i18n-en">Engine</span></dt><dd><span class="i18n-ko">C++17과 OpenMP로 작성되어 여러 CPU 코어를 사용합니다.</span><span class="i18n-en">Written in C++17 with OpenMP, and uses multiple CPU cores.</span></dd></div>
+</dl>
+</div>
+</section>
+
+<!-- 04 릴리스 기록 -->
+<section id="releases" class="sec">
+<div class="sec__row">
+<div class="sec__head">
+<span class="sec__num">04</span>
+<h2 class="sec__h2"><span class="i18n-ko">릴리스 기록</span><span class="i18n-en">Release history</span></h2>
+</div>
+<ol class="rows releases">
+<li><a class="row-link" href="https://github.com/AIxMobility/nextsim-web/releases/tag/v1.4" target="_blank" rel="noopener"><span class="rel__ver">v1.4</span><span class="rel__date">2026.11.06</span><span class="rel__desc"><span class="i18n-ko">말로 묻고 시키는 Assistant, 트램, 3D 승객·지하철·지하차도, SUMO 네트워크 가져오기, 편집기 보강</span><span class="i18n-en">An Assistant you can ask and instruct in plain language, trams, 3D passengers, subways and underpasses, SUMO network import, editor improvements</span></span></a></li>
+<li><a class="row-link" href="https://github.com/AIxMobility/nextsim-web/releases/tag/v1.3" target="_blank" rel="noopener"><span class="rel__ver">v1.3</span><span class="rel__date">2026.10.13</span><span class="rel__desc"><span class="i18n-ko">3D 보기, 화면 저장·녹화, 철도 운행 표시, 시간대별 수요, 새 모듈 ScenarioLab</span><span class="i18n-en">3D view, screenshots and recording, rail operations display, time-of-day demand, the new ScenarioLab module</span></span></a></li>
+<li><a class="row-link" href="https://github.com/AIxMobility/nextsim-web/releases/tag/v1.2" target="_blank" rel="noopener"><span class="rel__ver">v1.2</span><span class="rel__date">2026.10.02</span><span class="rel__desc"><span class="i18n-ko">Editor와 Simulation을 한 화면의 Edit 모드와 Run 모드로 합침, 네트워크 패키지 내보내기·가져오기</span><span class="i18n-en">Editor and Simulation merged into Edit and Run modes on one screen, network package export and import</span></span></a></li>
+<li><a class="row-link" href="https://github.com/AIxMobility/nextsim-web/releases/tag/v1.1" target="_blank" rel="noopener"><span class="rel__ver">v1.1</span><span class="rel__date">2026.09.29</span><span class="rel__desc"><span class="i18n-ko">설치해서 바로 쓰는 첫 배포판. Windows 설치 파일, 홈 화면, 설치판에서 DTA 실행</span><span class="i18n-en">The first ready-to-install release: Windows installer, home screen, DTA in the installed version</span></span></a></li>
+</ol>
+</div>
+</section>
+
+<!-- 다음: 사용자 가이드 -->
+<section class="next-page">
+<div class="next-page__link">
+<span class="next-page__label"><span class="i18n-ko">설치했다면</span><span class="i18n-en">Once installed</span></span>
+<a class="next-page__big" href="docs/index.html">User Guide →</a>
+</div>
+<ol class="guide-list">
+<li><a href="docs/index.html"><span>1</span><span><span class="i18n-ko">개요</span><span class="i18n-en">Overview</span></span><span><span class="i18n-ko">NextSIM의 구성과 입력 데이터</span><span class="i18n-en">How NextSIM is organized, and its input data</span></span></a></li>
+<li><a href="docs/installation.html"><span>2</span><span><span class="i18n-ko">설치</span><span class="i18n-en">Installation</span></span><span><span class="i18n-ko">네 가지 설치 방법과 첫 실행</span><span class="i18n-en">Four install options and the first run</span></span></a></li>
+<li><a href="docs/editor-guide.html"><span>3</span><span><span class="i18n-ko">Edit 모드</span><span class="i18n-en">Edit mode</span></span><span><span class="i18n-ko">입력 데이터 작성과 편집</span><span class="i18n-en">Creating and editing input data</span></span></a></li>
+<li><a href="docs/visualizer-guide.html"><span>4</span><span><span class="i18n-ko">Run 모드</span><span class="i18n-en">Run mode</span></span><span><span class="i18n-ko">시뮬레이션 실행과 결과 분석</span><span class="i18n-en">Running simulations and analysing results</span></span></a></li>
+<li><a href="docs/nextci/index.html"><span>5</span><span>NextCI</span><span><span class="i18n-ko">Python으로 시뮬레이션 제어</span><span class="i18n-en">Controlling the simulation from Python</span></span></a></li>
+</ol>
+</section>
+</main>
+
+<!-- ============================================================ 공통 바닥글 -->
+<footer class="sf">
+<div class="sf__in">
+<div class="sf__top">
+<div class="sf__about">
+<img src="assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="93" height="26">
+<p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab에서 개발하고 있습니다. 공동 연구나 사용 방법에 관해 문의할 사항이 있다면 연구실 홈페이지를 통해 연락해 주세요.</p>
+<p class="i18n-en">NextSIM is developed at the KAIST AIxMobility Lab. For research collaboration or questions about using it, please contact us through the lab website.</p>
+<a href="http://aimobility.kaist.ac.kr">aimobility.kaist.ac.kr ↗</a>
+</div>
+<nav class="sf__nav" aria-label="Footer">
+<div class="sf__col">
+<span>NextSIM</span>
+<a href="platform.html">Platform</a>
+<a href="modules.html">Modules</a>
+<a href="research.html">Research</a>
+</div>
+<div class="sf__col">
+<span><span class="i18n-ko">시작하기</span><span class="i18n-en">Get started</span></span>
+<a href="download.html">Download</a>
+<a href="docs/index.html">User Guide</a>
+</div>
+</nav>
+</div>
+<div class="sf__bottom">
+<p><span class="i18n-ko">NextSIM은 비상업적 용도로만 사용할 수 있습니다. 상업적으로 이용하려면 연구실에 문의해 주세요. 연구에 활용했다면 <a href="research.html#cite">논문을 인용</a>해 주세요.</span><span class="i18n-en">NextSIM is for non-commercial use only. For commercial use, please contact the lab. If you use it in research, please <a href="research.html#cite">cite the paper</a>.</span></p>
+<p>© 2026 KAIST AIxMobility Lab</p>
+</div>
+</div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/v2.js"></script>
+</body>
+</html>
