@@ -841,7 +841,6 @@ p { margin: 0; }
 .flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0 0 40px; padding: 0; list-style: none; border-top: 1px solid var(--edge); }
 .flow li { display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 4px 0; color: var(--mist); font-size: 15px; }
 .flow li + li { padding-left: 16px; border-left: 1px solid var(--edge); }
-.flow b { color: var(--fog); font-weight: 500; font-variant-numeric: tabular-nums; }
 .flow strong { color: var(--white); font-weight: 600; }
 .flow__desc { color: var(--fog); font-size: 14px; line-height: 1.6; }
 .flow--detail { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 0; }

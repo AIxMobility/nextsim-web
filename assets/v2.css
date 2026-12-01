@@ -177,7 +177,6 @@ body.v2 .subnav a:hover { color: #ffffff; }
 .sec--first { padding-top: clamp(80px, 9vw, 128px); }
 .sec__row { display: flex; flex-wrap: wrap; gap: 24px 64px; }
 .sec__head { flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px; }
-.sec__num { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; color: var(--v2-fog); font-variant-numeric: tabular-nums; }
 .sec__h2 { margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.2; font-weight: 600; letter-spacing: -0.03em; }
 .sec__body { flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .sec__lead { margin: 0; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.4; font-weight: 600; letter-spacing: -0.025em; }
@@ -221,7 +220,6 @@ body.v2 a.next-page__link, body.v2 .next-page__big { color: #ffffff; }
 
 .step { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 64px; padding: 40px 0; border-top: 1px solid var(--v2-line); }
 .step__copy { flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px; }
-.step__num { font-size: 13px; color: var(--v2-fog); font-variant-numeric: tabular-nums; }
 .step__copy h3 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
 .step figure { flex: 999 1 600px; min-width: 0; margin: 0; }
 
@@ -266,7 +264,6 @@ body.v2 a.devrow { display: flex; flex-direction: column; gap: 10px; padding: 32
 
 .findings { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--v2-line); }
 .findings li { display: flex; gap: 24px; padding: 28px 0; border-top: 1px solid var(--v2-line); }
-.findings li > span:first-child { flex: 0 0 28px; font-size: 14px; color: var(--v2-fog); font-variant-numeric: tabular-nums; padding-top: 6px; }
 .findings li > span:last-child { font-size: clamp(19px, 1.8vw, 22px); line-height: 1.55; font-weight: 500; letter-spacing: -0.015em; }
 
 .cite-text { margin: 0; padding: 24px 0; border-top: 1px solid var(--v2-line); border-bottom: 1px solid var(--v2-line); font-size: 16px; line-height: 1.75; }
@@ -308,9 +305,8 @@ body.v2 .releases a.row-link { gap: 6px 28px; padding: 28px 0; }
 
 .guide-list { margin: 40px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 24px 32px; }
 body.v2 .guide-list a { display: flex; flex-direction: column; gap: 6px; padding-top: 16px; border-top: 1px solid var(--v2-line); color: #ffffff; }
-.guide-list a > span:nth-child(1) { font-size: 13px; color: var(--v2-fog); }
-.guide-list a > span:nth-child(2) { font-size: 17px; font-weight: 600; }
-.guide-list a > span:nth-child(3) { font-size: 14px; color: var(--v2-fog); }
+.guide-list a > span:nth-child(1) { font-size: 17px; font-weight: 600; }
+.guide-list a > span:nth-child(2) { font-size: 14px; color: var(--v2-fog); }
 
 /* ---------- 홈: 첫 화면 (micro | meso 경계) ---------- */
 .hero2 { position: relative; min-height: 900px; display: flex; flex-direction: column; overflow: hidden; }
