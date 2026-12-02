@@ -43,10 +43,14 @@
 // ---------------------------------------------------------------- 홍보 영상 자리
 // <div class="video" data-youtube="영상 ID"> 또는 data-src="assets/video/x.mp4" 이면 그 자리에 플레이어를 넣는다.
 // 둘 다 비어 있으면 "준비 중" 안내를 그대로 둔다.
+// data-src-en / data-poster-en 이 있으면 영어 화면에서는 그 영상을 쓰고, 언어를 바꾸면 (재생 중이 아닐 때) 영상도 바꾼다.
 (function () {
+    const root = document.documentElement;
+    const isEn = () => root.getAttribute('data-lang') === 'en';
+    const pick = (box, key) => ((isEn() && box.dataset[key + 'En']) || box.dataset[key] || '').trim();
     document.querySelectorAll('.video').forEach((box) => {
         const id = (box.dataset.youtube || '').trim();
-        const src = (box.dataset.src || '').trim();
+        const src = pick(box, 'src');
         if (id) {
             const frame = document.createElement('iframe');
             frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0`;
@@ -62,8 +66,18 @@
             video.preload = 'metadata';
             video.playsInline = true;
             video.setAttribute('aria-label', 'NextSIM');
-            if (box.dataset.poster) video.poster = box.dataset.poster;
+            const poster = pick(box, 'poster');
+            if (poster) video.poster = poster;
             box.replaceChildren(video);
+            if (box.dataset.srcEn) {
+                new MutationObserver(() => {
+                    const want = pick(box, 'src');
+                    if (!video.paused || video.getAttribute('src') === want) return;
+                    video.src = want;
+                    const p = pick(box, 'poster');
+                    if (p) video.poster = p;
+                }).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
+            }
         }
     });
 })();
