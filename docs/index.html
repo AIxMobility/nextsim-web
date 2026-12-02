@@ -4,30 +4,15 @@
 <title>NextSIM Documentation</title>
 <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
 <script>
-    /* 언어 선택을 body 파싱 전에 적용해 잘못된 언어가 잠깐 보이는 것을 막는다.
-       순서: 주소의 ?lang= → 독자가 버튼으로 고른 언어(nextsim-doc-lang-choice) → 브라우저 언어가 ko 로 시작하면 한국어
-       → 그 밖에는 영어. ?lang= 도 고른 언어로 남긴다(홈페이지의 한/영 링크). 제품 화면이 영어라 기본값은 en 이며,
-       CSS 가 :root:not([data-lang="ko"]) 로 영어를 기본 표시하므로 JS 가 꺼져 있어도 영어 문서로 읽힌다. */
+    // Use the same language preference and English default as NextSimUI.
     (function () {
-        var lang = null;
+        var lang = 'en';
+        var asked = new URLSearchParams(window.location.search).get('lang');
         try {
-            var asked = new URLSearchParams(window.location.search).get('lang');
-            if (asked === 'en' || asked === 'ko') {
-                lang = asked;
-                window.localStorage.setItem('nextsim-doc-lang-choice', asked);
-                window.localStorage.setItem('nextsim-doc-lang', asked);
-            } else {
-                var saved = window.localStorage.getItem('nextsim-doc-lang-choice');
-                if (saved === 'en' || saved === 'ko') lang = saved;
-                // 설명서에서 고른 적이 없으면 NextSIM 화면 언어(Setup › Language, 사이트 공통 'nextsim.lang')를 따른다
-                var site = window.localStorage.getItem('nextsim.lang');
-                if (!lang && (site === 'en' || site === 'ko')) lang = site;
-            }
-        } catch (e) { /* 스토리지 차단 환경 무시 */ }
-        if (!lang) {
-            var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
-            lang = /^ko(-|$)/i.test(String(prefs[0] || '')) ? 'ko' : 'en';
-        }
+            if (asked === 'ko' || asked === 'en') localStorage.setItem('nextsim.lang', asked);
+            lang = localStorage.getItem('nextsim.lang') || 'en';
+        } catch (e) { lang = asked || 'en'; }
+        if (lang !== 'ko' && lang !== 'en') lang = 'en';
         document.documentElement.setAttribute('data-lang', lang);
         document.documentElement.setAttribute('lang', lang);
     })();
@@ -406,6 +391,14 @@
         vertical-align: top;
     }
 
+    /* Keep Korean words intact without letting paths widen the document. */
+    html[lang="ko"], .i18n-ko {
+        word-break: keep-all;
+        overflow-wrap: break-word;
+    }
+    :is(p, li, th, td) { text-wrap: pretty; }
+    .tablewrap tr > :first-child { min-width: 8em; }
+
     th {
         font-size: 12px;
         text-transform: uppercase;
@@ -590,7 +583,11 @@
     }
     .site-home { display: inline-block; margin: 8px 0 2px; font-size: 12.5px; font-weight: 600; color: var(--muted); text-decoration: none; }
     .site-home:hover { color: var(--accent-strong); }
+    .skip-link { position: fixed; inset: 12px auto auto 12px; z-index: 10000; padding: 10px 16px; background: var(--surface); color: var(--accent-strong); border: 2px solid currentColor; border-radius: 6px; transform: translateY(calc(-100% - 16px)); }
+    .skip-link:focus { transform: none; outline: 2px solid var(--ink); outline-offset: 2px; }
+    #main-content { scroll-margin-top: 24px; }
 </style>
+<a class="skip-link" href="#main-content"><span class="i18n-ko">본문 바로가기</span><span class="i18n-en">Skip to content</span></a>
 <div class="shell">
     <nav class="nav" id="docNav">
         <div class="nav__brand"><span class="nav__logo"><img class="nav__logo-light" src="../assets/logo/NextSIM_horizontal_color_on-light.svg" alt="NextSIM" width="100" height="28"><img class="nav__logo-dark" src="../assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="100" height="28"></span><small><span class="i18n-ko">문서 · KAIST AIxMobility Lab</span><span class="i18n-en">Documentation · KAIST AIxMobility Lab</span></small></div>
@@ -604,8 +601,8 @@
                 <div class="nav__group-label"><span class="i18n-ko">사용자 가이드</span><span class="i18n-en">User guide</span></div>
                 <a href="index.html" aria-current="page"><span class="i18n-ko">1. 개요</span><span class="i18n-en">1. Overview</span></a>
                 <a href="installation.html"><span class="i18n-ko">2. 설치</span><span class="i18n-en">2. Installation</span></a>
-                <a href="editor-guide.html"><span class="i18n-ko">3. Edit 모드 가이드</span><span class="i18n-en">3. Edit mode guide</span></a>
-                <a href="visualizer-guide.html"><span class="i18n-ko">4. Run 모드 가이드</span><span class="i18n-en">4. Run mode guide</span></a>
+                <a href="editor-guide.html"><span class="i18n-ko">3. 입력 편집 가이드</span><span class="i18n-en">3. Input editing guide</span></a>
+                <a href="visualizer-guide.html"><span class="i18n-ko">4. 실험·결과 가이드</span><span class="i18n-en">4. Experiments and results guide</span></a>
                 <a href="nextci/index.html"><span class="i18n-ko">5. NextCI 가이드</span><span class="i18n-en">5. NextCI guide</span></a>
                 <a href="assistant-guide.html"><span class="i18n-ko">6. Assistant 가이드</span><span class="i18n-en">6. Assistant guide</span></a>
             </div>
@@ -629,26 +626,28 @@
         </div>
     </nav>
 
-    <main class="content">
+    <main class="content" id="main-content" tabindex="-1">
         <div class="masthead">
             <h1><span class="i18n-ko">NextSIM 문서</span><span class="i18n-en">NextSIM Documentation</span></h1>
-            <p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab에서 개발한 <strong>하이브리드 교통 시뮬레이터</strong>입니다.
-                하나의 네트워크 안에서 링크마다 micro·meso 모형을 골라 쓸 수 있어, 분석이 필요한
-                구간만 차량 단위로 정밀하게 분석하고 나머지 구간은 빠르게 계산할 수 있습니다.
-                이 문서에서는 NextSIM의 구조를 소개하고, <a href="installation.html">설치</a> 방법과 도구별 사용법은 이어지는 가이드에서 다룹니다.
-                입력 편집과 시뮬레이션 실행·결과 재생은 모두 브라우저의 <strong>NextSIM</strong> 화면(<code>/nextsim/</code>) 한 곳에서
-                진행합니다. 상단바에서 실행·결과 재생을 맡는 <strong>Run 모드</strong>와 입력 편집을 맡는 <strong>Edit 모드</strong>를
-                전환하며 사용합니다.</p>
+            <p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab의 <strong>하이브리드 교통 시뮬레이터</strong>입니다.
+                링크마다 micro·meso 모형을 골라 관심 구간은 차량 단위로 정밀하게, 나머지는 빠르게 계산합니다.</p>
             <p class="i18n-en">NextSIM is a <strong>hybrid traffic simulator</strong> from the KAIST AIxMobility Lab.
-                Within one network each link can run under a microscopic or mesoscopic model, so you can study the
-                stretch you care about vehicle by vehicle while the rest runs cheaply. This page explains how
-                NextSIM fits together; <a href="installation.html">installation</a> and the tool guides follow on from it.
-                Editing the inputs and running and replaying simulations all happen on one browser page,
-                <strong>NextSIM</strong> (<code>/nextsim/</code>), with two modes you switch between in the top bar:
-                <strong>Run mode</strong> for running simulations and replaying results, and <strong>Edit mode</strong>
-                for editing the inputs.</p>
+                Choose micro or meso per link to study selected stretches vehicle by vehicle and compute the rest quickly.</p>
+            <ul class="i18n-ko">
+                <li><strong>이 문서</strong>: NextSIM 구조와 구성 요소. 시작하려면 <a href="installation.html">설치 가이드</a>와 아래 도구별 가이드를 보세요.</li>
+                <li><strong>네트워크·수요·시나리오</strong>: 입력을 편집하고 저장합니다.</li>
+                <li><strong>실험·결과</strong>: 실행할 설정을 정하고 완료한 결과를 비교합니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li><strong>This page</strong>: structure and components. Start with <a href="installation.html">installation</a> and the tool guides below.</li>
+                <li><strong>Network, Demand and Scenario</strong>: edit and save inputs.</li>
+                <li><strong>Experiment and Results</strong>: configure runs and compare completed outputs.</li>
+            </ul>
+            <p class="i18n-ko">NextSIM 왼쪽 메뉴에서 작업 단계를 선택합니다.</p>
+            <p class="i18n-en">Choose the workflow stage in NextSIM’s left rail.</p>
+            <p class="i18n-ko">편집기·결과·NextDTA·NextAssess의 선택 항목은 중립색 배경과 굵은 글자로 구분합니다. 색상은 지도·차트 범례나 상태 설명에 뜻이 있는 경우에만 사용합니다.</p>
+            <p class="i18n-en">Editors, results, NextDTA and NextAssess mark selected items with a neutral background and heavier text. Colours are reserved for meanings explained by map/chart legends or status descriptions.</p>
             <div class="meta">
-                <span class="chip"><span class="i18n-ko">2026-08 기준</span><span class="i18n-en">As of 2026-08</span></span>
                 <span class="chip">C++17 · Python 3</span>
                 <span class="chip">Windows · Linux · WSL · Docker</span>
                 <span class="chip">KAIST AIxMobility Lab</span>
@@ -664,22 +663,20 @@
                 <span class="go"><span class="i18n-ko">설치 가이드 →</span><span class="i18n-en">Installation guide →</span></span>
             </a>
             <a class="toolcard" href="editor-guide.html" style="--tc: var(--ws-network)">
-                <h3><span class="i18n-ko">NextSIM · Edit 모드</span><span class="i18n-en">NextSIM · Edit mode</span></h3>
-                <code>/nextsim/?mode=edit</code>
+                <h3><span class="i18n-ko">도로망 · 수요 · 시나리오</span><span class="i18n-en">Network · Demand · Scenario</span></h3>
+                <code>/nextsim/</code>
                 <p class="i18n-ko">네트워크·수요·신호·대중교통·이벤트 등 시뮬레이션 <strong>입력</strong>을 지도 위에서
                     만들고 편집합니다.</p>
                 <p class="i18n-en">Build and edit the simulation <strong>inputs</strong> — network, demand, signals,
                     transit, events — directly on the map.</p>
-                <span class="go"><span class="i18n-ko">Edit 모드 가이드 →</span><span class="i18n-en">Edit mode guide →</span></span>
+                <span class="go"><span class="i18n-ko">입력 편집 가이드 →</span><span class="i18n-en">Input editing guide →</span></span>
             </a>
             <a class="toolcard" href="visualizer-guide.html" style="--tc: var(--ws-signal)">
-                <h3><span class="i18n-ko">NextSIM · Run 모드</span><span class="i18n-en">NextSIM · Run mode</span></h3>
+                <h3><span class="i18n-ko">실험 · 결과</span><span class="i18n-en">Experiment · Results</span></h3>
                 <code>/nextsim/</code>
-                <p class="i18n-ko">시뮬레이션을 실행하고 <strong>결과</strong>를 시간축을 따라 재생·분석합니다.
-                    NextSIM 화면은 이 모드로 열립니다.</p>
-                <p class="i18n-en">Run a simulation and replay and analyse the <strong>result</strong> along the time axis.
-                    The NextSIM page opens in this mode.</p>
-                <span class="go"><span class="i18n-ko">Run 모드 가이드 →</span><span class="i18n-en">Run mode guide →</span></span>
+                <p class="i18n-ko">NextScenario에서 설정과 반복 시드로 실험을 구성하고 결과를 비교합니다. NextSIM의 기본 실행 결과도 재생·분석합니다.</p>
+                <p class="i18n-en">Configure settings and repeat seeds in NextScenario, then compare results. Replay and analyse native NextSIM runs too.</p>
+                <span class="go"><span class="i18n-ko">실험·결과 가이드 →</span><span class="i18n-en">Experiments and results guide →</span></span>
             </a>
             <a class="toolcard" href="nextci/index.html" style="--tc: var(--ws-scenario)">
                 <h3>NextCI</h3>
@@ -700,13 +697,16 @@
         <!-- ================================================== 소개 -->
         <section id="what">
             <h2><span class="i18n-ko">NextSIM이란</span><span class="i18n-en">What NextSIM is</span></h2>
-            <p class="i18n-ko">NextSIM은 C++17로 작성된 교통 시뮬레이션 엔진과, 그 입력을 만들고 결과를 보는
-                브라우저 도구로 이루어져 있습니다. 도로망·수요·신호를 XML/JSON으로 정의하면 엔진이 차량의
-                움직임을 계산해 SQLite 결과 DB에 기록하고, 브라우저에서 그 결과를 지도 위에 재생합니다.</p>
-            <p class="i18n-en">NextSIM is a C++17 traffic simulation engine plus browser tooling to author its
-                inputs and inspect its output. You describe the road network, demand, and signals in XML/JSON; the
-                engine computes vehicle movement and writes it to a SQLite result database; the browser replays it
-                on the map.</p>
+            <ol class="steps i18n-ko">
+                <li><strong>입력 작성</strong>: 브라우저 도구에서 도로망·수요·신호를 XML/JSON으로 정의합니다.</li>
+                <li><strong>계산</strong>: C++17 엔진이 차량 움직임을 계산해 SQLite 결과 DB에 기록합니다.</li>
+                <li><strong>재생</strong>: 브라우저에서 결과를 지도 위에 재생합니다.</li>
+            </ol>
+            <ol class="steps i18n-en">
+                <li><strong>Author inputs</strong>: define the road network, demand and signals in XML/JSON with the browser tools.</li>
+                <li><strong>Compute</strong>: the C++17 engine calculates vehicle movement and records it in a SQLite result database.</li>
+                <li><strong>Replay</strong>: inspect the results on the browser map.</li>
+            </ol>
             <ul class="i18n-ko">
                 <li><strong>하이브리드 해상도</strong>: 링크별·시간대별로 micro/meso를 지정합니다.</li>
                 <li><strong>대중교통 통합</strong>: 버스·TRT·트램·철도 노선과 승객 수요를 함께 시뮬레이션합니다.</li>
@@ -730,10 +730,10 @@
             <h2><span class="i18n-ko">하이브리드 시뮬레이션</span><span class="i18n-en">Hybrid simulation</span></h2>
             <p class="i18n-ko">두 모형은 <strong>상태를 표현하는 방식</strong>과 <strong>갱신 주기</strong>가 다릅니다.
                 각 링크를 어느 모형으로 계산할지는 <span class="mono">mode.xml</span>에서 기간별로 정합니다
-                (Edit 모드의 Mode 워크스페이스에서 설정합니다).</p>
+                (<strong>네트워크 → 시뮬레이션 모드</strong>에서 설정합니다).</p>
             <p class="i18n-en">The two models differ in <strong>how they represent state</strong> and
                 <strong>how often they update</strong>. Which link runs under which model is set per period in
-                <span class="mono">mode.xml</span> (the Mode workspace in Edit mode).</p>
+                <span class="mono">mode.xml</span> (<strong>Network → Simulation mode</strong>).</p>
             <div class="tablewrap i18n-ko"><table>
                 <tr><th></th><th>Micro</th><th>Meso</th></tr>
                 <tr><td>상태</td><td>차량 개별 위치·속도·가속도, 차로 단위</td><td>링크를 셀로 나눈 뒤 셀별 차량 <em>대수</em></td></tr>
@@ -748,15 +748,16 @@
                 <tr><td>Update rate</td><td>0.1 s (1.0 s inside intersections)</td><td>5.0 s</td></tr>
                 <tr><td>What you get</td><td>Vehicle trajectories and lane-level detail</td><td>Aggregate link dynamics, cheaply</td></tr>
             </table></div>
-            <p class="i18n-ko">전역 틱은 0.1초이고 meso 링크는 50틱마다 갱신됩니다. 즉 micro는 meso보다 50배 자주
-                계산합니다. 두 모형의 경계에서는 차량 표현이 자동으로 변환되므로, 관심 구간만 micro로 두고 나머지를 meso로
-                두는 것이 일반적인 사용법입니다. meso 모형의 자유속도·후방파속도·용량 값은 네트워크 폴더에 있는
-                <span class="mono">parameter_xml/param.xml</span>에서 읽어 옵니다.</p>
-            <p class="i18n-en">The global tick is 0.1 s and meso links update every 50th tick — micro is computed 50×
-                more often. Vehicles convert between representations at the boundary automatically, so the usual
-                pattern is micro for the area under study and meso everywhere else. The meso model's free-flow speed,
-                backward wave speed, and capacity come from the network folder's
-                <span class="mono">parameter_xml/param.xml</span>.</p>
+            <ul class="i18n-ko">
+                <li><strong>시간 간격</strong>: 전역 틱은 0.1초, meso 갱신은 50틱마다입니다. micro는 meso보다 50배 자주 계산합니다.</li>
+                <li><strong>모형 경계</strong>: 차량 표현은 자동 변환됩니다. 보통 관심 구간만 micro, 나머지는 meso로 둡니다.</li>
+                <li><strong>Meso 파라미터</strong>: 자유속도·후방파속도·용량은 네트워크 폴더의 <span class="mono">parameter_xml/param.xml</span>에서 읽습니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li><strong>Timing</strong>: the global tick is 0.1 s; meso updates every 50 ticks. Micro is computed 50× more often.</li>
+                <li><strong>Model boundaries</strong>: vehicle representations convert automatically. Usually, use micro for the area under study and meso elsewhere.</li>
+                <li><strong>Meso parameters</strong>: free-flow speed, backward wave speed and capacity come from the network folder's <span class="mono">parameter_xml/param.xml</span>.</li>
+            </ul>
         </section>
 
         <!-- ================================================== 구성 요소 -->
@@ -765,8 +766,7 @@
             <div class="tablewrap i18n-ko"><table>
                 <tr><th>구성 요소</th><th>종류</th><th>역할</th></tr>
                 <tr><td class="mono">UnitTestsSimulation</td><td>실행 파일</td>
-                    <td><strong>시뮬레이션 본체입니다.</strong> 이름이 "UnitTests"로 시작하지만 테스트가 아니라
-                        실제 시뮬레이션을 실행하는 바이너리입니다. 가장 헷갈리기 쉬운 부분이니 기억해 두세요.</td></tr>
+                    <td><strong>시뮬레이션 본체.</strong> "UnitTests"라는 이름과 달리 테스트가 아니라 실제 시뮬레이션을 실행합니다.</td></tr>
                 <tr><td class="mono">RouteGenerator</td><td>실행 파일</td>
                     <td>차량·대중교통 경로를 미리 계산해 <span class="mono">Route.json</span>,
                         <span class="mono">PTRoute.json</span>, <span class="mono">LinkRangeMap.json</span>을 만듭니다.</td></tr>
@@ -778,13 +778,12 @@
                 <tr><td class="mono">UnitTestsAPI</td><td>실행 파일</td>
                     <td>NextCI TCP 제어 서버입니다. Python <span class="mono">nextci</span> 클라이언트가 이 바이너리에 접속합니다. 자세한 내용은 <a href="nextci/index.html">NextCI 가이드</a>를 참고하세요.</td></tr>
                 <tr><td class="mono">web_server.py</td><td>Flask 서버</td>
-                    <td>NextSIM 웹 화면(Run · Edit 모드)을 제공하고, 입력 파일 편집 API와 시뮬레이션 실행을 중계합니다.</td></tr>
+                    <td>NextSIM의 다섯 단계 화면과 입력 편집 API, 시뮬레이션 실행을 제공합니다.</td></tr>
             </table></div>
             <div class="tablewrap i18n-en"><table>
                 <tr><th>Component</th><th>What it is</th><th>Role</th></tr>
                 <tr><td class="mono">UnitTestsSimulation</td><td>executable</td>
-                    <td><strong>This is the simulator.</strong> Despite the "UnitTests" prefix it is not a test — it
-                        is the binary that runs a simulation. Worth remembering; it trips up everyone once.</td></tr>
+                    <td><strong>The simulator.</strong> Despite the "UnitTests" prefix, this binary runs real simulations, not tests.</td></tr>
                 <tr><td class="mono">RouteGenerator</td><td>executable</td>
                     <td>Precomputes vehicle and transit routes into <span class="mono">Route.json</span>,
                         <span class="mono">PTRoute.json</span>, and <span class="mono">LinkRangeMap.json</span>.</td></tr>
@@ -796,7 +795,7 @@
                 <tr><td class="mono">UnitTestsAPI</td><td>executable</td>
                     <td>The NextCI TCP control server; the Python <span class="mono">nextci</span> client attaches to it. See the <a href="nextci/index.html">NextCI guide</a>.</td></tr>
                 <tr><td class="mono">web_server.py</td><td>Flask server</td>
-                    <td>Serves the NextSIM page (Run and Edit modes), exposes the input-editing API, and drives simulation runs.</td></tr>
+                    <td>Serves the five-stage NextSIM workspace, input-editing API and simulation execution.</td></tr>
             </table></div>
             <div class="tip i18n-ko"><strong>배포판에 포함된 파일.</strong> Windows 설치 파일과 Linux · WSL ZIP에는 앞의 세 실행 파일만
                 들어 있습니다. ZIP에서는 이름이 <span class="mono">nextsim</span>, <span class="mono">route-generator</span>,
@@ -834,7 +833,7 @@
                 <tr><td class="mono">Captain/</td><td>C++17 시뮬레이션 엔진입니다. <span class="mono">Sources/</span>·<span class="mono">Includes/</span>는 엔진 본체, <span class="mono">Tests/</span>는 실행 파일 6개, <span class="mono">Libraries/</span>는 서브모듈 4개입니다.</td></tr>
                 <tr><td class="mono">SimulationInput/</td><td>모든 입력 파일. <span class="mono">config.txt</span>(활성 네트워크 지정), <span class="mono">networks/</span>(네트워크 폴더), <span class="mono">nodelink/</span>·<span class="mono">osm/</span>(가져오기 원본).</td></tr>
                 <tr><td class="mono">SimulationOutput/</td><td>실행 결과. 결과 DB와 궤적 청크 DB, <span class="mono">SimulationInfo.xml</span>, 그리고 웹 재생용 <span class="mono">visualization_data/</span>.</td></tr>
-                <tr><td class="mono">Visualizer/WebVisualization/</td><td>브라우저 도구 전체: <span class="mono">nextsim/</span>(NextSIM 화면), <span class="mono">editor/</span>(Edit 모드), <span class="mono">visualizer/</span>(Run 모드), <span class="mono">js/</span>, 그리고 이 문서(<span class="mono">docs/</span>).</td></tr>
+                <tr><td class="mono">Visualizer/WebVisualization/</td><td>브라우저 도구 전체: <span class="mono">nextsim/</span>(통합 화면), <span class="mono">editor/</span>(입력 편집), <span class="mono">visualizer/</span>(기본 실행·재생), <span class="mono">js/</span>, 이 문서(<span class="mono">docs/</span>).</td></tr>
                 <tr><td class="mono">web_server.py</td><td>통합 Flask 서버의 진입점(설정·보안, 모듈 등록).</td></tr>
                 <tr><td class="mono">server/</td><td>웹 서버 모듈입니다. 기능별 패키지: <span class="mono">core/</span>(파일 쓰기·엔진 프로세스·라우트·결과 DB), <span class="mono">network/</span>, <span class="mono">editor/</span>, <span class="mono">runs/</span>, <span class="mono">results/</span>, <span class="mono">dta/</span>, <span class="mono">impact/</span>, <span class="mono">assistant/</span>, <span class="mono">scenariolab/</span>, <span class="mono">observed_speed/</span>.</td></tr>
                 <tr><td class="mono">NextCI/</td><td>외부 제어용 Python 클라이언트 패키지입니다. 스텝 단위 제어, 상태 조회, 체크포인트를 지원합니다.</td></tr>
@@ -849,7 +848,7 @@
                 <tr><td class="mono">Captain/</td><td>The C++17 engine. <span class="mono">Sources/</span> and <span class="mono">Includes/</span> are the engine itself, <span class="mono">Tests/</span> holds the six executables, <span class="mono">Libraries/</span> the four submodules.</td></tr>
                 <tr><td class="mono">SimulationInput/</td><td>Every input. <span class="mono">config.txt</span> (which network is active) plus <span class="mono">networks/</span> (one folder per network) and <span class="mono">nodelink/</span> / <span class="mono">osm/</span> (raw import sources).</td></tr>
                 <tr><td class="mono">SimulationOutput/</td><td>Run output: the result DB and trajectory chunk DBs, <span class="mono">SimulationInfo.xml</span>, and <span class="mono">visualization_data/</span> for web replay.</td></tr>
-                <tr><td class="mono">Visualizer/WebVisualization/</td><td>All the browser tooling — <span class="mono">nextsim/</span> (the NextSIM page), <span class="mono">editor/</span> (Edit mode), <span class="mono">visualizer/</span> (Run mode), <span class="mono">js/</span>, and this <span class="mono">docs/</span>.</td></tr>
+                <tr><td class="mono">Visualizer/WebVisualization/</td><td>Browser tooling: <span class="mono">nextsim/</span> (unified workspace), <span class="mono">editor/</span> (input editors), <span class="mono">visualizer/</span> (native runs and playback), <span class="mono">js/</span>, and this <span class="mono">docs/</span>.</td></tr>
                 <tr><td class="mono">web_server.py</td><td>Entry point of the unified Flask server (settings, security, module registration).</td></tr>
                 <tr><td class="mono">server/</td><td>The web server modules, one package per feature: <span class="mono">core/</span> (file writes, engine process, routes, result DB), <span class="mono">network/</span>, <span class="mono">editor/</span>, <span class="mono">runs/</span>, <span class="mono">results/</span>, <span class="mono">dta/</span>, <span class="mono">impact/</span>, <span class="mono">assistant/</span>, <span class="mono">scenariolab/</span>, <span class="mono">observed_speed/</span>.</td></tr>
                 <tr><td class="mono">NextCI/</td><td>Python client package for external control: stepping, state queries, checkpoints.</td></tr>
@@ -876,24 +875,18 @@
 SimulationInput/networks/&lt;network&gt;/parameter_xml/    <span class="c"># 이 네트워크의 파라미터</span></pre>
 <pre class="cmd i18n-en">SimulationInput/networks/&lt;network&gt;/                  <span class="c"># network inputs</span>
 SimulationInput/networks/&lt;network&gt;/parameter_xml/    <span class="c"># this network's parameters</span></pre>
-            <p class="i18n-ko">네트워크 폴더에 <span class="mono">parameter_xml/</span>이 없으면
-                <span class="mono">SimulationInput/parameter_xml/</span>을 공용 기본값으로 씁니다. NextSIM에서 새 네트워크를
-                만들거나 <span class="mono">parameter_xml/</span>이 없는 네트워크 패키지를 가져오면 기본
-                <span class="mono">parameter_xml/</span>이 함께 복사됩니다.
-                NextSIM에서 시뮬레이션을 실행하면(<strong>Run Selected Network</strong>) config.txt가 그 네트워크로 갱신되므로
-                직접 편집할 일은 거의 없습니다.
-                예전 구조(<span class="mono">datasets/&lt;branch&gt;/network_xml_&lt;이름&gt;/</span>)의 네트워크 폴더는 서버가 시작할 때
-                <span class="mono">networks/&lt;이름&gt;/</span>으로 자동으로 옮겨집니다. 서버는 무엇을 옮겼는지
-                <span class="mono">networks/MIGRATION.txt</span>에 기록합니다.</p>
-            <p class="i18n-en">If a network folder has no <span class="mono">parameter_xml/</span>,
-                <span class="mono">SimulationInput/parameter_xml/</span> is used as the shared default. A network created in
-                NextSIM, or imported from a network package that has no <span class="mono">parameter_xml/</span>, gets a
-                default <span class="mono">parameter_xml/</span> copied in. Running a simulation from NextSIM
-                (<strong>Run Selected Network</strong>) rewrites config.txt for that network, so you rarely touch it.
-                Network folders in the old layout
-                (<span class="mono">datasets/&lt;branch&gt;/network_xml_&lt;name&gt;/</span>) are moved to
-                <span class="mono">networks/&lt;name&gt;/</span> when the server starts; the moves are listed in
-                <span class="mono">networks/MIGRATION.txt</span>.</p>
+            <ul class="i18n-ko">
+                <li><strong>파라미터 기본값</strong>: 네트워크에 <span class="mono">parameter_xml/</span>이 없으면 <span class="mono">SimulationInput/parameter_xml/</span>을 씁니다.</li>
+                <li><strong>생성·가져오기</strong>: NextSIM에서 새 네트워크를 만들거나 파라미터 없는 패키지를 가져오면 기본 <span class="mono">parameter_xml/</span>을 복사합니다.</li>
+                <li><strong>웹 실행</strong>: 선택한 네트워크는 실행 도구가 전달하므로 보통 config.txt를 직접 편집할 필요가 없습니다.</li>
+                <li><strong>이전 폴더 구조</strong>: 서버 시작 시 <span class="mono">datasets/&lt;branch&gt;/network_xml_&lt;이름&gt;/</span>을 <span class="mono">networks/&lt;이름&gt;/</span>으로 자동 이동하고 <span class="mono">networks/MIGRATION.txt</span>에 기록합니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li><strong>Parameter defaults</strong>: if the network has no <span class="mono">parameter_xml/</span>, it uses <span class="mono">SimulationInput/parameter_xml/</span>.</li>
+                <li><strong>Create or import</strong>: NextSIM copies the default <span class="mono">parameter_xml/</span> when creating a network or importing a package without parameters.</li>
+                <li><strong>Web runs</strong>: the run tools pass the selected network, so manual config.txt edits are usually unnecessary.</li>
+                <li><strong>Old layout</strong>: at startup the server moves <span class="mono">datasets/&lt;branch&gt;/network_xml_&lt;name&gt;/</span> to <span class="mono">networks/&lt;name&gt;/</span> and logs the moves in <span class="mono">networks/MIGRATION.txt</span>.</li>
+            </ul>
             <div class="warn i18n-ko"><strong>config.txt는 시작할 때 한 번만 읽힙니다.</strong> 실행 중에 바꿔도
                 그 실행에는 반영되지 않습니다.</div>
             <div class="warn i18n-en"><strong>config.txt is read once at startup.</strong> Changing it mid-run has no
@@ -916,42 +909,42 @@ SimulationInput/networks/&lt;network&gt;/parameter_xml/    <span class="c"># thi
             <h3><span class="i18n-ko">네트워크 입력: networks/&lt;name&gt;/</span><span class="i18n-en">Network inputs — networks/&lt;name&gt;/</span></h3>
             <div class="tablewrap i18n-ko"><table>
                 <tr><th>파일</th><th>내용</th><th>편집</th></tr>
-                <tr><td class="mono">network.xml</td><td>도로망(노드·링크·차로·커넥션)</td><td>Edit 모드 · Network</td></tr>
-                <tr><td class="mono">odmatrix.xml</td><td>차량 수요(기·종점 쌍과 시간대별 교통량)</td><td>Edit 모드 · OD Matrix</td></tr>
-                <tr><td class="mono">mode.xml</td><td><strong>링크별 micro/meso 배정</strong> (기간별)</td><td>Edit 모드 · Mode</td></tr>
-                <tr><td class="mono">config_scenario.json</td><td>시나리오(시작 시각과 길이, 사용할 OD/TOD, 기능 토글)</td><td>Edit 모드 · Scenario</td></tr>
-                <tr><td class="mono">signal.xml · signalTOD.xml</td><td>신호 현시·신호계획과 시간대 배정</td><td>Edit 모드 · Signal</td></tr>
-                <tr><td class="mono">roadStation.xml · railStation.xml</td><td>버스정류장, 지하철역과 출구</td><td>Edit 모드 · Stop &amp; Station</td></tr>
-                <tr><td class="mono">roadPTline.xml · railPTline.xml</td><td>버스/TRT/트램 노선, 철도 노선과 시각표</td><td>Edit 모드 · PT Line</td></tr>
-                <tr><td class="mono">detector.xml</td><td>검지기 E1·E2·E3</td><td>Edit 모드 · Infrastructure</td></tr>
-                <tr><td class="mono">events.xml</td><td>돌발상황·공사·속도제한 이벤트</td><td>Edit 모드 · Events</td></tr>
-                <tr><td class="mono">passenger.xml</td><td>대중교통 승객 수요 (역 쌍 단위)</td><td>—</td></tr>
+                <tr><td class="mono">network.xml</td><td>노드·링크·차로·커넥션</td><td>네트워크 → 도로·교차로</td></tr>
+                <tr><td class="mono">odmatrix.xml</td><td>차량 기종점·시간대별 수요</td><td>수요 → 차량 OD</td></tr>
+                <tr><td class="mono">mode.xml</td><td>링크별·기간별 micro/meso</td><td>네트워크 → 시뮬레이션 모드</td></tr>
+                <tr><td class="mono">config_scenario.json</td><td>시간·수요 일정·옵션</td><td>시나리오</td></tr>
+                <tr><td class="mono">signal.xml · signalTOD.xml</td><td>신호계획·현시·시간대 배정</td><td>네트워크 → 신호</td></tr>
+                <tr><td class="mono">roadStation.xml · railStation.xml</td><td>정류장·역·출구</td><td>네트워크 → 대중교통 → 정류장·역</td></tr>
+                <tr><td class="mono">roadPTline.xml · railPTline.xml</td><td>노선·배차·시각표</td><td>네트워크 → 대중교통 → 노선·배차</td></tr>
+                <tr><td class="mono">detector.xml</td><td>E1·E2·E3</td><td>네트워크 → 시설 → 검지기</td></tr>
+                <tr><td class="mono">events.xml</td><td>돌발상황·공사·속도제한</td><td>시나리오 → 이벤트</td></tr>
+                <tr><td class="mono">passenger.xml</td><td>정류장 쌍별 승객 수요</td><td>수요 → 승객 OD</td></tr>
                 <tr><td class="mono">agents.xml</td><td>경로가 지정된 개별 차량 (OD 대신 쓰는 선택 입력)</td><td>—</td></tr>
                 <tr><td class="mono">backgroundTraffic.xml</td><td>시작 시점 링크별 배경 교통량</td><td>생성 도구</td></tr>
                 <tr><td class="mono">footpathNetwork.xml</td><td>보행 네트워크 (역·정류장 접근)</td><td>Scripts</td></tr>
                 <tr><td class="mono">Route.json · PTRoute.json · LinkRangeMap.json</td><td><strong>RouteGenerator가 생성</strong>: 경로와 공간 색인</td><td>자동</td></tr>
                 <tr><td class="mono">PaxRoute.json</td><td><strong>PaxRouteGenerator가 생성</strong>: 승객의 역 쌍별 경로</td><td>자동</td></tr>
-                <tr><td class="mono">basemap.json</td><td>위성 배경 지도의 좌표 정합(웹 도구 전용이며 엔진은 읽지 않음)</td><td>Edit 모드 · Display</td></tr>
+                <tr><td class="mono">basemap.json</td><td>배경 지도 좌표 정합(웹 도구 전용)</td><td>설정 → 표시</td></tr>
                 <tr><td class="mono">.backups/</td><td>편집기가 저장하기 직전의 파일을 자동으로 보관(파일별 최근 10개)</td><td>자동</td></tr>
             </table></div>
             <div class="tablewrap i18n-en"><table>
                 <tr><th>File</th><th>Contents</th><th>Edited in</th></tr>
-                <tr><td class="mono">network.xml</td><td>Road network — nodes, links, lanes, connections</td><td>Edit mode · Network</td></tr>
-                <tr><td class="mono">odmatrix.xml</td><td>Vehicle demand — origin/destination pairs and flows per time slice</td><td>Edit mode · OD Matrix</td></tr>
-                <tr><td class="mono">mode.xml</td><td><strong>Per-link micro/meso assignment</strong>, per period</td><td>Edit mode · Mode</td></tr>
-                <tr><td class="mono">config_scenario.json</td><td>Scenarios — start and length, which OD/TOD to use, feature toggles</td><td>Edit mode · Scenario</td></tr>
-                <tr><td class="mono">signal.xml · signalTOD.xml</td><td>Signal phases and plans, and their time-of-day assignment</td><td>Edit mode · Signal</td></tr>
-                <tr><td class="mono">roadStation.xml · railStation.xml</td><td>Bus stops; subway stations and their exits</td><td>Edit mode · Stop &amp; Station</td></tr>
-                <tr><td class="mono">roadPTline.xml · railPTline.xml</td><td>Bus/TRT/tram lines; rail lines with timetables</td><td>Edit mode · PT Line</td></tr>
-                <tr><td class="mono">detector.xml</td><td>E1, E2, and E3 detectors</td><td>Edit mode · Infrastructure</td></tr>
-                <tr><td class="mono">events.xml</td><td>Incidents, work zones, and speed-limit events</td><td>Edit mode · Events</td></tr>
-                <tr><td class="mono">passenger.xml</td><td>Transit passenger demand between bus stop pairs</td><td>—</td></tr>
+                <tr><td class="mono">network.xml</td><td>Nodes, links, lanes and connections</td><td>Network → Roads &amp; junctions</td></tr>
+                <tr><td class="mono">odmatrix.xml</td><td>Vehicle origin/destination demand by period</td><td>Demand → Vehicle OD</td></tr>
+                <tr><td class="mono">mode.xml</td><td>Micro/meso by link and period</td><td>Network → Simulation mode</td></tr>
+                <tr><td class="mono">config_scenario.json</td><td>Time, demand schedules and options</td><td>Scenario</td></tr>
+                <tr><td class="mono">signal.xml · signalTOD.xml</td><td>Plans, phases and time-of-day assignment</td><td>Network → Signals</td></tr>
+                <tr><td class="mono">roadStation.xml · railStation.xml</td><td>Stops, stations and exits</td><td>Network → Transit → Stops &amp; stations</td></tr>
+                <tr><td class="mono">roadPTline.xml · railPTline.xml</td><td>Lines, dispatch and timetables</td><td>Network → Transit → Lines &amp; timetables</td></tr>
+                <tr><td class="mono">detector.xml</td><td>E1, E2 and E3</td><td>Network → Facilities → Detectors</td></tr>
+                <tr><td class="mono">events.xml</td><td>Incidents, work zones and speed limits</td><td>Scenario → Events</td></tr>
+                <tr><td class="mono">passenger.xml</td><td>Passenger demand between stops</td><td>Demand → Passenger OD</td></tr>
                 <tr><td class="mono">agents.xml</td><td>Individually scripted vehicles with fixed routes (optional, instead of OD)</td><td>—</td></tr>
                 <tr><td class="mono">backgroundTraffic.xml</td><td>Initial per-link vehicle loading at t=0</td><td>generator tool</td></tr>
                 <tr><td class="mono">footpathNetwork.xml</td><td>Walking network for station access</td><td>Scripts</td></tr>
                 <tr><td class="mono">Route.json · PTRoute.json · LinkRangeMap.json</td><td><strong>Generated by RouteGenerator</strong> — routes and a spatial index</td><td>automatic</td></tr>
                 <tr><td class="mono">PaxRoute.json</td><td><strong>Generated by PaxRouteGenerator</strong> — station-pair passenger routes</td><td>automatic</td></tr>
-                <tr><td class="mono">basemap.json</td><td>Satellite basemap georeference (web tooling only; the engine never reads it)</td><td>Edit mode · Display</td></tr>
+                <tr><td class="mono">basemap.json</td><td>Basemap georeference (web tooling only)</td><td>Settings → Display</td></tr>
                 <tr><td class="mono">.backups/</td><td>The editor's automatic pre-save copies (10 most recent per file)</td><td>automatic</td></tr>
             </table></div>
         </section>
@@ -1016,13 +1009,14 @@ SimulationInput/networks/&lt;network&gt;/parameter_xml/    <span class="c"># thi
                 localhost, ports) are covered under <a href="installation.html#troubleshooting">install troubleshooting</a>.</p>
 
             <h3><span class="i18n-ko">이전 실행 결과가 사라졌습니다</span><span class="i18n-en">My previous result disappeared</span></h3>
-            <p class="i18n-ko">실행이 끝까지 완료되면 새 결과가 <span class="mono">SimulationOutput/</span>에 있던 이전 결과를
-                대체합니다. 의도된 동작이므로, 보관해야 하는 결과는 실행 전에 복사해 두세요. 실행을 취소하거나 실행이 실패하면 이전
-                결과가 복원됩니다. 복원된 결과는 Run 모드의 <strong>Simulation › Load last result</strong>로 다시 열 수 있습니다.</p>
-            <p class="i18n-en">A run that finishes replaces the previous result in
-                <span class="mono">SimulationOutput/</span>. That is by design — copy anything you need to keep before
-                starting a new run. A cancelled or failed run puts the previous result back; open it again from
-                <strong>Simulation › Load last result</strong> in Run mode.</p>
+            <ul class="i18n-ko">
+                <li><strong>완료된 실행</strong>: <strong>결과</strong> 목록에서 이전 실행을 선택합니다. 보관할 기본 실행 결과는 <strong>Keep</strong>으로 이름을 붙입니다.</li>
+                <li><strong>취소·실패한 실행</strong>: 이전 결과가 복원되면 결과 목록에서 다시 불러옵니다. 실패 이유는 실행 상세를 확인하세요.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li><strong>Completed runs</strong>: select a previous run in <strong>Results</strong>. Use <strong>Keep</strong> to name and retain a native result.</li>
+                <li><strong>Cancelled or failed runs</strong>: reopen a restored previous result from the results list. Check run details for the failure reason.</li>
+            </ul>
 
             <h3><span class="i18n-ko">시뮬레이션에 차량이 하나도 나타나지 않습니다</span><span class="i18n-en">The simulation produces no vehicles</span></h3>
             <p class="i18n-ko">시나리오의 <span class="mono">odMatrixID</span>가 실제로 수요가 들어 있는 행렬을
@@ -1063,8 +1057,8 @@ SimulationInput/networks/&lt;network&gt;/parameter_xml/    <span class="c"># thi
         <footer>
             NextSIM Documentation · KAIST AIxMobility Lab —
             <a href="installation.html"><span class="i18n-ko">설치</span><span class="i18n-en">Installation</span></a> ·
-            <a href="editor-guide.html"><span class="i18n-ko">Edit 모드</span><span class="i18n-en">Edit mode</span></a> ·
-            <a href="visualizer-guide.html"><span class="i18n-ko">Run 모드</span><span class="i18n-en">Run mode</span></a>
+            <a href="editor-guide.html"><span class="i18n-ko">입력 편집</span><span class="i18n-en">Input editing</span></a> ·
+            <a href="visualizer-guide.html"><span class="i18n-ko">실험·결과</span><span class="i18n-en">Experiments and results</span></a>
         </footer>
     </main>
 </div>
@@ -1090,26 +1084,5 @@ SimulationInput/networks/&lt;network&gt;/parameter_xml/    <span class="c"># thi
         sections.forEach(section => observer.observe(section));
     })();
 
-    // 한/영 전환: 처음 언어는 머리의 스크립트가 정한다(고른 언어 → 브라우저 언어 → 영어).
-    // 버튼으로 고른 언어만 저장해 두 가이드가 다음에도 그 언어로 열린다. 예전 키(nextsim-doc-lang)도
-    // 함께 써서 개요·설치·NextCI 문서가 같은 언어를 따른다.
-    (function () {
-        const root = document.documentElement;
-        const buttons = Array.from(document.querySelectorAll('.lang-switch button[data-lang]'));
-        if (!buttons.length) return;
-        const apply = (lang) => {
-            root.setAttribute('data-lang', lang);
-            root.setAttribute('lang', lang);
-            buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
-        };
-        apply(root.getAttribute('data-lang') === 'ko' ? 'ko' : 'en');
-        buttons.forEach(b => b.addEventListener('click', () => {
-            const lang = b.dataset.lang === 'ko' ? 'ko' : 'en';
-            apply(lang);
-            try {
-                window.localStorage.setItem('nextsim-doc-lang-choice', lang);
-                window.localStorage.setItem('nextsim-doc-lang', lang);
-            } catch (e) { /* 무시 */ }
-        }));
-    })();
 </script>
+<script src="guideShell.js"></script>

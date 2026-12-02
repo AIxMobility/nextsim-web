@@ -4,30 +4,15 @@
 <title>NextSIM Installation</title>
 <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
 <script>
-    /* 언어 선택을 body 파싱 전에 적용해 잘못된 언어가 잠깐 보이는 것을 막는다.
-       순서: 주소의 ?lang= → 독자가 버튼으로 고른 언어(nextsim-doc-lang-choice) → 브라우저 언어가 ko 로 시작하면 한국어
-       → 그 밖에는 영어. ?lang= 도 고른 언어로 남긴다(홈페이지의 한/영 링크). 제품 화면이 영어라 기본값은 en 이며,
-       CSS 가 :root:not([data-lang="ko"]) 로 영어를 기본 표시하므로 JS 가 꺼져 있어도 영어 문서로 읽힌다. */
+    // Use the same language preference and English default as NextSimUI.
     (function () {
-        var lang = null;
+        var lang = 'en';
+        var asked = new URLSearchParams(window.location.search).get('lang');
         try {
-            var asked = new URLSearchParams(window.location.search).get('lang');
-            if (asked === 'en' || asked === 'ko') {
-                lang = asked;
-                window.localStorage.setItem('nextsim-doc-lang-choice', asked);
-                window.localStorage.setItem('nextsim-doc-lang', asked);
-            } else {
-                var saved = window.localStorage.getItem('nextsim-doc-lang-choice');
-                if (saved === 'en' || saved === 'ko') lang = saved;
-                // 설명서에서 고른 적이 없으면 NextSIM 화면 언어(Setup › Language, 사이트 공통 'nextsim.lang')를 따른다
-                var site = window.localStorage.getItem('nextsim.lang');
-                if (!lang && (site === 'en' || site === 'ko')) lang = site;
-            }
-        } catch (e) { /* 스토리지 차단 환경 무시 */ }
-        if (!lang) {
-            var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
-            lang = /^ko(-|$)/i.test(String(prefs[0] || '')) ? 'ko' : 'en';
-        }
+            if (asked === 'ko' || asked === 'en') localStorage.setItem('nextsim.lang', asked);
+            lang = localStorage.getItem('nextsim.lang') || 'en';
+        } catch (e) { lang = asked || 'en'; }
+        if (lang !== 'ko' && lang !== 'en') lang = 'en';
         document.documentElement.setAttribute('data-lang', lang);
         document.documentElement.setAttribute('lang', lang);
     })();
@@ -406,6 +391,14 @@
         vertical-align: top;
     }
 
+    /* Keep Korean words intact without letting paths widen the document. */
+    html[lang="ko"], .i18n-ko {
+        word-break: keep-all;
+        overflow-wrap: break-word;
+    }
+    :is(p, li, th, td) { text-wrap: pretty; }
+    .tablewrap tr > :first-child { min-width: 8em; }
+
     th {
         font-size: 12px;
         text-transform: uppercase;
@@ -617,7 +610,11 @@
     }
     .site-home { display: inline-block; margin: 8px 0 2px; font-size: 12.5px; font-weight: 600; color: var(--muted); text-decoration: none; }
     .site-home:hover { color: var(--accent-strong); }
+    .skip-link { position: fixed; inset: 12px auto auto 12px; z-index: 10000; padding: 10px 16px; background: var(--surface); color: var(--accent-strong); border: 2px solid currentColor; border-radius: 6px; transform: translateY(calc(-100% - 16px)); }
+    .skip-link:focus { transform: none; outline: 2px solid var(--ink); outline-offset: 2px; }
+    #main-content { scroll-margin-top: 24px; }
 </style>
+<a class="skip-link" href="#main-content"><span class="i18n-ko">본문 바로가기</span><span class="i18n-en">Skip to content</span></a>
 <div class="shell">
     <nav class="nav" id="docNav">
         <div class="nav__brand"><span class="nav__logo"><img class="nav__logo-light" src="../assets/logo/NextSIM_horizontal_color_on-light.svg" alt="NextSIM" width="100" height="28"><img class="nav__logo-dark" src="../assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="100" height="28"></span><small><span class="i18n-ko">설치 가이드 · KAIST AIxMobility Lab</span><span class="i18n-en">Installation · KAIST AIxMobility Lab</span></small></div>
@@ -631,8 +628,8 @@
                 <div class="nav__group-label"><span class="i18n-ko">사용자 가이드</span><span class="i18n-en">User guide</span></div>
                 <a href="index.html"><span class="i18n-ko">1. 개요</span><span class="i18n-en">1. Overview</span></a>
                 <a href="installation.html" aria-current="page"><span class="i18n-ko">2. 설치</span><span class="i18n-en">2. Installation</span></a>
-                <a href="editor-guide.html" style="--dot: var(--ws-network)"><span class="i18n-ko">3. Edit 모드 가이드</span><span class="i18n-en">3. Edit mode guide</span></a>
-                <a href="visualizer-guide.html" style="--dot: var(--ws-signal)"><span class="i18n-ko">4. Run 모드 가이드</span><span class="i18n-en">4. Run mode guide</span></a>
+                <a href="editor-guide.html"><span class="i18n-ko">3. 입력 편집 가이드</span><span class="i18n-en">3. Input editing guide</span></a>
+                <a href="visualizer-guide.html"><span class="i18n-ko">4. 실험·결과 가이드</span><span class="i18n-en">4. Experiments and results guide</span></a>
                 <a href="nextci/index.html"><span class="i18n-ko">5. NextCI 가이드</span><span class="i18n-en">5. NextCI guide</span></a>
                 <a href="assistant-guide.html"><span class="i18n-ko">6. Assistant 가이드</span><span class="i18n-en">6. Assistant guide</span></a>
             </div>
@@ -653,15 +650,11 @@
         </div>
     </nav>
 
-    <main class="content">
+    <main class="content" id="main-content" tabindex="-1">
         <div class="masthead">
             <h1><span class="i18n-ko">설치</span><span class="i18n-en">Installation</span></h1>
-            <p class="i18n-ko">NextSIM을 설치하면 시뮬레이션 엔진과 브라우저 도구(Run · Edit 모드를 갖춘 NextSIM 화면)가 함께 설치됩니다.
-                설치 방법은 네 가지이고, 어느 방법으로 설치하든 브라우저에서 같은 화면이 열립니다.
-                사용 환경에 맞는 방법 <strong>하나</strong>만 고르면 됩니다.</p>
-            <p class="i18n-en">Installing NextSIM gives you the simulation engine and the browser tool (the NextSIM page,
-                with its Run and Edit modes) together. There are four ways to install; every one of them ends with the same screen in
-                your browser, so pick <strong>one</strong> that fits your machine.</p>
+            <p class="i18n-ko">NextSIM을 설치하면 시뮬레이션 엔진과 브라우저 도구가 함께 설치됩니다. 설치 방법 네 가지 중 환경에 맞는 <strong>하나</strong>를 고르세요. 브라우저에서는 같은 다섯 단계 화면을 사용합니다.</p>
+            <p class="i18n-en">Installing NextSIM provides the simulation engine and browser tools. Choose <strong>one</strong> of the four methods below. Each opens the same five-stage workspace.</p>
             <div class="meta">
                 <span class="chip">v1.4</span>
                 <span class="chip">Windows 10/11 · Linux · WSL2 · Docker</span>
@@ -758,10 +751,14 @@
                 <tr><td class="mono">Documents\NextSim\SimulationInput</td><td>Network inputs (<span class="mono">networks\&lt;name&gt;</span>)</td></tr>
                 <tr><td class="mono">Documents\NextSim\SimulationOutput</td><td>Run results</td></tr>
             </table></div>
-            <p class="i18n-ko">다른 폴더를 쓰려면 환경 변수 <span class="mono">NEXTSIM_WORKSPACE</span>에 폴더 경로를 지정한 뒤 실행합니다.
-                프로그램을 제거해도 이 폴더는 남습니다.</p>
-            <p class="i18n-en">To use a different folder, set <span class="mono">NEXTSIM_WORKSPACE</span> to its path
-                before launching. Uninstalling the program leaves these folders in place.</p>
+            <ul class="i18n-ko">
+                <li><strong>위치 변경</strong>: 실행 전에 환경 변수 <span class="mono">NEXTSIM_WORKSPACE</span>에 원하는 폴더 경로를 지정합니다.</li>
+                <li><strong>프로그램 제거</strong>: 데이터 폴더는 삭제되지 않습니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li><strong>Change location</strong>: set <span class="mono">NEXTSIM_WORKSPACE</span> to the desired folder before launching.</li>
+                <li><strong>Uninstall</strong>: the data folders remain.</li>
+            </ul>
         </section>
 
         <!-- ================================================== Docker -->
@@ -794,14 +791,16 @@ cd NextSim
 docker compose up --build        <span class="c"># http://localhost:8000/</span>
 
 WEB_PORT=8100 docker compose up  <span class="c"># on another port</span></pre>
-            <p class="i18n-ko">데이터는 호스트의 <span class="mono">./workspace/</span>에 저장됩니다
-                (<span class="mono">SimulationInput/</span>, <span class="mono">SimulationOutput/</span>). 컨테이너를
-                처음 실행할 때 예제 네트워크가 이 폴더에 복사됩니다. 다른 위치를 쓰려면
-                <span class="mono">NEXTSIM_WORKSPACE=~/nextsim-data docker compose up</span>처럼 지정합니다.</p>
-            <p class="i18n-en">Data stays on the host in <span class="mono">./workspace/</span>
-                (<span class="mono">SimulationInput/</span>, <span class="mono">SimulationOutput/</span>). The demo
-                networks are copied in the first time the container starts; to use another location run
-                <span class="mono">NEXTSIM_WORKSPACE=~/nextsim-data docker compose up</span>.</p>
+            <ul class="i18n-ko">
+                <li><strong>저장 위치</strong>: 호스트의 <span class="mono">./workspace/</span> 안에 <span class="mono">SimulationInput/</span>과 <span class="mono">SimulationOutput/</span>이 생깁니다.</li>
+                <li><strong>첫 실행</strong>: 예제 네트워크를 이 폴더로 복사합니다.</li>
+                <li><strong>다른 위치</strong>: <span class="mono">NEXTSIM_WORKSPACE=~/nextsim-data docker compose up</span>으로 지정합니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li><strong>Storage</strong>: <span class="mono">SimulationInput/</span> and <span class="mono">SimulationOutput/</span> live in the host's <span class="mono">./workspace/</span>.</li>
+                <li><strong>First start</strong>: copies the demo networks into that folder.</li>
+                <li><strong>Another location</strong>: use <span class="mono">NEXTSIM_WORKSPACE=~/nextsim-data docker compose up</span>.</li>
+            </ul>
         </section>
 
         <!-- ================================================== ZIP -->
@@ -833,14 +832,19 @@ WEB_PORT=8100 docker compose up  <span class="c"># on another port</span></pre>
 <pre class="cmd">cd nextsim-linux-x64-v1.4
 chmod +x start_web.sh scripts/*.sh Captain/build/bin/*
 ./start_web.sh</pre>
-            <p class="i18n-ko">Windows에서는 <span class="mono">start_web.bat</span>을 더블클릭하면 WSL 안에서
-                <span class="mono">start_web.sh</span>가 실행됩니다. WSL이 없다면 PowerShell(관리자)에서
-                <span class="mono">wsl --install</span>을 실행한 뒤 재부팅하고, Ubuntu를 한 번 열어 초기 설정을 마친 다음 다시 실행하세요.
-                서버를 종료하려면 터미널에서 <kbd>Ctrl</kbd>+<kbd>C</kbd>를 누릅니다.</p>
-            <p class="i18n-en">On Windows, double-click <span class="mono">start_web.bat</span> to run
-                <span class="mono">start_web.sh</span> inside WSL. Without WSL, run
-                <span class="mono">wsl --install</span> in an administrator PowerShell, reboot, open Ubuntu once to
-                finish its setup, then try again. Stop the server with <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal.</p>
+            <h3><span class="i18n-ko">Windows에서 시작·종료</span><span class="i18n-en">Start and stop on Windows</span></h3>
+            <ol class="steps i18n-ko">
+                <li>WSL이 없다면 관리자 PowerShell에서 <span class="mono">wsl --install</span>을 실행합니다.</li>
+                <li>재부팅하고 Ubuntu를 한 번 열어 초기 설정을 마칩니다.</li>
+                <li><span class="mono">start_web.bat</span>을 더블클릭합니다. WSL 안에서 <span class="mono">start_web.sh</span>가 실행됩니다.</li>
+                <li>종료하려면 서버 터미널에서 <kbd>Ctrl</kbd>+<kbd>C</kbd>를 누릅니다.</li>
+            </ol>
+            <ol class="steps i18n-en">
+                <li>If WSL is missing, run <span class="mono">wsl --install</span> in an administrator PowerShell.</li>
+                <li>Reboot and open Ubuntu once to finish its setup.</li>
+                <li>Double-click <span class="mono">start_web.bat</span> to run <span class="mono">start_web.sh</span> inside WSL.</li>
+                <li>Stop the server with <kbd>Ctrl</kbd>+<kbd>C</kbd> in its terminal.</li>
+            </ol>
 
             <h3><span class="i18n-ko">데이터를 배포판 밖에 두기</span><span class="i18n-en">Keeping data outside the package</span></h3>
             <p class="i18n-ko">데이터 폴더를 따로 두면 새 버전 ZIP으로 업그레이드해도 네트워크와 결과가 그대로 유지됩니다.</p>
@@ -934,15 +938,18 @@ cmake --preset release --fresh -S Captain
 cmake --build build/captain/release -j</pre>
             <p class="i18n-ko">결과 바이너리는 <span class="mono">build/captain/release/bin/</span>에 생성됩니다.
                 <strong>웹 서버가 기본으로 찾는 위치가 바로 여기</strong>이므로, 이 경로로 빌드하면 별도 설정 없이
-                Run 모드의 실행 버튼(<strong>Run Selected Network</strong>)이 동작합니다.</p>
+                브라우저의 시뮬레이션 실행이 동작합니다.</p>
             <p class="i18n-en">The binaries land in <span class="mono">build/captain/release/bin/</span>.
                 <strong>That is exactly where the web server looks by default</strong>, so building this way makes
-                the run button in Run mode (<strong>Run Selected Network</strong>) work with no further configuration.</p>
-            <p class="i18n-ko">프리셋은 <span class="mono">debug</span>, <span class="mono">release</span>,
-                <span class="mono">relwithdebinfo</span> 세 가지입니다. 특정 바이너리만 필요하면 타깃을 지정하세요:</p>
-            <p class="i18n-en">Three presets exist: <span class="mono">debug</span>,
-                <span class="mono">release</span>, and <span class="mono">relwithdebinfo</span>. To build just one
-                binary, name the target:</p>
+                simulation execution work with no further configuration.</p>
+            <ul class="i18n-ko">
+                <li><strong>프리셋</strong>: <span class="mono">debug</span> · <span class="mono">release</span> · <span class="mono">relwithdebinfo</span>.</li>
+                <li><strong>특정 바이너리만 빌드</strong>: 아래처럼 타깃을 지정합니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li><strong>Presets</strong>: <span class="mono">debug</span>, <span class="mono">release</span>, <span class="mono">relwithdebinfo</span>.</li>
+                <li><strong>Build one binary</strong>: name its target as below.</li>
+            </ul>
 <pre class="cmd">cmake --build build/captain/release --target UnitTestsSimulation -j</pre>
             <div class="warn i18n-ko"><strong>README의 빌드 방법은 최신 내용이 아닙니다.</strong>
                 <span class="mono">cd Captain &amp;&amp; cmake . &amp;&amp; make</span>는 소스 트리 안에 빌드
@@ -969,13 +976,8 @@ cmake --build build/captain/release -j</pre>
                 <span class="mono">python3 web_server.py</span>로 직접 실행할 수도 있습니다.</p>
             <p class="i18n-en">The script installs Flask if it is missing and, if the port is busy, scans upward for a
                 free one. You can also run <span class="mono">python3 web_server.py</span> directly.</p>
-            <div class="warn i18n-ko"><strong>웹 UI는 엔진을 빌드하지 않습니다.</strong> Run 모드의 실행 버튼은
-                이미 빌드된 바이너리를 사용할 뿐이며, 바이너리가 없으면 그 사실을 알리고 멈춥니다. 소스를 고쳤다면 직접 다시
-                빌드하세요. 또는 <span class="mono">NEXTSIM_WEB_BUILD=1</span>로 자동 빌드를 켜도 됩니다.</div>
-            <div class="warn i18n-en"><strong>The web UI does not build the engine.</strong> The run button in Run
-                mode uses the binaries that are already there and stops with a message if one is missing. Rebuild
-                yourself after changing the source — or set <span class="mono">NEXTSIM_WEB_BUILD=1</span> to have it
-                build first.</div>
+            <div class="warn i18n-ko"><strong>웹 UI는 기본적으로 엔진을 빌드하지 않습니다.</strong> 실행은 기존 바이너리를 사용하며 없으면 안내하고 멈춥니다. 소스를 바꿨다면 다시 빌드하거나 <span class="mono">NEXTSIM_WEB_BUILD=1</span>을 지정하세요.</div>
+            <div class="warn i18n-en"><strong>The web UI does not build the engine by default.</strong> Runs use existing binaries and stop if a required binary is missing. Rebuild after source changes, or set <span class="mono">NEXTSIM_WEB_BUILD=1</span>.</div>
         </section>
 
         <hr class="divider">
@@ -987,58 +989,43 @@ cmake --build build/captain/release -j</pre>
             <p class="i18n-en">However you installed, from here on it is the same. Once the server is up, these addresses are live.</p>
             <div class="tablewrap i18n-ko"><table>
                 <tr><th>주소</th><th>내용</th></tr>
-                <tr><td class="mono">http://localhost:8000/nextsim/</td><td>NextSIM: Run 모드(실행·결과 재생) / Edit 모드(입력 편집, <span class="mono">?mode=edit</span>)</td></tr>
+                <tr><td class="mono">http://localhost:8000/nextsim/</td><td>네트워크 → 수요 → 시나리오 → 실험 → 결과</td></tr>
                 <tr><td class="mono">http://localhost:8000/docs/</td><td>이 사용자 가이드 (오프라인)</td></tr>
                 <tr><td class="mono">http://localhost:8000/health</td><td>서버 상태 JSON</td></tr>
             </table></div>
             <div class="tablewrap i18n-en"><table>
                 <tr><th>URL</th><th>What it serves</th></tr>
-                <tr><td class="mono">http://localhost:8000/nextsim/</td><td>NextSIM — Run mode (running and replaying) / Edit mode (authoring inputs, <span class="mono">?mode=edit</span>)</td></tr>
+                <tr><td class="mono">http://localhost:8000/nextsim/</td><td>Network → Demand → Scenario → Experiment → Results</td></tr>
                 <tr><td class="mono">http://localhost:8000/docs/</td><td>This user guide, offline</td></tr>
                 <tr><td class="mono">http://localhost:8000/health</td><td>Server status as JSON</td></tr>
             </table></div>
             <ol class="steps i18n-ko">
-                <li>NextSIM을 엽니다. 홈 화면의 <strong>NextSIM</strong> 카드를 누르거나 <span class="mono">http://localhost:8000/nextsim/</span>로
-                    접속하면 Run 모드로 열립니다. 상단바의 네트워크 버튼(폴더 아이콘, 처음에는 <em>Select network</em>)을 눌러
-                    예제 네트워크 <span class="mono">test</span>를 선택합니다. 지도에 도로망이 그려집니다.</li>
-                <li><strong>Simulation</strong> 패널에서 <strong>Target scenario</strong>를 고르고
-                    <strong>Run Selected Network</strong>를 누릅니다. 경로 생성부터 결과 적재까지 자동으로 진행되며,
-                    작은 예제이므로 몇 초 안에 끝납니다.</li>
-                <li><kbd>Space</kbd>로 재생하고, 슬라이더로 원하는 시각으로 이동해 봅니다.</li>
-                <li>실제 도시 규모의 시뮬레이션을 보고 싶다면 <span class="mono">bucheon</span>을 실행해 보세요.
-                    시나리오에 따라 수 분에서 수십 분이 걸립니다.</li>
+                <li>홈에서 작은 네트워크(예: <span class="mono">yuseong</span>)를 고르고 NextSIM을 엽니다.</li>
+                <li>왼쪽의 <strong>네트워크 → 수요 → 시나리오</strong>에서 입력과 시간 범위를 확인합니다. 필요한 변경은 각 편집기에서 저장합니다.</li>
+                <li>선택한 시나리오의 <strong>빠른 시뮬레이션</strong>을 열어 실행 전 점검을 확인한 뒤 실행합니다. 반복·설정 비교가 필요하면 <strong>실험</strong>에서 실험과 설정·시드를 구성합니다.</li>
+                <li>완료 후 <strong>결과</strong>에서 실행을 선택합니다. 재생 결과를 불러온 뒤 <kbd>Space</kbd>와 시간 슬라이더로 확인합니다.</li>
             </ol>
             <ol class="steps i18n-en">
-                <li>Open NextSIM — the <strong>NextSIM</strong> card on the home page, or
-                    <span class="mono">http://localhost:8000/nextsim/</span>; it opens in Run mode. Click the network
-                    button in the top bar (folder icon; it reads <em>Select network</em> at first) and pick the example
-                    network <span class="mono">test</span>. The road network appears on the map.</li>
-                <li>In the <strong>Simulation</strong> panel choose a <strong>Target scenario</strong> and press
-                    <strong>Run Selected Network</strong>. Route generation through result loading runs on its own;
-                    this small example finishes in seconds.</li>
-                <li>Press <kbd>Space</kbd> to play and scrub with the slider.</li>
-                <li>For a city-scale run, try <span class="mono">bucheon</span> — minutes to tens of minutes
-                    depending on the scenario.</li>
+                <li>Choose a small network such as <span class="mono">yuseong</span> on Home and open NextSIM.</li>
+                <li>Check inputs and time ranges through <strong>Network → Demand → Scenario</strong> in the left rail. Save changes in their respective editors.</li>
+                <li>Open the scenario’s <strong>Quick simulation</strong>, review the run check and start. For repeated or multi-setting tests, configure an experiment, settings and seeds in <strong>Experiment</strong>.</li>
+                <li>After completion, select the run in <strong>Results</strong>. Load playback, then use <kbd>Space</kbd> and the time slider.</li>
             </ol>
-            <div class="warn i18n-ko"><strong>실행이 끝나면 이전 결과는 새 결과로 바뀝니다.</strong>
-                <span class="mono">SimulationOutput/</span>에는 마지막 결과 하나만 남습니다(실행을 취소하거나 실행이 실패하면
-                이전 결과가 그대로 복원됩니다). 보관하고 싶은 결과는 실행 전에 다른 곳으로 복사해 두세요.</div>
-            <div class="warn i18n-en"><strong>A finished run replaces the previous result.</strong>
-                <span class="mono">SimulationOutput/</span> keeps only the latest result (a cancelled or failed run puts
-                the previous one back). Copy anything you want to keep somewhere else before running again.</div>
+            <div class="tip i18n-ko">이전 실행은 결과 목록에서 다시 엽니다. 보관·내보내기와 실행 상세는 <a href="visualizer-guide.html#flow-results">결과 가이드</a>를 참고하세요. 단계를 이동해도 진행 중인 실행은 취소되지 않습니다.</div>
+            <div class="tip i18n-en">Reopen previous runs from the results list. See the <a href="visualizer-guide.html#flow-results">results guide</a> for keeping, exporting and inspecting runs. Changing stages does not cancel a running job.</div>
 
             <div class="toolgrid">
                 <a class="toolcard" href="editor-guide.html" style="--tc: var(--ws-network)">
-                    <h3><span class="i18n-ko">다음: Edit 모드 가이드</span><span class="i18n-en">Next: the Edit mode guide</span></h3>
+                    <h3><span class="i18n-ko">다음: 입력 편집 가이드</span><span class="i18n-en">Next: input editing guide</span></h3>
                     <p class="i18n-ko">네트워크·수요·신호·대중교통을 직접 만들고 고치는 방법.</p>
                     <p class="i18n-en">Building and editing networks, demand, signals, and transit yourself.</p>
-                    <span class="go"><span class="i18n-ko">Edit 모드 →</span><span class="i18n-en">Edit mode →</span></span>
+                    <span class="go"><span class="i18n-ko">입력 편집 →</span><span class="i18n-en">Input editing →</span></span>
                 </a>
                 <a class="toolcard" href="visualizer-guide.html" style="--tc: var(--ws-signal)">
-                    <h3><span class="i18n-ko">다음: Run 모드 가이드</span><span class="i18n-en">Next: the Run mode guide</span></h3>
+                    <h3><span class="i18n-ko">다음: 실험·결과 가이드</span><span class="i18n-en">Next: experiments and results guide</span></h3>
                     <p class="i18n-ko">재생 컨트롤, 혼잡 표시, BIMS, 객체 조회 등 결과를 읽는 방법.</p>
                     <p class="i18n-en">Playback, congestion display, BIMS, and inspecting what happened.</p>
-                    <span class="go"><span class="i18n-ko">Run 모드 →</span><span class="i18n-en">Run mode →</span></span>
+                    <span class="go"><span class="i18n-ko">실험·결과 →</span><span class="i18n-en">Experiments and results →</span></span>
                 </a>
             </div>
         </section>
@@ -1093,18 +1080,18 @@ cmake --build build/captain/release -j</pre>
                 source do not need AVX2.</p>
 
             <h3><span class="i18n-ko">Run이 "실행 파일이 없습니다" 오류로 실패합니다</span><span class="i18n-en">Run fails with "executable not found"</span></h3>
-            <p class="i18n-ko"><strong>Windows:</strong> 설치 폴더의 <span class="mono">engine\</span> 안에 exe 3개가 있는지,
-                백신이 격리하지 않았는지 확인하세요.
-                <strong>ZIP:</strong> <span class="mono">Captain/build/bin/</span>에 실행 파일 3개가 있고 실행 권한이 있는지
-                확인하세요. <strong>소스 빌드:</strong> 웹 UI는 엔진을 빌드하지 않습니다. 빌드 결과가
-                <span class="mono">build/captain/release/bin/</span>에 있는지 확인하고, 다른 곳에 빌드했다면
-                <span class="mono">NEXTSIM_BIN_DIR</span>로 그 위치를 지정하세요.</p>
-            <p class="i18n-en"><strong>Windows:</strong> check that the three exe files are in the install folder's
-                <span class="mono">engine\</span> and that antivirus has not quarantined them.
-                <strong>ZIP:</strong> check that the three binaries are in <span class="mono">Captain/build/bin/</span>
-                and executable. <strong>Source build:</strong> the web UI does not build for you — check the output is
-                in <span class="mono">build/captain/release/bin/</span>, or point
-                <span class="mono">NEXTSIM_BIN_DIR</span> at where you built.</p>
+            <div class="tablewrap i18n-ko"><table>
+                <tr><th>설치 방법</th><th>확인할 것</th></tr>
+                <tr><td>Windows</td><td>설치 폴더의 <span class="mono">engine\</span>에 exe 3개가 있는지, 백신이 격리하지 않았는지 확인합니다.</td></tr>
+                <tr><td>ZIP</td><td><span class="mono">Captain/build/bin/</span>의 실행 파일 3개와 실행 권한을 확인합니다.</td></tr>
+                <tr><td>소스 빌드</td><td>웹 UI는 엔진을 빌드하지 않습니다. <span class="mono">build/captain/release/bin/</span>의 빌드 결과를 확인하거나 <span class="mono">NEXTSIM_BIN_DIR</span>로 다른 빌드 위치를 지정합니다.</td></tr>
+            </table></div>
+            <div class="tablewrap i18n-en"><table>
+                <tr><th>Install method</th><th>Check</th></tr>
+                <tr><td>Windows</td><td>Three exe files in the install folder's <span class="mono">engine\</span>; antivirus has not quarantined them.</td></tr>
+                <tr><td>ZIP</td><td>Three binaries in <span class="mono">Captain/build/bin/</span>, with execute permission.</td></tr>
+                <tr><td>Source build</td><td>The web UI does not build the engine. Check <span class="mono">build/captain/release/bin/</span> or set <span class="mono">NEXTSIM_BIN_DIR</span> to your other build location.</td></tr>
+            </table></div>
 
             <h3><span class="i18n-ko">Permission denied (ZIP)</span><span class="i18n-en">Permission denied (ZIP)</span></h3>
 <pre class="cmd">chmod +x start_web.sh scripts/*.sh Captain/build/bin/*</pre>
@@ -1115,12 +1102,16 @@ cmake --build build/captain/release -j</pre>
             <p class="i18n-en">To use a Python that already has Flask: <span class="mono">NEXTSIM_PYTHON=/path/to/python ./start_web.sh</span>.</p>
 
             <h3><span class="i18n-ko">WSL에서 localhost로 접속되지 않습니다</span><span class="i18n-en">localhost doesn't work on WSL</span></h3>
-            <p class="i18n-ko">시작 스크립트가 실행될 때 이 문제를 감지하고 WSL 포워딩 설정을 자동으로 고치려고 시도합니다. 그래도 접속되지 않으면
-                터미널에 표시된 <span class="mono">http://&lt;IP&gt;:8000/</span> 주소로 접속하거나, Windows에서
-                <span class="mono">wsl --shutdown</span>을 실행한 뒤 다시 시작하세요.</p>
-            <p class="i18n-en">The start script detects this and tries to repair WSL's forwarding configuration. If it
-                persists, use the <span class="mono">http://&lt;IP&gt;:8000/</span> address printed in the terminal, or
-                run <span class="mono">wsl --shutdown</span> from Windows and start again.</p>
+            <p class="i18n-ko">시작 스크립트가 WSL 포워딩 문제를 감지해 자동 복구를 시도합니다. 여전히 접속되지 않으면:</p>
+            <p class="i18n-en">The start script detects WSL forwarding problems and tries to repair them. If access still fails:</p>
+            <ol class="steps i18n-ko">
+                <li>터미널에 표시된 <span class="mono">http://&lt;IP&gt;:8000/</span> 주소로 접속합니다.</li>
+                <li>또는 Windows에서 <span class="mono">wsl --shutdown</span>을 실행한 뒤 다시 시작합니다.</li>
+            </ol>
+            <ol class="steps i18n-en">
+                <li>Use the terminal's <span class="mono">http://&lt;IP&gt;:8000/</span> address.</li>
+                <li>Alternatively, run <span class="mono">wsl --shutdown</span> from Windows, then restart.</li>
+            </ol>
 
             <h3><span class="i18n-ko">WSL에서 너무 느립니다</span><span class="i18n-en">It is very slow on WSL</span></h3>
             <p class="i18n-ko">NextSIM 폴더가 <span class="mono">/mnt/c/...</span> 아래에 있으면 파일 I/O가 매우 느립니다.
@@ -1159,8 +1150,8 @@ cmake --build build/captain/release -j</pre>
         <footer>
             NextSIM · KAIST AIxMobility Lab —
             <a href="index.html"><span class="i18n-ko">개요</span><span class="i18n-en">Overview</span></a> ·
-            <a href="editor-guide.html"><span class="i18n-ko">Edit 모드</span><span class="i18n-en">Edit mode</span></a> ·
-            <a href="visualizer-guide.html"><span class="i18n-ko">Run 모드</span><span class="i18n-en">Run mode</span></a>
+            <a href="editor-guide.html"><span class="i18n-ko">입력 편집</span><span class="i18n-en">Input editing</span></a> ·
+            <a href="visualizer-guide.html"><span class="i18n-ko">실험·결과</span><span class="i18n-en">Experiments and results</span></a>
         </footer>
     </main>
 </div>
@@ -1186,27 +1177,6 @@ cmake --build build/captain/release -j</pre>
         sections.forEach(section => observer.observe(section));
     })();
 
-    // 한/영 전환: 처음 언어는 머리의 스크립트가 정한다(고른 언어 → 브라우저 언어 → 영어).
-    // 버튼으로 고른 언어만 저장해 두 가이드가 다음에도 그 언어로 열린다. 예전 키(nextsim-doc-lang)도
-    // 함께 써서 개요·설치·NextCI 문서가 같은 언어를 따른다.
-    (function () {
-        const root = document.documentElement;
-        const buttons = Array.from(document.querySelectorAll('.lang-switch button[data-lang]'));
-        if (!buttons.length) return;
-        const apply = (lang) => {
-            root.setAttribute('data-lang', lang);
-            root.setAttribute('lang', lang);
-            buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
-        };
-        apply(root.getAttribute('data-lang') === 'ko' ? 'ko' : 'en');
-        buttons.forEach(b => b.addEventListener('click', () => {
-            const lang = b.dataset.lang === 'ko' ? 'ko' : 'en';
-            apply(lang);
-            try {
-                window.localStorage.setItem('nextsim-doc-lang-choice', lang);
-                window.localStorage.setItem('nextsim-doc-lang', lang);
-            } catch (e) { /* 무시 */ }
-        }));
-    })();
 </script>
 
+<script src="guideShell.js"></script>

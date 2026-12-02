@@ -390,6 +390,7 @@ body.v2 .guide-list a { display: flex; flex-direction: column; gap: 6px; padding
 .story__fig { margin: clamp(48px, 5vw, 72px) 0 0; }
 .story__fig > img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px var(--v2-line); }
 .story__fig figcaption { margin-top: 14px; font-size: 14px; line-height: 1.65; color: var(--v2-fog); }
+.story__fig figcaption small { display: block; margin-top: 4px; font-size: 12px; }
 .story__statement { margin: 0; max-width: 21em; font-size: clamp(28px, 3.3vw, 46px); line-height: 1.36; font-weight: 600; letter-spacing: -0.03em; text-wrap: pretty; }
 
 .pair {

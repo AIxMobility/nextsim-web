@@ -4,30 +4,15 @@
 <title>NextSIM Assistant Guide</title>
 <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
 <script>
-    /* 언어 선택을 body 파싱 전에 적용해 잘못된 언어가 잠깐 보이는 것을 막는다.
-       순서: 주소의 ?lang= → 독자가 버튼으로 고른 언어(nextsim-doc-lang-choice) → 브라우저 언어가 ko 로 시작하면 한국어
-       → 그 밖에는 영어. ?lang= 도 고른 언어로 남긴다(홈페이지의 한/영 링크). 제품 화면이 영어라 기본값은 en 이며,
-       CSS 가 :root:not([data-lang="ko"]) 로 영어를 기본 표시하므로 JS 가 꺼져 있어도 영어 문서로 읽힌다. */
+    // Use the same language preference and English default as NextSimUI.
     (function () {
-        var lang = null;
+        var lang = 'en';
+        var asked = new URLSearchParams(window.location.search).get('lang');
         try {
-            var asked = new URLSearchParams(window.location.search).get('lang');
-            if (asked === 'en' || asked === 'ko') {
-                lang = asked;
-                window.localStorage.setItem('nextsim-doc-lang-choice', asked);
-                window.localStorage.setItem('nextsim-doc-lang', asked);
-            } else {
-                var saved = window.localStorage.getItem('nextsim-doc-lang-choice');
-                if (saved === 'en' || saved === 'ko') lang = saved;
-                // 설명서에서 고른 적이 없으면 NextSIM 화면 언어(Setup › Language, 사이트 공통 'nextsim.lang')를 따른다
-                var site = window.localStorage.getItem('nextsim.lang');
-                if (!lang && (site === 'en' || site === 'ko')) lang = site;
-            }
-        } catch (e) { /* 스토리지 차단 환경 무시 */ }
-        if (!lang) {
-            var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
-            lang = /^ko(-|$)/i.test(String(prefs[0] || '')) ? 'ko' : 'en';
-        }
+            if (asked === 'ko' || asked === 'en') localStorage.setItem('nextsim.lang', asked);
+            lang = localStorage.getItem('nextsim.lang') || 'en';
+        } catch (e) { lang = asked || 'en'; }
+        if (lang !== 'ko' && lang !== 'en') lang = 'en';
         document.documentElement.setAttribute('data-lang', lang);
         document.documentElement.setAttribute('lang', lang);
     })();
@@ -372,6 +357,14 @@
         vertical-align: top;
     }
 
+    /* Keep Korean words intact without letting paths widen the document. */
+    html[lang="ko"], .i18n-ko {
+        word-break: keep-all;
+        overflow-wrap: break-word;
+    }
+    :is(p, li, th, td) { text-wrap: pretty; }
+    .tablewrap tr > :first-child { min-width: 8em; }
+
     th {
         font-size: 12px;
         text-transform: uppercase;
@@ -492,8 +485,12 @@
     }
     .site-home { display: inline-block; margin: 8px 0 2px; font-size: 12.5px; font-weight: 600; color: var(--muted); text-decoration: none; }
     .site-home:hover { color: var(--accent-strong); }
+    .skip-link { position: fixed; inset: 12px auto auto 12px; z-index: 10000; padding: 10px 16px; background: var(--surface); color: var(--accent-strong); border: 2px solid currentColor; border-radius: 6px; transform: translateY(calc(-100% - 16px)); }
+    .skip-link:focus { transform: none; outline: 2px solid var(--ink); outline-offset: 2px; }
+    #main-content { scroll-margin-top: 24px; }
 </style>
 
+<a class="skip-link" href="#main-content"><span class="i18n-ko">본문 바로가기</span><span class="i18n-en">Skip to content</span></a>
 <div class="shell">
     <nav class="nav" id="docNav">
         <div class="nav__brand"><span class="nav__logo"><img class="nav__logo-light" src="../assets/logo/NextSIM_horizontal_color_on-light.svg" alt="NextSIM" width="100" height="28"><img class="nav__logo-dark" src="../assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="100" height="28"></span><span class="nav__product">Assistant</span><small><span class="i18n-ko">사용자 가이드 · KAIST AIxMobility Lab</span><span class="i18n-en">User Guide · KAIST AIxMobility Lab</span></small></div>
@@ -507,14 +504,14 @@
                 <div class="nav__group-label"><span class="i18n-ko">사용자 가이드</span><span class="i18n-en">User guide</span></div>
                 <a href="index.html"><span class="i18n-ko">1. 개요</span><span class="i18n-en">1. Overview</span></a>
                 <a href="installation.html"><span class="i18n-ko">2. 설치</span><span class="i18n-en">2. Installation</span></a>
-                <a href="editor-guide.html"><span class="i18n-ko">3. Edit 모드 가이드</span><span class="i18n-en">3. Edit mode guide</span></a>
-                <a href="visualizer-guide.html"><span class="i18n-ko">4. Run 모드 가이드</span><span class="i18n-en">4. Run mode guide</span></a>
+                <a href="editor-guide.html"><span class="i18n-ko">3. 네트워크·수요·시나리오 가이드</span><span class="i18n-en">3. Network, demand and scenario guide</span></a>
+                <a href="visualizer-guide.html"><span class="i18n-ko">4. 실험·결과 가이드</span><span class="i18n-en">4. Experiment and results guide</span></a>
                 <a href="nextci/index.html"><span class="i18n-ko">5. NextCI 가이드</span><span class="i18n-en">5. NextCI guide</span></a>
                 <a href="assistant-guide.html" aria-current="page"><span class="i18n-ko">6. Assistant 가이드</span><span class="i18n-en">6. Assistant guide</span></a>
             </div>
             <div class="nav__group">
                 <div class="nav__group-label"><span class="i18n-ko">시작하기</span><span class="i18n-en">Getting started</span></div>
-                <a href="#overview"><span class="i18n-ko">Assistant 소개</span><span class="i18n-en">What it does</span></a>
+                <a href="#overview"><span class="i18n-ko">어시스턴트 소개</span><span class="i18n-en">What it does</span></a>
                 <a href="#setup" style="--dot: var(--hue-run)"><span class="ws-dot"></span><span class="i18n-ko">처음 설정</span><span class="i18n-en">First-time setup</span></a>
                 <a href="#panel"><span class="i18n-ko">패널 구성</span><span class="i18n-en">The panel</span></a>
             </div>
@@ -524,7 +521,7 @@
                 <a href="#commands"><span class="i18n-ko">/ 명령</span><span class="i18n-en">/ commands</span></a>
                 <a href="#runs" style="--dot: var(--hue-play)"><span class="ws-dot"></span><span class="i18n-ko">실행과 비교</span><span class="i18n-en">Runs and comparisons</span></a>
                 <a href="#batch" style="--dot: var(--hue-play)"><span class="ws-dot"></span><span class="i18n-ko">배치 실험</span><span class="i18n-en">Batch experiments</span></a>
-                <a href="#editing" style="--dot: var(--hue-display)"><span class="ws-dot"></span><span class="i18n-ko">편집과 Accept</span><span class="i18n-en">Editing with Accept</span></a>
+                <a href="#editing" style="--dot: var(--hue-display)"><span class="ws-dot"></span><span class="i18n-ko">편집 승인</span><span class="i18n-en">Editing with Accept</span></a>
                 <a href="#view"><span class="i18n-ko">지도·3D·캡처</span><span class="i18n-en">Map, 3D and capture</span></a>
             </div>
             <div class="nav__group">
@@ -536,32 +533,44 @@
         </div>
     </nav>
 
-    <main class="content">
+    <main class="content" id="main-content" tabindex="-1">
         <div class="masthead">
-            <h1><span class="i18n-ko">NextSIM Assistant 가이드</span><span class="i18n-en">NextSIM Assistant Guide</span></h1>
-            <p class="i18n-ko">홈 화면과 NextSIM 화면 오른쪽의 <strong>Assistant</strong> 패널에 말로 묻고 시킵니다.
-                결과에서 막히는 곳을 찾고, 시뮬레이션을 돌려 비교하고, 시드를 바꿔 여러 번 돌린 평균을 내고,
-                링크·신호·노선을 고치는 일까지 할 수 있습니다. 숫자는 늘 결과 DB와 입력 파일을 조회한 값만 씁니다.</p>
-            <p class="i18n-en">Ask the <strong>Assistant</strong> panel on the right of the home page and the NextSIM page,
-                in plain words. It finds where a result is congested, runs and compares simulations, repeats a run with
-                several seeds, and edits links, signals and transit lines. Every number it gives comes from a query of the
-                result database or the input files.</p>
+            <h1><span class="i18n-ko">NextSIM 어시스턴트 가이드</span><span class="i18n-en">NextSIM Assistant Guide</span></h1>
+            <p class="i18n-ko">홈·NextSIM 화면 오른쪽의 <strong>Assistant</strong> 패널에 말로 묻고 시킵니다.
+                숫자는 결과 DB와 입력 파일을 조회한 값만 씁니다.</p>
+            <p class="i18n-en">Ask the <strong>Assistant</strong> panel on the right of the home and NextSIM pages in plain words.
+                Every number comes from the result database or input files.</p>
+            <ul class="i18n-ko">
+                <li><strong>분석</strong>: 막히는 곳 찾기, 시뮬레이션 실행·비교.</li>
+                <li><strong>실험</strong>: 시드를 바꿔 반복 실행하고 평균 구하기.</li>
+                <li><strong>편집</strong>: 링크·신호·노선 수정.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li><strong>Analysis</strong>: find congestion, run and compare simulations.</li>
+                <li><strong>Experiments</strong>: repeat with different seeds and calculate means.</li>
+                <li><strong>Editing</strong>: change links, signals and transit lines.</li>
+            </ul>
             <div class="meta">
-                <span class="chip"><span class="i18n-ko">2026-11 기준</span><span class="i18n-en">As of 2026-11</span></span>
-                <span class="chip"><span class="i18n-ko">본인의 Anthropic 또는 OpenAI API 키 필요</span><span class="i18n-en">Needs your own Anthropic or OpenAI API key</span></span>
-                <a class="chip" href="visualizer-guide.html"><span class="i18n-ko">Run 모드 가이드 →</span><span class="i18n-en">Run mode guide →</span></a>
+                <span class="chip"><span class="i18n-ko">로컬 도움말 · AI 연결 선택</span><span class="i18n-en">Local help · optional AI connection</span></span>
+                <a class="chip" href="visualizer-guide.html#flow-results"><span class="i18n-ko">결과 가이드 →</span><span class="i18n-en">Results guide →</span></a>
             </div>
         </div>
 
         <!-- ================================================== 소개 -->
         <section id="overview">
-            <h2><span class="i18n-ko">Assistant 소개</span><span class="i18n-en">What the Assistant does</span></h2>
-            <p class="i18n-ko">Assistant는 지금 열린 화면 안에서 일합니다. 홈에서는 네트워크를 설명하고 알맞은 화면으로 안내하며,
-                NextSIM에서는 Run 모드(결과 재생)와 Edit 모드(입력 편집) 양쪽에서 씁니다. 다른 모듈(NextAssess, NextDTA, ScenarioLab 등)에는
-                아직 패널이 없습니다.</p>
-            <p class="i18n-en">The Assistant works inside the screen you have open. On the home page it describes networks
-                and points you to the right screen; in NextSIM it works in both Run mode (replaying a result) and Edit mode
-                (editing inputs). Other modules (NextAssess, NextDTA, ScenarioLab and so on) do not have the panel yet.</p>
+            <h2><span class="i18n-ko">어시스턴트 소개</span><span class="i18n-en">What the Assistant does</span></h2>
+            <div class="tablewrap i18n-ko"><table>
+                <tr><th>화면</th><th>Assistant 역할</th></tr>
+                <tr><td>홈</td><td>네트워크 설명과 알맞은 화면 안내</td></tr>
+                <tr><td>NextSIM</td><td>네트워크·수요·시나리오 입력 도움말과 편집 제안, 빠른 시뮬레이션과 NextSIM 결과 분석</td></tr>
+                <tr><td>내장 NextScenario · NextAssess · NextDTA</td><td>각 도구의 전용 작업 화면을 사용합니다. Assistant가 모든 도구의 설정·결과를 대신 조작하지는 않습니다.</td></tr>
+            </table></div>
+            <div class="tablewrap i18n-en"><table>
+                <tr><th>Screen</th><th>Assistant role</th></tr>
+                <tr><td>Home</td><td>Describe networks and direct you to the right screen</td></tr>
+                <tr><td>NextSIM</td><td>Help and edit proposals for network, demand and scenario inputs; quick simulations and native NextSIM result analysis</td></tr>
+                <tr><td>Embedded NextScenario · NextAssess · NextDTA</td><td>Use each tool’s own workspace. Assistant does not control every tool’s settings or results.</td></tr>
+            </table></div>
             <div class="tablewrap i18n-ko"><table>
                 <thead><tr><th>할 수 있는 일</th><th>예</th></tr></thead>
                 <tbody>
@@ -582,41 +591,36 @@
                     <tr><td>Moving the screen</td><td>"Go to 08:15", "Show this intersection in 3D", "Save a picture of the map"</td></tr>
                 </tbody>
             </table></div>
-            <p class="i18n-ko">Assistant는 파일을 직접 저장하거나 지우지 않고, 명령줄도 실행하지 않습니다. 실행과 편집은 화면의 카드에서
-                사용자가 누른 뒤에만 일어나고, 편집한 내용은 평소처럼 저장해야 파일에 남습니다.</p>
-            <p class="i18n-en">The Assistant never saves or deletes files on its own and runs no shell commands. Runs and
-                edits happen only after you press a button on a card, and edits reach the files only when you save them,
-                as with any other edit.</p>
+            <p class="i18n-ko">기본 작업 순서는 <strong>네트워크 → 수요 → 시나리오 → 실험 → 결과</strong>입니다. 실험의 설정·반복 시드·실행 대기열은 <strong>실험</strong>, 저장된 실행 선택·비교·재생은 <strong>결과</strong>에서 다룹니다. Assistant의 실행 카드는 NextSIM 빠른 시뮬레이션용이며, NextScenario 실험 설정을 만드는 화면과 다릅니다.</p>
+            <p class="i18n-en">Follow <strong>Network → Demand → Scenario → Experiment → Results</strong>. Use <strong>Experiment</strong> for settings, repeated seeds and the run queue; use <strong>Results</strong> to select, compare and replay saved runs. Assistant run cards launch native NextSIM quick simulations, not NextScenario experiment settings.</p>
+            <p class="i18n-ko">AI 연결·데이터 전송 동의·실행 승인·편집 승인·파일 저장은 별개입니다. 편집은 먼저 미리보기로 적용되며, <strong>Accept</strong>로 받아도 파일에 자동 저장되지 않습니다. 단일 실행은 대화의 첫 승인 이후 바로 시작할 수 있고, 배치는 매번 승인을 요청합니다.</p>
+            <p class="i18n-en">AI connection, data consent, run approval, edit acceptance and file saving are separate decisions. Edits appear as previews first; <strong>Accept</strong> does not save them to disk. A single run can start automatically after the conversation’s first approval; every batch asks again.</p>
         </section>
 
         <!-- ================================================== 설정 -->
         <section id="setup">
-            <h2><span class="ws-badge" style="--ws: var(--hue-run)">Setup</span> <span class="i18n-ko">처음 설정</span><span class="i18n-en">First-time setup</span></h2>
+            <h2><span class="i18n-ko">처음 설정</span><span class="i18n-en">First-time setup</span></h2>
             <ol class="steps i18n-ko">
                 <li>상단바의 <strong>Assistant</strong> 버튼을 누르거나 <kbd>Ctrl</kbd>+<kbd>J</kbd>로 패널을 엽니다.</li>
-                <li>처음에는 <strong>Before you start</strong> 카드가 뜹니다. 어떤 데이터가 바깥 AI 서비스로 가는지 읽고
-                    <strong>I understand, continue</strong>를 누릅니다(<a href="#privacy">보내는 데이터</a>).</li>
-                <li>패널 위쪽 톱니바퀴(<strong>Assistant setting</strong>)를 엽니다. <strong>AI provider</strong>에서
-                    <strong>Anthropic API key</strong> 또는 <strong>OpenAI API key</strong>를 고르고, 키를 붙여 넣은 뒤 <strong>Save</strong>를 누릅니다.
-                    키는 console.anthropic.com 또는 platform.openai.com에서 만듭니다.</li>
-                <li>입력창에 질문을 쓰고 <kbd>Enter</kbd>로 보냅니다. 줄을 바꾸려면 <kbd>Shift</kbd>+<kbd>Enter</kbd>입니다.</li>
+                <li>연결 전에는 <strong>AI 연결 안 됨</strong>과 로컬 도움말이 보입니다. 도움말에는 키나 동의가 필요하지 않습니다.</li>
+                <li>AI를 쓰려면 톱니바퀴의 <strong>설정</strong>에서 연결 상태와 데이터 전송 범위를 확인합니다. API 연결은 구독 포함 사용량과 다르게 별도로 과금됩니다. 이 빌드에서 구독 연결을 사용할 수 없으면 로컬 도움말을 사용하세요.</li>
+                <li>AI 제공자 선택의 이름과 과금·지원 상태는 한 줄에 표시됩니다. 좁은 창에서 상태 설명이 잘리면 해당 행에 마우스를 올려 전체 설명을 확인합니다.</li>
+                <li>연결과 전송 동의가 완료된 경우 입력창에 질문을 쓰고 <kbd>Enter</kbd>로 보냅니다. <kbd>Shift</kbd>+<kbd>Enter</kbd>는 줄바꿈입니다. 연결하지 않았다면 로컬 도움말 검색을 사용합니다.</li>
             </ol>
             <ol class="steps i18n-en">
                 <li>Press <strong>Assistant</strong> in the top bar, or <kbd>Ctrl</kbd>+<kbd>J</kbd>.</li>
-                <li>The first time, a <strong>Before you start</strong> card explains what is sent to the outside AI
-                    service. Read it and press <strong>I understand, continue</strong> (<a href="#privacy">data sent</a>).</li>
-                <li>Open the cog (<strong>Assistant setting</strong>) at the top of the panel. Under <strong>AI provider</strong>
-                    choose <strong>Anthropic API key</strong> or <strong>OpenAI API key</strong>, paste the key and press
-                    <strong>Save</strong>. Keys are made at console.anthropic.com or platform.openai.com.</li>
-                <li>Type a question and press <kbd>Enter</kbd>. <kbd>Shift</kbd>+<kbd>Enter</kbd> starts a new line.</li>
+                <li>Before connection, <strong>AI not connected</strong> and local help are shown. Local help needs neither a key nor consent.</li>
+                <li>For AI, open the cog’s <strong>Settings</strong> and check connection status and shared data. API connections are billed separately from subscription usage. If subscription connection is unavailable in this build, use local help.</li>
+                <li>Provider names and billing/availability notes share one row. In a narrow window, hover the row to read a truncated note in full.</li>
+                <li>After connecting and accepting the data notice, type a question and press <kbd>Enter</kbd>. <kbd>Shift</kbd>+<kbd>Enter</kbd> starts a new line. Without a connection, use local-help search.</li>
             </ol>
             <div class="tablewrap i18n-ko"><table>
                 <thead><tr><th>설정</th><th>뜻</th></tr></thead>
                 <tbody>
-                    <tr><td>Model</td><td>제공자의 모델 이름. 비워 두면 기본 모델을 씁니다.</td></tr>
-                    <tr><td>Effort</td><td>low · medium · high. 높을수록 오래 생각하고 토큰을 더 씁니다.</td></tr>
-                    <tr><td>Tool calls per answer</td><td>답 하나에서 부를 수 있는 도구 수 (기본 12).</td></tr>
-                    <tr><td>Tokens per conversation</td><td>대화 하나의 토큰 상한 (기본 1,000,000). 캐시에서 다시 읽은 토큰은 1/10로 셉니다. 넘으면 새 대화를 시작합니다.</td></tr>
+                    <tr><td>모델</td><td>제공자의 모델 이름. 비워 두면 기본 모델을 씁니다.</td></tr>
+                    <tr><td>추론 강도</td><td>low · medium · high. 높을수록 오래 생각하고 토큰을 더 씁니다.</td></tr>
+                    <tr><td>답변당 도구 호출 수</td><td>답 하나에서 부를 수 있는 도구 수 (기본 12).</td></tr>
+                    <tr><td>대화당 토큰 수</td><td>대화 하나의 토큰 상한 (기본 1,000,000). 캐시에서 다시 읽은 토큰은 1/10로 셉니다. 넘으면 새 대화를 시작합니다.</td></tr>
                 </tbody>
             </table></div>
             <div class="tablewrap i18n-en"><table>
@@ -635,7 +639,7 @@
                 <code>%APPDATA%\NextSim\assistant.json</code> on Windows and <code>~/.config/nextsim/assistant.json</code> on
                 Linux, and the key is never sent back to the page. The <code>ANTHROPIC_API_KEY</code> and
                 <code>OPENAI_API_KEY</code> environment variables also work.</div>
-            <p class="i18n-ko">설정의 <strong>Claude subscription</strong>(Claude 구독 로그인)은 공개 설치본에서는 <em>Not available in this build</em>로 꺼져 있습니다.</p>
+            <p class="i18n-ko">설정의 <strong>Claude 구독</strong>은 공개 설치본에서 <em>이 빌드에서는 사용할 수 없습니다</em>로 표시됩니다.</p>
             <p class="i18n-en"><strong>Claude subscription</strong> in the settings is off in the public installers
                 (<em>Not available in this build</em>).</p>
         </section>
@@ -643,34 +647,29 @@
         <!-- ================================================== 패널 -->
         <section id="panel">
             <h2><span class="i18n-ko">패널 구성</span><span class="i18n-en">The panel</span></h2>
-            <ul class="i18n-ko">
-                <li><strong>위쪽 버튼</strong>: 지난 대화(<strong>Past conversation</strong>), 새 대화(<strong>New conversation</strong>),
-                    설정, 넓히기(차트와 표를 크게 볼 때), 접기(<strong>Collapse to a bar</strong>: 지도 아래 입력 바만 남김), 닫기(대화는 남습니다).</li>
-                <li><strong>맥락 칩</strong>: 입력창 위에 지금 네트워크·모드·시나리오·선택한 링크나 노드(Run 모드에서는 차량 정보 패널에 띄운 차량)·재생 시각이 보입니다.
-                    Assistant는 "이 링크", "이 차량", "여기", "지금"을 이 칩으로 알아듣습니다. 선택과 시각 칩은 × 로 빼고 물을 수 있습니다.</li>
-                <li><strong>입력창</strong>: <em>Ask, or type / for commands</em>. 답하는 동안 보내기 버튼이 <strong>Stop</strong>으로 바뀝니다.
-                    Stop은 답과 그 답이 시작한 실행을 함께 멈춥니다.</li>
-                <li><strong>아래 줄</strong>: 쓰고 있는 제공자와 모델, 이 대화의 토큰 수(Anthropic 키면 대략의 비용),
-                    <strong>Report a wrong answer</strong>.</li>
-            </ul>
-            <ul class="i18n-en">
-                <li><strong>Top buttons</strong>: <strong>Past conversation</strong>, <strong>New conversation</strong>,
-                    settings, widen (for large charts and tables), <strong>Collapse to a bar</strong> (leaves only an input bar
-                    under the map) and close (the conversation stays).</li>
-                <li><strong>Context chips</strong> above the input show the network, mode, scenario, the selected link or node
-                    (in Run mode, the vehicle in the vehicle info panel) and the playback time. "This link", "this vehicle",
-                    "here" and "now" refer to them. Remove the selection or time chip with ×
-                    to ask without it.</li>
-                <li><strong>Input</strong>: <em>Ask, or type / for commands</em>. While an answer is running the send button
-                    turns into <strong>Stop</strong>, which stops the answer and any run it started.</li>
-                <li><strong>Bottom line</strong>: the provider and model, the tokens used in this conversation (with a rough cost
-                    for an Anthropic key) and <strong>Report a wrong answer</strong>.</li>
-            </ul>
+            <div class="tablewrap i18n-ko"><table>
+                <tr><th>위치·버튼</th><th>역할</th></tr>
+                <tr><td>Past conversation · New conversation</td><td>지난 대화 열기 · 새 대화 시작</td></tr>
+                <tr><td>상단 설정 · 넓히기</td><td>설정 열기 · 차트와 표를 넓게 보기</td></tr>
+                <tr><td>접기 · 닫기</td><td>패널 접기 · 닫기(대화 유지). AI 미연결 상태에서는 접어도 메시지 입력창이 나타나지 않습니다.</td></tr>
+                <tr><td>질문의 대상</td><td>현재 네트워크·시나리오·선택한 도로/교차로 또는 재생 중인 차량·시각을 사용합니다. “이 링크”, “지금”처럼 물을 때는 대상과 결과가 맞는지 확인합니다.</td></tr>
+                <tr><td>입력창</td><td><em>Ask, or type / for commands</em>. 답하는 동안 보내기가 <strong>Stop</strong>으로 바뀌며 답과 그 답이 시작한 실행을 함께 중단</td></tr>
+                <tr><td>연결·사용량</td><td>연결 상태를 표시합니다. 연결 방식과 모델은 설정에서 확인하고, AI 대화의 토큰 수와 <strong>Report a wrong answer</strong>는 아래 줄에서 확인합니다.</td></tr>
+            </table></div>
+            <div class="tablewrap i18n-en"><table>
+                <tr><th>Location / control</th><th>Role</th></tr>
+                <tr><td>Past conversation · New conversation</td><td>Open history · start a conversation</td></tr>
+                <tr><td>Top settings · widen</td><td>Open settings · enlarge charts and tables</td></tr>
+                <tr><td>Collapse · close</td><td>Collapse the panel · close it while keeping the conversation. Collapsing does not reveal a message composer when AI is disconnected.</td></tr>
+                <tr><td>Question context</td><td>The current network, scenario, selected road/junction or replay vehicle, and time. Check the selection and loaded result before referring to “this link” or “now”.</td></tr>
+                <tr><td>Input</td><td><em>Ask, or type / for commands</em>. While answering, send becomes <strong>Stop</strong>, stopping the answer and any run it started</td></tr>
+                <tr><td>Connection and usage</td><td>Connection status is shown; provider and model details are in settings. AI conversations show token usage and <strong>Report a wrong answer</strong> below.</td></tr>
+            </table></div>
         </section>
 
         <!-- ================================================== 질문 -->
         <section id="asking">
-            <h2><span class="ws-badge" style="--ws: var(--hue-inspect)">Ask</span> <span class="i18n-ko">질문과 결과 카드</span><span class="i18n-en">Questions and result cards</span></h2>
+            <h2><span class="i18n-ko">질문과 결과 카드</span><span class="i18n-en">Questions and result cards</span></h2>
             <p class="i18n-ko">자주 묻는 질문은 숫자를 카드로, 판단을 글로 답합니다. 카드의 숫자는 조회 결과 그대로이고, 글은 두세 문장으로 결론과 다음 할 일을 말합니다.</p>
             <p class="i18n-en">Common questions are answered with a card for the numbers and a few sentences for the
                 judgement. The card holds the query result as it came back; the text gives the conclusion and a next step.</p>
@@ -690,44 +689,21 @@
                 <li><strong>Charts</strong>: delay of a few links over time (for example per 5 minutes); easier to read in the
                     widened panel.</li>
             </ul>
-            <h3 id="quick-answers"><span class="i18n-ko">빠른 답 (AI 없이)</span><span class="i18n-en">Quick answers (no AI)</span></h3>
-            <p class="i18n-ko">NextSIM 의 빈 대화에는 <strong>주제별 도움말</strong> 칩이 설명서와 화면 구조대로 묶여 있습니다.
-                <em>공통</em>(시작하기, 파일과 Assistant), <em>Edit 모드</em>(왼쪽 워크스페이스 줄과 같은 도로망 · 운영 · 수요 · 대중교통 · 시나리오),
-                <em>Run 모드</em>(실행 · 재생과 보기 · 결과 분석)이고, 칩 옆에 그 영역의 탭 이름이 작게 붙습니다.
-                칩을 누르면 그 영역에서 자주 묻는 질문 목록이 뜨고, 질문을 고르면 답이 열립니다. 입력창에 "신호", "버스전용차로", "차가 안 보여요"처럼
-                치기만 해도 설명서에서 맞는 답이 입력창 위에 후보로 뜹니다. 띄어쓰기나 조사가 달라도 찾고, 영어로 쳐도 됩니다.</p>
-            <ul class="i18n-ko">
-                <li>후보를 누르거나 ↑↓ 로 고르고 Enter 를 누르면 모델을 부르지 않고 바로 답 카드가 열립니다. 고르지 않고 Enter 를 누르면 지금처럼 AI 에게 묻습니다.
-                    데이터 안내에 동의하기 전에는 첫 후보가 미리 골라져 있습니다.</li>
-                <li>카드에는 짧은 답, 단계마다 그 단추를 짚는 <strong>보기</strong>(<strong>Find</strong> 와 같은 목록), 설명서의 그 절로 가는 링크가 있습니다.</li>
-                <li><strong>내 입력 점검</strong> 은 네트워크·입력 탭·저장 안 한 탭·마지막 실패를, <strong>결과 점검</strong> 은 생성·움직임·도착·끝에 남음·제거 차량 수를 보이고,
-                    문제는 <em>문제 → 근거 → 고치는 법 → 다시 실행한 뒤 볼 것</em> 순서로 적습니다.</li>
-                <li>안내 언어는 NextSIM 화면 언어(<strong>Setup</strong> 메뉴 맨 아래 <strong>Language</strong>, 기본 영어)와 같은 설정입니다.
-                    칩 머리, 후보 목록, 카드 머리의 <strong>한국어 | English</strong> 로 바꿔도 화면 전체가 함께 바뀌고, 고른 언어는 이 브라우저에 남습니다.
-                    글 없이 / 명령만 보낼 때 Assistant 가 답하는 언어도 이것을 따릅니다.</li>
-                <li>아무것도 밖으로 보내지 않으므로 키나 동의 없이 쓸 수 있고, 대화 기록에는 남지 않습니다. 더 물을 것이 있으면
-                    <strong>Assistant에게 묻기</strong> 로 친 질문을 모델에 넘깁니다.</li>
-            </ul>
-            <p class="i18n-en">An empty NextSIM conversation shows nine <strong>Help by topic</strong> chips grouped like the guides and the screen:
-                <em>Everywhere</em> (getting started, files and the Assistant), <em>Edit mode</em> (road network, operations, demand,
-                public transit and scenarios, as on the workspace rail) and <em>Run mode</em> (running, playback and display,
-                analysing results). Each chip shows the tabs it covers. A chip lists the common questions of
-                that area; pick one to open its answer. As you type words such as "signal", "bus lane" or "vehicles not visible", matching
-                answers from the guides appear above the input box, in Korean or English.</p>
-            <ul class="i18n-en">
-                <li>Click a suggestion, or pick it with ↑↓ and press Enter, to open the answer at once without the model. Enter without
-                    picking asks the AI as before. Until you accept the data notice, the first suggestion is picked for you.</li>
-                <li>The card has a short answer, a <strong>Show</strong> button per step that points at the control (the same list as
-                    <strong>Find</strong>), and a link to that section of the guide.</li>
-                <li><strong>Check my inputs</strong> (network, input tabs, unsaved tabs, last run failure) and <strong>Check the result</strong>
-                    (generated, moved, arrived, still on the road, removed) list problems as <em>problem → evidence → fix → what to
-                    check after running again</em>.</li>
-                <li>The guide language is the NextSIM screen language (<strong>Language</strong> at the bottom of the <strong>Setup</strong> menu,
-                    English by default). <strong>한국어 | English</strong> on the chips, the suggestions and each card switches the whole screen
-                    with it; the choice is kept in this browser, and a bare / command is answered in it too.</li>
-                <li>Nothing leaves the computer, so this works without a key or the data notice, and it is not saved in the conversation
-                    history. <strong>Ask the Assistant</strong> passes your question to the model.</li>
-            </ul>
+            <h3 id="quick-answers"><span class="i18n-ko">AI 없이 도움말 찾기</span><span class="i18n-en">Find help without AI</span></h3>
+            <ol class="steps i18n-ko">
+                <li>빈 대화의 도움말 검색에 “신호”, “버스전용차로”처럼 작업 이름을 입력합니다. 검색 전에는 전체 주제 목록을 표시하지 않습니다.</li>
+                <li>검색한 주제와 질문을 선택하면 짧은 답, 해당 조작을 짚는 <strong>보기</strong>, 설명서 링크가 열립니다. 현재 작업 단계에 맞는 추천 질문은 두 개입니다.</li>
+                <li>작업 순서는 <strong>네트워크 → 수요 → 시나리오 → 실험 → 결과</strong>입니다. 정류장·노선은 네트워크, 차량·승객 OD와 차종은 수요에서 엽니다.</li>
+                <li>홈의 추천 질문은 관련 사용자 가이드를 엽니다. 언어는 화면의 <strong>EN / 한</strong> 또는 문서의 언어 선택과 함께 바뀝니다.</li>
+            </ol>
+            <ol class="steps i18n-en">
+                <li>In an empty conversation, enter a task such as “signals” or “bus lane” in the local-help search. Topics appear only after searching.</li>
+                <li>Select a matching topic and question for a short answer, <strong>Show</strong> controls and a guide link. Exactly two suggested questions match the current workflow stage.</li>
+                <li>The workflow is <strong>Network → Demand → Scenario → Experiment → Results</strong>. Stops and lines belong to Network; vehicle and passenger OD and vehicle types belong to Demand.</li>
+                <li>Suggested questions on Home open the relevant guide. The screen’s <strong>EN / 한</strong> control and document language selection share the same preference.</li>
+            </ol>
+            <p class="i18n-ko">로컬 도움말은 외부 전송·API 과금 없이 사용할 수 있습니다. AI에 연결하지 않은 상태에서는 메시지 입력창이 표시되지 않습니다.</p>
+            <p class="i18n-en">Local help requires no external transmission or API billing. The message composer is hidden when AI is not connected.</p>
             <div class="tip i18n-ko"><strong>어느 결과인지 확인하세요.</strong> 결과 카드 아래에는 그 결과의 네트워크·시나리오·시드가 적힙니다.
                 화면의 네트워크와 다른 결과라면 Assistant가 먼저 알려 줍니다. 답이 틀렸다고 생각되면 <strong>Report a wrong answer</strong>로
                 대화를 이 작업 폴더의 <code>.assistant/reports</code>에 남겨 주세요.</div>
@@ -740,11 +716,8 @@
         <!-- ================================================== 명령 -->
         <section id="commands">
             <h2><span class="i18n-ko">/ 명령</span><span class="i18n-en">/ commands</span></h2>
-            <p class="i18n-ko">입력창 맨 앞에 <code>/</code>를 치면 지금 화면에서 쓸 수 있는 명령 목록이 뜹니다. 고르면 인자 안내가 나오고,
-                인자가 없어도 되는 명령은 바로 <kbd>Enter</kbd>로 보냅니다. 홈에서는 <code>/network</code>와 <code>/howto</code>만 뜹니다.</p>
-            <p class="i18n-en">Type <code>/</code> at the start of the input for the commands of this screen. Picking one
-                shows its arguments; commands that need none can be sent with <kbd>Enter</kbd> at once. The home page shows
-                only <code>/network</code> and <code>/howto</code>.</p>
+            <p class="i18n-ko"><strong>AI 연결과 전송 동의 후</strong> 메시지 입력창 맨 앞에 <code>/</code>를 치면 명령 목록이 뜹니다. 명령을 고른 뒤 인자를 입력하고 <kbd>Enter</kbd>로 보냅니다. 홈에서는 <code>/network</code>와 <code>/howto</code>만 제공됩니다. / 명령도 AI 요청이며 로컬 도움말 검색과 다릅니다.</p>
+            <p class="i18n-en"><strong>After AI connection and data consent</strong>, type <code>/</code> at the beginning of the message composer, choose a command, add arguments and press <kbd>Enter</kbd>. Home offers only <code>/network</code> and <code>/howto</code>. Slash commands are AI requests, not local-help searches.</p>
             <div class="tablewrap i18n-ko"><table>
                 <thead><tr><th>명령</th><th>인자</th><th>하는 일</th></tr></thead>
                 <tbody>
@@ -795,14 +768,19 @@
 
         <!-- ================================================== 실행 -->
         <section id="runs">
-            <h2><span class="ws-badge" style="--ws: var(--hue-play)">Run</span> <span class="i18n-ko">실행과 비교</span><span class="i18n-en">Runs and comparisons</span></h2>
-            <p class="i18n-ko">"시드 2로 다시 돌려서 비교해줘"처럼 말하면 Assistant가 <strong>실행 카드</strong>를 띄웁니다. 대화에서 처음 실행할 때는
-                카드의 <strong>Run</strong>을 눌러야 시작하고, 같은 대화의 다음 실행부터는 바로 시작합니다. 진행률은 카드와 Run 모드의 진행 표시에 함께 보이고
-                <strong>Stop run</strong>(시뮬레이션 중단)으로 멈춥니다.</p>
-            <p class="i18n-en">Say something like "run again with seed 2 and compare" and the Assistant shows a
-                <strong>run card</strong>. The first run of a conversation starts only when you press <strong>Run</strong>;
-                later runs in the same conversation start at once. Progress shows on the card and in Run mode, and
-                <strong>Stop run</strong> stops it.</p>
+            <h2><span class="i18n-ko">실행과 비교</span><span class="i18n-en">Runs and comparisons</span></h2>
+            <p class="i18n-ko">"시드 2로 다시 돌려서 비교해줘"라고 요청하면 <strong>실행 카드</strong>가 뜹니다.</p>
+            <p class="i18n-en">Ask "run again with seed 2 and compare" to open a <strong>run card</strong>.</p>
+            <ol class="steps i18n-ko">
+                <li>대화의 첫 실행은 카드의 <strong>Run</strong>을 눌러 시작합니다. 같은 대화의 다음 실행부터는 바로 시작합니다.</li>
+                <li>실행 카드에서 진행률을 확인합니다. 빠른 시뮬레이션은 <strong>결과 → NextSIM</strong>에서도 확인합니다.</li>
+                <li>중단하려면 <strong>Stop run</strong>을 누릅니다.</li>
+            </ol>
+            <ol class="steps i18n-en">
+                <li>Press <strong>Run</strong> for the conversation's first run. Later runs in that conversation start immediately.</li>
+                <li>Follow progress on the run card. Native quick simulations are also available under <strong>Results → NextSIM</strong>.</li>
+                <li>Press <strong>Stop run</strong> to stop it.</li>
+            </ol>
             <ul class="i18n-ko">
                 <li>실행은 <em>저장된</em> 파일로 돕니다. 저장하지 않은 편집이 있으면 카드에 <strong>Run saved files</strong>와
                     <strong>Save all &amp; run</strong>이 나옵니다. 뒤의 것은 모든 탭을 저장한 뒤 실행합니다.</li>
@@ -823,7 +801,7 @@
 
         <!-- ================================================== 배치 -->
         <section id="batch">
-            <h2><span class="ws-badge" style="--ws: var(--hue-play)">Batch</span> <span class="i18n-ko">배치 실험</span><span class="i18n-en">Batch experiments</span></h2>
+            <h2><span class="i18n-ko">배치 실험</span><span class="i18n-en">Batch experiments</span></h2>
             <p class="i18n-ko">같은 입력을 시드만 바꿔 여러 번 돌리고, KPI마다 평균과 95% 신뢰구간, 최솟값–최댓값을 냅니다.
                 "시드 5개로 반복해서 평균 보여줘"나 <code>/batch</code>로 시작합니다.</p>
             <p class="i18n-en">Runs the same inputs several times with different seeds and reports each KPI's mean, 95%
@@ -844,25 +822,19 @@
                 <li><strong>Before and after an edit</strong>: run a batch before the edit; after editing and saving, "compare
                     with the earlier batch" uses it as the baseline.</li>
             </ul>
-            <div class="tip i18n-ko"><strong>회색 차이는 차이가 아닙니다.</strong> 비교 카드의 B − A 아래 ±값은 95% 구간입니다.
-                구간이 0을 넘나들면 회색으로 그려지고, 그 차이는 시드에 따른 흔들림과 구별되지 않습니다. 실행 수를 늘리면 구간이 좁아집니다.</div>
-            <div class="tip i18n-en"><strong>A grey difference is not a difference.</strong> The ± under B − A is the 95%
-                interval. When it crosses 0 the value is grey: it cannot be told apart from seed-to-seed variation. More runs
-                narrow the interval.</div>
+            <div class="tip i18n-ko"><strong>회색은 차이가 확실하지 않다는 뜻입니다.</strong> 비교 카드의 B − A 아래 ±값은 95% 구간입니다. 구간이 0을 포함하면 시드에 따른 변동과 구별할 근거가 부족합니다. 효과가 없다고 확정한 것은 아니며, 반복 수와 입력 조건을 함께 확인합니다.</div>
+            <div class="tip i18n-en"><strong>Grey means the difference is uncertain.</strong> The ± below B − A is the 95% interval. If it includes zero, these samples do not clearly distinguish the difference from seed variation. This does not prove there is no effect; review the repeat count and input conditions.</div>
         </section>
 
         <!-- ================================================== 편집 -->
         <section id="editing">
-            <h2><span class="ws-badge" style="--ws: var(--hue-display)">Edit</span> <span class="i18n-ko">편집과 Accept</span><span class="i18n-en">Editing with Accept</span></h2>
-            <p class="i18n-ko">Edit 모드에서 "이 링크 차로를 4개로 늘려줘"처럼 말하면 Assistant가 편집을 지도에 미리 적용하고 <strong>변경 카드</strong>를 띄웁니다.
-                Run 모드에서 요청하면 Edit 모드로 넘긴 뒤 편집합니다. 넘어가면서 실행이 취소되거나 결과가 내려가는 경우에는 평소의 확인 창이 뜹니다.</p>
-            <p class="i18n-en">In Edit mode, say for example "give this link 4 lanes": the Assistant applies the edit as a
-                preview on the map and shows a <strong>change card</strong>. Asked in Run mode, it switches to Edit mode first;
-                when switching would cancel a run or unload a result, the usual confirmation dialog appears.</p>
+            <h2><span class="i18n-ko">편집 승인</span><span class="i18n-en">Editing with Accept</span></h2>
+            <p class="i18n-ko">먼저 <strong>네트워크</strong>·<strong>수요</strong>·<strong>시나리오</strong>에서 해당 입력을 열고, 대상 도로·교차로와 원하는 값을 구체적으로 요청합니다. Assistant는 편집을 지도에 미리 적용하고 <strong>변경 카드</strong>를 표시합니다. 결과 재생 중 편집을 요청해 화면 전환 확인이 나타나면 내용을 읽고 선택합니다. 왼쪽 단계 이동 자체는 실행 중단 명령이 아닙니다.</p>
+            <p class="i18n-en">Open the relevant input under <strong>Network</strong>, <strong>Demand</strong> or <strong>Scenario</strong>, then specify the road/junction and requested value. Assistant applies a preview and displays a <strong>change card</strong>. If a request made during replay produces a screen-transition confirmation, read it before proceeding. Moving between workflow steps is not a command to cancel a running job.</p>
             <div class="tablewrap i18n-ko"><table>
                 <thead><tr><th>대상</th><th>할 수 있는 편집</th></tr></thead>
                 <tbody>
-                    <tr><td>링크·노드</td><td>차로 수·속도 등 속성 변경, 링크 추가·삭제·방향 뒤집기·나누기, 노드 합치기, 버스·트램·HOV 전용 차로(운영 시간 포함), micro/meso 지정</td></tr>
+                    <tr><td>링크·노드</td><td>차로 수·속도 등 속성 변경, 링크 추가·삭제·방향 뒤집기·나누기, 노드 합치기, 전용차로 운영, micro/meso 지정</td></tr>
                     <tr><td>신호</td><td>현시 시간·주기·옵셋 변경(시간대별 계획 중 하나), 신호 추가</td></tr>
                     <tr><td>대중교통</td><td>정류장 추가·삭제, 정류장을 잇는 버스 노선 만들기·지우기, 노선 배차간격·이름 변경</td></tr>
                     <tr><td>시나리오·수요</td><td>시나리오 복제, 시작 시각·기간·워밍업·차량 OD 행렬 변경, 행렬별 수요 배율 (예: OD 1 × 1.1), OD 쌍의 수요 변경</td></tr>
@@ -872,7 +844,7 @@
             <div class="tablewrap i18n-en"><table>
                 <thead><tr><th>What</th><th>Edits</th></tr></thead>
                 <tbody>
-                    <tr><td>Links and nodes</td><td>Lanes, speed and other attributes; add, delete, reverse or split links; merge nodes; bus, tram or HOV lanes (with operating hours); micro or meso</td></tr>
+                    <tr><td>Links and nodes</td><td>Lane count, speed and other attributes; add, delete, reverse or split links; merge nodes; dedicated-lane operation; micro/meso assignment</td></tr>
                     <tr><td>Signals</td><td>Phase durations, cycle and offset (one time-of-day plan at a time); add a signal</td></tr>
                     <tr><td>Transit</td><td>Add or delete stops; make or delete a bus line through given stops; change a line's dispatch interval or name</td></tr>
                     <tr><td>Scenarios and demand</td><td>Clone a scenario; start time, duration, warm-up and vehicle OD matrix; demand scale per matrix (for example OD 1 × 1.1); demand of single OD pairs</td></tr>
@@ -906,19 +878,16 @@
             <h2><span class="i18n-ko">지도·3D·캡처</span><span class="i18n-en">Map, 3D and capture</span></h2>
             <ul class="i18n-ko">
                 <li><strong>지도</strong>: 순위 표를 낸 뒤에는 같은 순서의 번호 핀을 꽂고 그곳으로 이동합니다. 핀은 잠시 뒤 흐려지고, 표의 행을 누르면 다시 켜집니다.</li>
-                <li><strong>재생 시각</strong>: "8시 15분으로 옮겨줘"는 Run 모드에서 결과가 열려 있을 때 재생을 그 시각에 멈춰 둡니다.</li>
-                <li><strong>3D</strong>: "이 교차로 3D로 보여줘"는 Run 모드에서 고른 노드를 3D로 엽니다. "낮은 시점으로", "위에서", "동쪽을 보게"처럼
-                    기울기와 방향을 말할 수 있고, "2D로 돌아가줘"로 돌아옵니다. 3D 조작은 <a href="visualizer-guide.html#view-3d">Run 모드 가이드의 3D 보기</a>와 같습니다.</li>
+                <li><strong>재생 시각</strong>: NextSIM 결과가 재생 화면에 열려 있을 때 “8시 15분으로 옮겨줘”라고 요청하면 해당 시각에 멈춥니다. NextScenario 결과는 자체 재생 화면을 사용합니다.</li>
+                <li><strong>3D</strong>: NextSIM 결과 재생 화면에서 고른 교차로를 “이 교차로 3D로 보여줘”로 엽니다. “낮은 시점으로”, “위에서”, “동쪽을 보게”로 시점을 바꾸고 “2D로 돌아가줘”로 돌아옵니다. <a href="visualizer-guide.html#view-3d">결과 가이드의 3D 화면</a>을 참고하세요.</li>
                 <li><strong>캡처</strong>: "지금 화면 캡처해줘"는 보이는 지도(2D·3D)를 PNG로, "10초 영상으로 떠줘"는 영상(WebM)으로 브라우저 다운로드 폴더에 저장합니다.
                     움직이는 차량을 담으려면 "8시부터 재생하면서 20초 녹화해줘"처럼 재생을 함께 요청합니다.</li>
             </ul>
             <ul class="i18n-en">
                 <li><strong>Map</strong>: after a ranked table the Assistant pins the same ranks on the map and moves there. The
                     pins fade after a while; clicking a table row brings them back.</li>
-                <li><strong>Playback</strong>: "go to 08:15" stops the playback at that time (Run mode, with a result loaded).</li>
-                <li><strong>3D</strong>: "show this intersection in 3D" opens the selected node in 3D in Run mode. Ask for "a
-                    low view", "from above" or "looking east", and "back to 2D" to return. Camera controls are the same as in
-                    the <a href="visualizer-guide.html#view-3d">3D view of the Run mode guide</a>.</li>
+                <li><strong>Playback</strong>: with a native NextSIM result loaded in the replay screen, “go to 08:15” pauses at that time. NextScenario results use their own replay screen.</li>
+                <li><strong>3D</strong>: in native NextSIM replay, “show this intersection in 3D” opens the selected junction. Ask for “a low view”, “from above” or “looking east”, and “back to 2D” to return. See the <a href="visualizer-guide.html#view-3d">results guide’s 3D view</a>.</li>
                 <li><strong>Capture</strong>: "save a picture of the map" saves what the map shows (2D or 3D) as PNG, and
                     "record 10 seconds" saves a video (WebM), both to the browser's downloads folder. For moving traffic, ask
                     for playback too: "play from 08:00 and record 20 seconds".</li>
@@ -928,35 +897,35 @@
         <!-- ================================================== 대화 -->
         <section id="conversations">
             <h2><span class="i18n-ko">대화 기록</span><span class="i18n-en">Conversations</span></h2>
-            <p class="i18n-ko">대화는 이 작업 폴더의 <code>.assistant/conversations</code>에 남습니다. <strong>Past conversation</strong>에서 제목과 내용으로 찾고,
-                이름을 바꾸거나 지울 수 있습니다. 홈에서 시작한 대화는 NextSIM으로 넘어가도 같은 대화로 이어집니다.
-                패널을 닫아도 대화는 남고, 답하는 중에 페이지를 떠나면 그 답은 거기서 멈춥니다(시작한 실행은 서버에서 계속 돕니다).</p>
-            <p class="i18n-en">Conversations are kept in <code>.assistant/conversations</code> of this workspace.
-                <strong>Past conversation</strong> searches titles and messages, and renames or deletes conversations. A
-                conversation started on the home page continues when you move to NextSIM. Closing the panel keeps the
-                conversation; leaving the page during an answer stops the answer there (a run it started keeps going on the server).</p>
+            <ul class="i18n-ko">
+                <li><strong>저장 위치</strong>: 작업 폴더의 <code>.assistant/conversations</code>.</li>
+                <li><strong>Past conversation</strong>: 제목·내용으로 검색, 이름 변경, 삭제.</li>
+                <li><strong>화면 이동·닫기</strong>: 홈에서 시작한 대화는 NextSIM으로 이어지고, 패널을 닫아도 남습니다.</li>
+                <li><strong>답하는 중 페이지 이탈</strong>: 답은 멈추지만 이미 시작한 실행은 서버에서 계속됩니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li><strong>Storage</strong>: <code>.assistant/conversations</code> in this workspace.</li>
+                <li><strong>Past conversation</strong>: search titles/messages, rename or delete.</li>
+                <li><strong>Navigation and closing</strong>: home conversations continue in NextSIM and remain after closing the panel.</li>
+                <li><strong>Leaving during an answer</strong>: stops that answer, but a run already started continues on the server.</li>
+            </ul>
         </section>
 
         <!-- ================================================== 데이터 -->
         <section id="privacy">
-            <h2><span class="ws-badge" style="--ws: var(--hue-summary)">Data</span> <span class="i18n-ko">보내는 데이터와 비용</span><span class="i18n-en">Data sent and cost</span></h2>
+            <h2><span class="i18n-ko">보내는 데이터와 비용</span><span class="i18n-en">Data sent and cost</span></h2>
             <ul class="i18n-ko">
-                <li><strong>보내는 것</strong>: 사용자가 쓴 글, 화면 상태(모드, 네트워크 이름, 선택, 재생 시각), 결과 요약과 조회 결과, NextSim 가이드 문서.</li>
+                <li><strong>보내는 것</strong>: 사용자가 쓴 글, 화면 상태(작업 단계와 내부 화면 상태, 네트워크 이름, 선택, 재생 시각), 결과 요약과 조회 결과, NextSim 가이드 문서.</li>
                 <li><strong>보내지 않는 것</strong>: 네트워크 XML 등 입력 파일 원본, API 키.</li>
                 <li>보내는 곳은 설정에서 고른 제공자(Anthropic 또는 OpenAI)뿐입니다. 연구 데이터를 바깥으로 보내면 안 되는 과제라면 쓰기 전에 확인하세요.</li>
-                <li><strong>비용</strong>은 사용자의 키로 제공자에게 청구됩니다. 질문 하나는 보통 도구 몇 번과 수만 토큰이고, 같은 대화에서는 앞부분이 캐시되어 싸지고,
-                    지난 질문의 긴 도구 결과는 줄여서 보냅니다. 대화마다 토큰 상한이 있어 정해 둔 양을 넘지 않습니다.</li>
+                <li><strong>비용</strong>: API 연결은 제공자가 사용자의 API 계정에 별도 청구합니다. 로컬 도움말은 AI 호출이 없습니다. 대화 토큰 상한과 표시된 추정 비용은 계정의 결제 한도나 추가 과금 차단 장치가 아닙니다. 구독만 사용할 계획인데 해당 빌드가 구독 연결을 지원하지 않으면, API 키로 대신 연결하지 말고 로컬 도움말을 사용합니다.</li>
             </ul>
             <ul class="i18n-en">
-                <li><strong>Sent</strong>: your messages, the screen state (mode, network name, selection, playback time),
-                    result summaries and query results, and NextSim guide text.</li>
+                <li><strong>Sent</strong>: your messages, screen state (workflow and internal view state, network name, selection, playback time), result summaries and query results, and NextSim guide text.</li>
                 <li><strong>Not sent</strong>: the input files themselves (network XML and so on) and your API key.</li>
                 <li>Data goes only to the provider chosen in the settings (Anthropic or OpenAI). Check first if your project
                     does not allow research data to leave the lab.</li>
-                <li><strong>Cost</strong> is billed by the provider to your key. A question usually takes a few tool calls and
-                    tens of thousands of tokens; within one conversation the earlier part is cached and cheaper, and long tool results
-                    from earlier questions are shortened. Each conversation has a token limit, so it never goes past the amount
-                    you set.</li>
+                <li><strong>Cost</strong>: API connections are billed separately by the provider to your API account. Local help makes no AI calls. The conversation token limit and displayed cost estimate are not account spending limits or billing safeguards. If you intend to use only a subscription but this build does not support it, use local help rather than substituting an API key.</li>
             </ul>
         </section>
 
@@ -966,26 +935,26 @@
             <div class="tablewrap i18n-ko"><table>
                 <thead><tr><th>증상</th><th>할 일</th></tr></thead>
                 <tbody>
-                    <tr><td>보내도 <em>Accept the data notice first</em></td><td>패널의 <strong>Before you start</strong> 카드에서 <strong>I understand, continue</strong>를 누르거나 설정의 동의 칸을 켭니다.</td></tr>
+                    <tr><td>보내도 <em>Accept the data notice first</em></td><td>패널의 <strong>AI로 보내는 정보</strong> 카드에서 <strong>계속</strong>을 누르거나 설정의 동의 칸을 켭니다.</td></tr>
                     <tr><td>키 오류, 인증 실패</td><td>설정에서 제공자와 키를 다시 확인합니다. 키 칸 아래에 <em>A key is saved</em> 또는 <em>Not set</em>이 보입니다.</td></tr>
-                    <tr><td><em>Another simulation is running</em></td><td>실행·배치·ScenarioLab·NextDTA는 한 번에 하나만 돕니다. 지금 실행이 끝난 뒤 다시 요청합니다.</td></tr>
+                    <tr><td><em>Another simulation is running</em></td><td>실행·배치·NextScenario·NextDTA는 한 번에 하나만 돕니다. 지금 실행이 끝난 뒤 다시 요청합니다.</td></tr>
                     <tr><td><em>This conversation reached its token limit</em></td><td>새 대화(<strong>+</strong>)를 시작하거나 설정의 상한을 올립니다.</td></tr>
-                    <tr><td>3D가 열리지 않음</td><td>WebGL을 쓸 수 없는 브라우저입니다. Chrome·Edge 최신판을 쓰세요. 3D는 Run 모드에서만 됩니다.</td></tr>
+                    <tr><td>3D가 열리지 않음</td><td>NextSIM 결과 재생 화면인지 확인합니다. WebGL을 쓸 수 없다면 Chrome·Edge 최신판을 사용합니다.</td></tr>
                     <tr><td>캡처 파일이 어디 있나요?</td><td>브라우저의 다운로드 폴더입니다. 파일 이름은 <code>nextsim-&lt;네트워크&gt;-t&lt;시각&gt;-&lt;날짜&gt;</code> 꼴입니다.</td></tr>
-                    <tr><td>답이 영어로 나옴</td><td>한국어로 물으면 한국어로 답합니다. / 명령만 쓸 때는 빠른 답의 <strong>한국어 | English</strong> 에서 고른 언어를 따릅니다.</td></tr>
+                    <tr><td>답이 영어로 나옴</td><td>한국어로 물으면 한국어로 답합니다. / 명령만 쓸 때는 화면의 <strong>EN / 한</strong>에서 고른 언어를 따릅니다.</td></tr>
                     <tr><td>숫자가 의심스러움</td><td>카드 아래의 실행 정보(네트워크·시나리오·seed)를 확인하고, <strong>Report a wrong answer</strong>로 남겨 주세요.</td></tr>
                 </tbody>
             </table></div>
             <div class="tablewrap i18n-en"><table>
                 <thead><tr><th>Symptom</th><th>What to do</th></tr></thead>
                 <tbody>
-                    <tr><td><em>Accept the data notice first</em></td><td>Press <strong>I understand, continue</strong> on the <strong>Before you start</strong> card, or tick the consent box in the settings.</td></tr>
+                    <tr><td><em>Accept the data notice first</em></td><td>Press <strong>Continue</strong> on <strong>What is sent to the AI</strong>, or tick the consent box in settings.</td></tr>
                     <tr><td>Key or sign-in errors</td><td>Check the provider and key in the settings. Under the key box it says <em>A key is saved</em> or <em>Not set</em>.</td></tr>
-                    <tr><td><em>Another simulation is running</em></td><td>Runs, batches, ScenarioLab and NextDTA share one slot. Ask again when the current one has finished.</td></tr>
+                    <tr><td><em>Another simulation is running</em></td><td>Runs, batches, NextScenario and NextDTA share one slot. Ask again when the current one has finished.</td></tr>
                     <tr><td><em>This conversation reached its token limit</em></td><td>Start a new conversation (<strong>+</strong>) or raise the limit in the settings.</td></tr>
-                    <tr><td>3D does not open</td><td>The browser cannot start WebGL; use a current Chrome or Edge. 3D works in Run mode only.</td></tr>
+                    <tr><td>3D does not open</td><td>Check that native NextSIM replay is open. If WebGL is unavailable, use a current Chrome or Edge.</td></tr>
                     <tr><td>Where are the captures?</td><td>In the browser's downloads folder, named like <code>nextsim-&lt;network&gt;-t&lt;time&gt;-&lt;date&gt;</code>.</td></tr>
-                    <tr><td>Answers come in the wrong language</td><td>The Assistant answers in the language you write in; a bare / command follows the language picked with <strong>한국어 | English</strong> on the quick answers.</td></tr>
+                    <tr><td>Answers come in the wrong language</td><td>Assistant answers in the language you write in; a bare / command follows the screen’s <strong>EN / 한</strong> selection.</td></tr>
                     <tr><td>A number looks wrong</td><td>Check the run under the card (network, scenario, seed) and send it with <strong>Report a wrong answer</strong>.</td></tr>
                 </tbody>
             </table></div>
@@ -1034,26 +1003,5 @@
         });
     })();
 
-    // 한/영 전환: 처음 언어는 머리의 스크립트가 정한다(고른 언어 → 브라우저 언어 → 영어).
-    // 버튼으로 고른 언어만 저장해 두 가이드가 다음에도 그 언어로 열린다. 예전 키(nextsim-doc-lang)도
-    // 함께 써서 개요·설치·NextCI 문서가 같은 언어를 따른다.
-    (function () {
-        const root = document.documentElement;
-        const buttons = Array.from(document.querySelectorAll('.lang-switch button[data-lang]'));
-        if (!buttons.length) return;
-        const apply = (lang) => {
-            root.setAttribute('data-lang', lang);
-            root.setAttribute('lang', lang);
-            buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
-        };
-        apply(root.getAttribute('data-lang') === 'ko' ? 'ko' : 'en');
-        buttons.forEach(b => b.addEventListener('click', () => {
-            const lang = b.dataset.lang === 'ko' ? 'ko' : 'en';
-            apply(lang);
-            try {
-                window.localStorage.setItem('nextsim-doc-lang-choice', lang);
-                window.localStorage.setItem('nextsim-doc-lang', lang);
-            } catch (e) { /* 무시 */ }
-        }));
-    })();
 </script>
+<script src="guideShell.js"></script>

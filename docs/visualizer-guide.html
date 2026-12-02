@@ -1,33 +1,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<title>NextSIM Run Mode Guide</title>
+<title>NextSIM Experiment &amp; Results Guide</title>
 <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
 <script>
-    /* 언어 선택을 body 파싱 전에 적용해 잘못된 언어가 잠깐 보이는 것을 막는다.
-       순서: 주소의 ?lang= → 독자가 버튼으로 고른 언어(nextsim-doc-lang-choice) → 브라우저 언어가 ko 로 시작하면 한국어
-       → 그 밖에는 영어. ?lang= 도 고른 언어로 남긴다(홈페이지의 한/영 링크). 제품 화면이 영어라 기본값은 en 이며,
-       CSS 가 :root:not([data-lang="ko"]) 로 영어를 기본 표시하므로 JS 가 꺼져 있어도 영어 문서로 읽힌다. */
+    // Use the same language preference and English default as NextSimUI.
     (function () {
-        var lang = null;
+        var lang = 'en';
+        var asked = new URLSearchParams(window.location.search).get('lang');
         try {
-            var asked = new URLSearchParams(window.location.search).get('lang');
-            if (asked === 'en' || asked === 'ko') {
-                lang = asked;
-                window.localStorage.setItem('nextsim-doc-lang-choice', asked);
-                window.localStorage.setItem('nextsim-doc-lang', asked);
-            } else {
-                var saved = window.localStorage.getItem('nextsim-doc-lang-choice');
-                if (saved === 'en' || saved === 'ko') lang = saved;
-                // 설명서에서 고른 적이 없으면 NextSIM 화면 언어(Setup › Language, 사이트 공통 'nextsim.lang')를 따른다
-                var site = window.localStorage.getItem('nextsim.lang');
-                if (!lang && (site === 'en' || site === 'ko')) lang = site;
-            }
-        } catch (e) { /* 스토리지 차단 환경 무시 */ }
-        if (!lang) {
-            var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
-            lang = /^ko(-|$)/i.test(String(prefs[0] || '')) ? 'ko' : 'en';
-        }
+            if (asked === 'ko' || asked === 'en') localStorage.setItem('nextsim.lang', asked);
+            lang = localStorage.getItem('nextsim.lang') || 'en';
+        } catch (e) { lang = asked || 'en'; }
+        if (lang !== 'ko' && lang !== 'en') lang = 'en';
         document.documentElement.setAttribute('data-lang', lang);
         document.documentElement.setAttribute('lang', lang);
     })();
@@ -49,9 +34,9 @@
         --kbd-ink: #33415c;
         --code-bg: #edf1f8;
         --tip-bg: rgba(21, 128, 61, .08);
-        --tip-edge: #15803d;
+        --tip-edge: #116b34;
         --warn-bg: rgba(180, 83, 9, .09);
-        --warn-edge: #b45309;
+        --warn-edge: #934307;
         --hue-run: #1d4ed8;
         --hue-play: #0369a1;
         --hue-display: #b45309;
@@ -343,6 +328,9 @@
         padding: 1.5px 6px;
     }
 
+    /* 긴 실행 주소가 모바일 본문 너비를 밀어내지 않도록 줄바꿈한다. */
+    code { overflow-wrap: anywhere; }
+
     .tip, .warn {
         max-width: 72ch;
         border: 1px solid var(--hairline);
@@ -371,6 +359,14 @@
         border-bottom: 1px solid var(--hairline);
         vertical-align: top;
     }
+
+    /* Keep Korean words intact without letting paths widen the document. */
+    html[lang="ko"], .i18n-ko {
+        word-break: keep-all;
+        overflow-wrap: break-word;
+    }
+    :is(p, li, th, td) { text-wrap: pretty; }
+    .tablewrap tr > :first-child { min-width: 8em; }
 
     th {
         font-size: 12px;
@@ -426,14 +422,14 @@
         flex: 1;
         padding: 7px 4px 6px;
         text-align: center;
-        font-size: 10.5px;
+        font-size: 11px;
         font-weight: 700;
-        color: #1a2333;
+        color: #101723;
         background: var(--sw, #ccc);
         line-height: 1.35;
     }
 
-    .ci-scale span em { display: block; font-style: normal; font-weight: 500; font-size: 10px; }
+    .ci-scale span em { display: block; font-style: normal; font-weight: 500; font-size: 11px; }
 
     .divider { border: 0; border-top: 1px solid var(--hairline); margin: 44px 0 0; }
 
@@ -492,420 +488,194 @@
     }
     .site-home { display: inline-block; margin: 8px 0 2px; font-size: 12.5px; font-weight: 600; color: var(--muted); text-decoration: none; }
     .site-home:hover { color: var(--accent-strong); }
+    .skip-link { position: fixed; inset: 12px auto auto 12px; z-index: 10000; padding: 10px 16px; background: var(--surface); color: var(--accent-strong); border: 2px solid currentColor; border-radius: 6px; transform: translateY(calc(-100% - 16px)); }
+    .skip-link:focus { transform: none; outline: 2px solid var(--ink); outline-offset: 2px; }
+    #main-content { scroll-margin-top: 24px; }
 </style>
 
+<a class="skip-link" href="#main-content"><span class="i18n-ko">본문 바로가기</span><span class="i18n-en">Skip to content</span></a>
 <div class="shell">
-    <nav class="nav" id="docNav">
-        <div class="nav__brand"><span class="nav__logo"><img class="nav__logo-light" src="../assets/logo/NextSIM_horizontal_color_on-light.svg" alt="NextSIM" width="100" height="28"><img class="nav__logo-dark" src="../assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="100" height="28"></span><span class="nav__product"><span class="i18n-ko">Run 모드</span><span class="i18n-en">Run mode</span></span><small><span class="i18n-ko">사용자 가이드 · KAIST AIxMobility Lab</span><span class="i18n-en">User Guide · KAIST AIxMobility Lab</span></small></div>
-        <a class="site-home" href="../index.html"><span class="i18n-ko">← NextSIM 홈페이지</span><span class="i18n-en">← NextSIM website</span></a>
-        <div class="lang-switch" role="group" aria-label="Language / 언어">
-            <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
-            <button type="button" data-lang="en" aria-pressed="true">English</button>
-        </div>
+    <nav class="nav" id="docNav" aria-label="Guide">
+        <div class="nav__brand">NextSIM<small><span class="i18n-ko">실험·결과 가이드</span><span class="i18n-en">Experiment &amp; Results Guide</span></small></div>
+        <div class="lang-switch" role="group" aria-label="Language / 언어"><button type="button" data-lang="ko" aria-pressed="false">한국어</button><button type="button" data-lang="en" aria-pressed="true">English</button></div>
         <div class="nav__links">
-            <div class="nav__group doc-set">
-                <div class="nav__group-label"><span class="i18n-ko">사용자 가이드</span><span class="i18n-en">User guide</span></div>
-                <a href="index.html"><span class="i18n-ko">1. 개요</span><span class="i18n-en">1. Overview</span></a>
-                <a href="installation.html"><span class="i18n-ko">2. 설치</span><span class="i18n-en">2. Installation</span></a>
-                <a href="editor-guide.html"><span class="i18n-ko">3. Edit 모드 가이드</span><span class="i18n-en">3. Edit mode guide</span></a>
-                <a href="visualizer-guide.html" aria-current="page"><span class="i18n-ko">4. Run 모드 가이드</span><span class="i18n-en">4. Run mode guide</span></a>
-                <a href="nextci/index.html"><span class="i18n-ko">5. NextCI 가이드</span><span class="i18n-en">5. NextCI guide</span></a>
-                <a href="assistant-guide.html"><span class="i18n-ko">6. Assistant 가이드</span><span class="i18n-en">6. Assistant guide</span></a>
-            </div>
+            <div class="nav__group doc-set"><a href="index.html"><span class="i18n-ko">개요</span><span class="i18n-en">Overview</span></a><a href="installation.html"><span class="i18n-ko">설치</span><span class="i18n-en">Installation</span></a><a href="editor-guide.html"><span class="i18n-ko">도로망·수요·시나리오</span><span class="i18n-en">Network, demand &amp; scenario</span></a><a href="visualizer-guide.html" aria-current="page"><span class="i18n-ko">실험·결과</span><span class="i18n-en">Experiment &amp; results</span></a><a href="assistant-guide.html">Assistant</a></div>
             <div class="nav__group">
-                <div class="nav__group-label"><span class="i18n-ko">시작하기</span><span class="i18n-en">Getting started</span></div>
-                <a href="#overview"><span class="i18n-ko">Run 모드 소개</span><span class="i18n-en">What it is</span></a>
-                <a href="#getting-started" style="--dot: var(--hue-run)"><span class="ws-dot"></span><span class="i18n-ko">실행과 결과 로드</span><span class="i18n-en">Run &amp; load results</span></a>
-                <a href="#switch-to-edit"><span class="i18n-ko">Edit 모드로 전환</span><span class="i18n-en">Switching to Edit mode</span></a>
-            </div>
-            <div class="nav__group">
-                <div class="nav__group-label"><span class="i18n-ko">재생과 표시</span><span class="i18n-en">Playback &amp; display</span></div>
-                <a href="#playback" style="--dot: var(--hue-play)"><span class="ws-dot"></span><span class="i18n-ko">재생 컨트롤</span><span class="i18n-en">Playback controls</span></a>
-                <a href="#display" style="--dot: var(--hue-display)"><span class="ws-dot"></span><span class="i18n-ko">표시 옵션</span><span class="i18n-en">Display options</span></a>
-                <a href="#bims" style="--dot: var(--hue-inspect)"><span class="ws-dot"></span><span class="i18n-ko">버스 정보(BIMS)</span><span class="i18n-en">BIMS</span></a>
-                <a href="#basemap"><span class="i18n-ko">위성 배경</span><span class="i18n-en">Satellite basemap</span></a>
-                <a href="#view-3d"><span class="i18n-ko">3D 보기</span><span class="i18n-en">3D view</span></a>
-                <a href="#capture"><span class="i18n-ko">화면 저장과 녹화</span><span class="i18n-en">Pictures and recordings</span></a>
-                <a href="#map-search"><span class="i18n-ko">지도 탐색과 검색</span><span class="i18n-en">Navigation &amp; search</span></a>
-            </div>
-            <div class="nav__group">
-                <div class="nav__group-label"><span class="i18n-ko">분석</span><span class="i18n-en">Analysis</span></div>
-                <a href="#inspect" style="--dot: var(--hue-inspect)"><span class="ws-dot"></span><span class="i18n-ko">정보 조회</span><span class="i18n-en">Inspecting objects</span></a>
-                <a href="#summary" style="--dot: var(--hue-summary)"><span class="ws-dot"></span><span class="i18n-ko">결과 요약</span><span class="i18n-en">Result summary</span></a>
-                <a href="#input-files"><span class="i18n-ko">입력 파일 점검</span><span class="i18n-en">Inspect input files</span></a>
-            </div>
-            <div class="nav__group">
-                <div class="nav__group-label"><span class="i18n-ko">참고</span><span class="i18n-en">Reference</span></div>
-                <a href="#faq"><span class="i18n-ko">FAQ · 문제 해결</span><span class="i18n-en">FAQ &amp; troubleshooting</span></a>
-                <a class="doc-cross" href="editor-guide.html"
-                   data-local="editor-guide.html"
-                  >↗ <span class="i18n-ko">Edit 모드 가이드</span><span class="i18n-en">Edit mode guide</span></a>
+                <a href="#overview"><span class="i18n-ko">작업 흐름</span><span class="i18n-en">Workflow</span></a>
+                <a href="#getting-started"><span class="i18n-ko">실험·설정·시드</span><span class="i18n-en">Experiments, settings &amp; seeds</span></a>
+                <a href="#experiment-features">V2X · Guide · ToC</a>
+                <a href="#run-check"><span class="i18n-ko">점검·대기열</span><span class="i18n-en">Checks &amp; queue</span></a>
+                <a href="#scenario-results"><span class="i18n-ko">실험 결과·비교</span><span class="i18n-en">Experiment results &amp; comparison</span></a>
+                <a href="#native-results"><span class="i18n-ko">NextSIM 결과 이력</span><span class="i18n-en">NextSIM history</span></a>
+                <a href="#switch-to-edit"><span class="i18n-ko">입력과 결과 구분</span><span class="i18n-en">Inputs versus results</span></a>
+                <a href="#playback"><span class="i18n-ko">재생</span><span class="i18n-en">Playback</span></a>
+                <a href="#display">Display</a><a href="#bims">BIMS</a><a href="#basemap"><span class="i18n-ko">위성 배경</span><span class="i18n-en">Basemap</span></a>
+                <a href="#view-3d">3D</a><a href="#capture"><span class="i18n-ko">캡처</span><span class="i18n-en">Capture</span></a><a href="#map-search"><span class="i18n-ko">지도·검색</span><span class="i18n-en">Map &amp; search</span></a>
+                <a href="#inspect"><span class="i18n-ko">객체 정보</span><span class="i18n-en">Object details</span></a><a href="#summary"><span class="i18n-ko">NextSIM 요약</span><span class="i18n-en">NextSIM summary</span></a>
+                <a href="#input-files"><span class="i18n-ko">입력 파일</span><span class="i18n-en">Input files</span></a><a href="#other-tools">NextDTA · NextAssess</a><a href="#faq">FAQ</a>
             </div>
         </div>
     </nav>
-
-    <main class="content">
+    <main class="content" id="main-content" tabindex="-1">
         <div class="masthead">
-            <h1><span class="i18n-ko">NextSIM Run 모드 사용자 가이드</span><span class="i18n-en">NextSIM Run Mode User Guide</span></h1>
-            <p class="i18n-ko">NextSIM 화면의 <strong>Run 모드</strong>에서 NextSIM 시뮬레이션을 실행하고, 결과를 지도 위에서
-                재생·분석합니다. 차량 하나하나의 움직임부터 링크 단위 혼잡도, 신호 현시, 대중교통 운행, 이벤트
-                영향까지 시간을 되감아 가며 확인할 수 있습니다.</p>
-            <p class="i18n-en"><strong>Run mode</strong> of the NextSIM page runs a NextSIM simulation and replays the
-                result on the map. You can step back and forth through time to inspect anything from the motion of a
-                single vehicle to link-level congestion, signal phases, transit operation, and the effect of incidents.</p>
-            <div class="meta">
-                <span class="chip"><span class="i18n-ko">2026-10 기준</span><span class="i18n-en">As of 2026-10</span></span>
-                <span class="chip"><span class="i18n-ko">브라우저 기반 (Chrome 권장)</span><span class="i18n-en">Browser based (Chrome recommended)</span></span>
-                <a class="chip doc-cross" href="editor-guide.html"
-                   data-local="editor-guide.html"
-                  ><span class="i18n-ko">입력 편집은 Edit 모드 가이드 →</span><span class="i18n-en">Editing inputs? See the Edit mode guide →</span></a>
-            </div>
+            <h1><span class="i18n-ko">실험과 결과</span><span class="i18n-en">Experiments and results</span></h1>
+            <p class="i18n-ko">NextScenario의 설정별 반복 실험과 NextSIM 일반 실행 결과를 구분해 사용합니다. 2026-12-01 화면 기준으로 입력 설정, 점검, 실행, 비교, 지도 재생을 안내합니다.</p>
+            <p class="i18n-en">Use NextScenario for repeated experiments by setting, and NextSIM native results for ordinary runs. This guide covers settings, checks, execution, comparison and map replay in the 2026-12-01 interface.</p>
         </div>
-
-        <!-- ================================================== 개요 -->
         <section id="overview">
-            <h2><span class="i18n-ko">Run 모드 소개</span><span class="i18n-en">What Run mode is</span></h2>
-            <p class="i18n-ko">NextSIM 웹 화면(<code>/nextsim/</code>)에는 두 모드가 있고, 둘은 동시에 켜지지 않습니다.
-                <strong>Edit 모드</strong>는 네트워크·수요·신호 같은 <em>입력</em>을 만들고, <strong>Run 모드</strong>는
-                시뮬레이션을 실행해 얻은 <em>결과 DB</em>를 재생합니다. 두 모드는 상단바의 <strong>Run | Edit</strong> 전환 버튼으로 오갑니다.
-                이 문서는 Run 모드를 다룹니다.
-                입력 편집 방법은 <a class="doc-cross" href="editor-guide.html"
-                data-local="editor-guide.html"
-               >Edit 모드
-                가이드</a>를 보세요.</p>
-            <p class="i18n-en">The NextSIM web page (<code>/nextsim/</code>) has two modes that are never on at the same
-                time. <strong>Edit mode</strong> authors the <em>inputs</em> — network, demand, signals — and
-                <strong>Run mode</strong> runs the simulation and replays the <em>result database</em> it produced. The
-                <strong>Run | Edit</strong> switch in the top bar moves between them. This document covers Run mode;
-                for authoring inputs see the
-                <a class="doc-cross" href="editor-guide.html"
-                data-local="editor-guide.html"
-               >Edit mode
-                guide</a>.</p>
-            <p class="i18n-ko">화면 구성: 상단바(재생 바)에는 NextSIM 로고, <strong>Run | Edit</strong> 모드 전환,
-                <strong>Simulation</strong>(실행·결과 불러오기), 재생 컨트롤(재생/일시정지·정지, Speed, Timestep)이 있고, 오른쪽 끝에 <strong>Tools</strong>,
-                <strong>Setup</strong>, <strong>Search</strong>, <strong>Assistant</strong>, 도움말(물음표)이 있습니다. Tools 를 뺀 네 단추는 Edit 모드에도 같은 자리에 있습니다. <strong>Setup</strong>과 <strong>Tools</strong>는 버튼 아래로 메뉴가 펼쳐지고 상단바는 그대로입니다.
-                <strong>Setup</strong> 메뉴에는 <strong>Network</strong>(현재 네트워크 이름 표시, Network 창을 엽니다)·<strong>Run setup</strong>(시나리오·시간·경로 생성)·<strong>Display</strong>와
-                맨 아래 <strong>Language</strong>(화면 언어 <strong>English | 한국어</strong>, 기본은 영어이고 고른 언어는 브라우저에 남습니다. Assistant 안내도 같은 언어를 씁니다)가,
-                <strong>Tools</strong> 메뉴에는 <strong>Save PNG</strong>·<strong>Record video</strong>·<strong>Summary</strong>·<strong>BIMS</strong>가 있습니다.
-                메뉴는 항목을 고르거나 바깥을 누르거나 <kbd>Esc</kbd>를 누르면 닫힙니다. <strong>Search</strong>(<kbd>Ctrl</kbd>+<kbd>F</kbd>)는 검색 창을 엽니다. <strong>On the map</strong> 탭은 지도 위 객체를 ID로 찾고, <strong>Features</strong> 탭은 하고 싶은 일을 치면 그 메뉴·탭을 열고 단추를 짚어 줍니다(한국어로 쳐도 됩니다). 탭은 <kbd>Tab</kbd>으로 바꾸며, 창은 마지막에 쓴 탭으로 열립니다. 결과는 중앙 지도에서 재생되고, 링크·노드·차량·정류장을 클릭하면
-                상세 정보 패널이 열립니다. 버튼·항목에 마우스를 올리면 이름을 풀어 쓴 설명이 바로 뜹니다(예: <strong>Pax</strong>, <strong>Meso link state</strong>).
-                단위는 <strong>Duration [min]</strong>처럼 대괄호로 적습니다. 지도 오른쪽 아래 <strong>Shortcut</strong> 버튼을 누르면 지도 단축키 목록이 나옵니다.
-                네트워크를 아직 고르지 않았다면 지도 자리에
-                <em>No network loaded</em> 카드와 <strong>Select network</strong> · <strong>Add network</strong> 버튼이 표시됩니다.</p>
-            <p class="i18n-en">Layout: the top bar (the playback bar) holds the NextSIM logo, the
-                <strong>Run | Edit</strong> switch, <strong>Simulation</strong> (run, or load a result), the playback
-                controls (Play/Pause, Stop, Speed, Timestep), and at the right end <strong>Tools</strong>, <strong>Setup</strong>,
-                <strong>Search</strong>, <strong>Assistant</strong> and help (question mark). Apart from Tools, these buttons sit in the same place in Edit mode. <strong>Setup</strong> and <strong>Tools</strong> open a menu under the button and leave the bar as it is.
-                <strong>Setup</strong> holds <strong>Network</strong> (shows the current network and opens
-                the Network dialog), <strong>Run setup</strong> (scenario, time, route generation), <strong>Display</strong> and, at the
-                bottom, <strong>Language</strong> (screen language <strong>English | 한국어</strong>; English by default, kept in the browser, and
-                the Assistant's guides follow it);
-                <strong>Tools</strong> holds <strong>Save PNG</strong>, <strong>Record video</strong>, <strong>Summary</strong> and <strong>BIMS</strong>.
-                A menu closes when you pick an item, click elsewhere or press <kbd>Esc</kbd>. <strong>Search</strong> (<kbd>Ctrl</kbd>+<kbd>F</kbd>) opens the search window. Its <strong>On the map</strong> tab finds objects by ID; in <strong>Features</strong>, type what you want to do and it opens the menu or tab and points at the button. <kbd>Tab</kbd> switches tabs, and the window opens on the tab you used last. Results replay on the central map; clicking a link,
-                node, vehicle, or station opens a detail panel. Hovering a button or option shows its name in full and what it does
-                (for example <strong>Pax</strong> or <strong>Meso link state</strong>); units are written in brackets, as in
-                <strong>Duration [min]</strong>. The <strong>Shortcut</strong> button at the bottom right of
-                the map lists the map shortcuts. Before you pick a network, the map area shows a
-                <em>No network loaded</em> card with <strong>Select network</strong> and <strong>Add network</strong>
-                buttons.</p>
+            <h2><span class="i18n-ko">작업 흐름과 화면</span><span class="i18n-en">Workflow and layout</span></h2>
+            <p><strong>Network → Demand → Scenario → Experiment → Results</strong></p>
+            <p class="i18n-ko"><code>/nextsim/</code>의 왼쪽 단계에서 <strong>실험</strong> 또는 <strong>결과</strong>를 고릅니다. 상단 네트워크 버튼은 입력 폴더를 선택합니다. 도로망·수요·시나리오 작성은 <a href="editor-guide.html">입력 가이드</a>를 참고하세요. <code>/scenariolab/</code>에서도 NextScenario를 직접 엽니다.</p>
+            <p class="i18n-en">Choose <strong>Experiment</strong> or <strong>Results</strong> in the left rail of <code>/nextsim/</code>. The header's network button selects the input folder. See the <a href="editor-guide.html">input guide</a> for network, demand and scenario editing. <code>/scenariolab/</code> also opens NextScenario directly.</p>
+            <p class="i18n-ko">왼쪽 트리는 <strong>실험 → 기본 설정·실험 설정 → 실행</strong> 계층입니다. 펼침 화살표로 설정과 과거 실행을 구분합니다. 기능 창은 지도와 함께 사용하며 제목줄로 이동하고 모서리로 크기를 조절합니다. 창은 내용 크기를 따르되 직접 조절한 크기는 유지합니다. 상단 EN/한으로 언어를 바꾸고 Search·Assistant·도움말을 사용합니다.</p>
+            <p class="i18n-en">The tree follows <strong>experiment → default settings / experiment settings → runs</strong>. Expand branches to distinguish editable settings from recorded runs. Use feature windows beside the map, move them by the title bar and resize from a corner. They follow content size while retaining a manually chosen size. Use EN/한, Search, Assistant and Help in the header.</p>
+            <h3 id="window-rules"><span class="i18n-ko">창 배치와 하단 독</span><span class="i18n-en">Window placement and bottom dock</span></h3>
+            <ul class="i18n-ko">
+                <li>새 창은 내용 크기를 유지하고 기존 창의 제목줄이 완전히 가려지지 않도록 계단식 위치를 찾습니다. 다른 창은 밀지 않습니다. 제목줄 이동·크기 조절·내용 증가 중에는 창끼리 자유롭게 겹치며 작업 영역 안으로만 제한됩니다.</li>
+                <li>하단 창 독에서 현재 단계의 창을 앞으로 가져오거나 최소화한 창을 복원합니다. 최소화는 입력·선택·실행 상태와 위치·직접 정한 크기를 유지하며 창을 닫지 않습니다.</li>
+                <li><kbd>Ctrl</kbd>+<kbd>`</kbd>로 모아보기를 열고 축소된 창을 선택해 앞으로 가져오거나 복원합니다. <kbd>Esc</kbd>로 모아보기를 닫습니다. 현재 보이는 작업 단계별로 묶으며 내장 NextScenario 창과 제공되는 미저장·실행 상태도 표시합니다. 개별 최소화·복원·닫기·내용 맞춤·<strong>위치 초기화</strong>는 독 항목의 우클릭 또는 <strong>…</strong> 메뉴에서 선택합니다. 위치 초기화는 크기를 바꾸지 않습니다.</li>
+                <li><strong>창 정리</strong>는 현재 단계의 부모 화면·내장 창을 한 격자로 배치하고 그 크기를 직접 정한 크기로 기억합니다. 새 창을 여는 계단식 배치와는 다릅니다. <strong>모두 최소화</strong>·<strong>모두 닫기</strong>도 현재 단계에만 적용됩니다. 닫기는 기존 X의 확인·정리 절차를 따르며, 저장하지 않은 변경의 확인을 건너뛰거나 작업을 일괄 중지하지 않습니다.</li>
+                <li>모아보기는 실제 창을 임시로 축소한 격자이며 저장된 위치·크기는 바꾸지 않습니다. 창 선택·<kbd>Esc</kbd>·빈 곳 클릭으로 돌아오고, 최소화한 창은 별도의 흐린 행에서 골라 복원합니다. 작업 영역 하단 중앙의 독은 입력을 가리지 않도록 공간을 예약하며 <strong>…</strong>는 마우스를 올리거나 키보드 포커스가 있을 때 표시됩니다. 모두 닫기는 차례로 진행하며 미저장 확인에서 취소하면 멈춥니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li>New windows keep their content size and seek a cascade position that leaves peer title bars partly visible, without moving other windows. Dragging, resizing and content growth may freely overlap peers; only workspace bounds constrain them.</li>
+                <li>Use the bottom window dock to focus a current-step window or restore a minimized one. Minimize retains edits, selection, running work, position and manually chosen size without closing the window.</li>
+                <li>Press <kbd>Ctrl</kbd>+<kbd>`</kbd> and select a scaled window to focus or restore it; <kbd>Esc</kbd> dismisses the overview. It groups windows by the currently visible workspace step, including embedded NextScenario windows and available unsaved/running status. Use a dock entry's right-click or <strong>…</strong> menu to minimize/restore, close, fit content or <strong>Reset position</strong>. Resetting position does not change size.</li>
+                <li><strong>Arrange windows</strong> tiles the current step's parent and embedded windows together in one grid and remembers those sizes as manually chosen, unlike the automatic opening cascade. <strong>Minimize all</strong> and <strong>Close all</strong> also affect only the current step. Closing follows the existing X's confirmation and cleanup; it does not bypass unsaved-edit checks or stop all jobs.</li>
+                <li>Overview temporarily scales the actual windows into a grid without changing saved position or size. Select a window, press <kbd>Esc</kbd> or click empty space to return; select a minimized window from the separate dimmed row to restore it. The dock is centred at the workspace bottom and reserves space so it does not cover inputs; <strong>…</strong> appears on hover or keyboard focus. Close all processes windows sequentially and stops if an unsaved-change confirmation is cancelled.</li>
+            </ul>
         </section>
-
-        <!-- ================================================== 시작 -->
         <section id="getting-started">
-            <h2><span class="ws-badge" style="--ws: var(--hue-run)">Setup</span> <span class="i18n-ko">실행과 결과 로드</span><span class="i18n-en">Running and loading results</span></h2>
+            <h2><span class="i18n-ko">실험 → 설정 × 시드 → 실행</span><span class="i18n-en">Experiment → settings × seeds → runs</span></h2>
             <ol class="steps i18n-ko">
-                <li>NextSIM을 설치하고 서버를 실행한 뒤(<a href="installation.html">설치 가이드</a>)
-                    <code>http://localhost:8000/nextsim/</code>를 엽니다. 페이지는 Run 모드로 열립니다.
-                    <code>/</code>는 홈 화면이며, 네트워크 카드의 지도나 이름을 누르면 그 네트워크가 Run 모드로, 연필 버튼을 누르면 Edit 모드로 열립니다.
-                    특정 네트워크를 바로 열려면 <code>/nextsim/?mode=run&amp;folder=SimulationInput/networks/&lt;이름&gt;</code>
-                    처럼 주소를 입력합니다. 예전 주소인 <code>/simulation/</code>과 <code>/visualizer/</code>는 쿼리를 유지한 채 <code>/nextsim/?mode=run</code>으로 이동합니다.</li>
-                <li>상단바 <strong>Setup</strong> → <strong>Network</strong>(처음에는 <em>Select network</em>로 표시됨)를 눌러 <strong>Network</strong> 창의
-                    목록에서 네트워크 폴더를 선택합니다. 그러면 지도에 네트워크가 그려집니다.</li>
-                <li>같은 Setup 메뉴의 <strong>Run setup</strong>을 열고 <strong>Target scenario</strong>에서 재생할
-                    시나리오를 선택합니다. 시간 범위 등 시나리오 정보가 바로 아래 카드에 표시됩니다.</li>
+                <li><strong>실험</strong>에서 저장된 테스트를 열거나 <strong>새 테스트</strong>를 만듭니다. 기본 설정의 이름·시작점·시나리오 시각·길이·워밍업·수요 배율·시드를 확인합니다.</li>
+                <li>시작점은 원본 시나리오의 현재 입력을 복사합니다. 저장 후 원본을 바꿔도 실험 스냅샷이나 과거 실행은 자동 갱신되지 않습니다.</li>
+                <li>필요한 만큼 독립 설정을 추가하고 각 설정의 V2X·Guide·ToC·돌발 상황을 고릅니다. 설정을 복사한 뒤 한쪽을 수정해도 다른 설정은 따라 바뀌지 않습니다.</li>
+                <li>반복 시드에 <code>42, 43, 44</code> 같은 목록이나 개수를 지정합니다. <strong>설정 수 × 시드 수</strong>가 총 실행 수입니다. 기본 시드는 편집 가능한 시작값이지 보정값이 아닙니다.</li>
+                <li>기능 값을 편집하고 실행 점검을 읽은 뒤 명시적으로 저장·실행합니다. 결과가 있어도 설정을 열어 입력을 먼저 확인할 수 있습니다.</li>
             </ol>
             <ol class="steps i18n-en">
-                <li>Install NextSIM and start its server (<a href="installation.html">installation guide</a>), then open
-                    <code>http://localhost:8000/nextsim/</code> — it opens in Run mode. The bare <code>/</code> path is
-                    the home page: clicking a network card's map or name opens that network in Run mode, and its pencil
-                    button opens it in Edit mode. To open a given network directly, use
-                    <code>/nextsim/?mode=run&amp;folder=SimulationInput/networks/&lt;name&gt;</code>. The old addresses
-                    <code>/simulation/</code> and <code>/visualizer/</code> redirect to <code>/nextsim/?mode=run</code>, keeping their query.</li>
-                <li>Click <strong>Setup</strong> → <strong>Network</strong> in the top bar (it reads <em>Select network</em>
-                    until you pick one) and choose a network folder from the list in the <strong>Network</strong> dialog — the
-                    network is drawn on the map.</li>
-                <li>Open <strong>Run setup</strong> in the same Setup menu and pick the scenario to replay under
-                    <strong>Target scenario</strong> — its time range and other details appear in the card just below.</li>
+                <li>Open a saved test under <strong>Experiment</strong> or choose <strong>New test</strong>. Check its name, starting point, scenario clock, duration, warm-up, demand multiplier and seed.</li>
+                <li>A starting point copies the source scenario's current input. Later source edits do not refresh saved experiment snapshots or previous runs.</li>
+                <li>Add independent settings as needed; select V2X, Guide, ToC and incidents for each. Editing one copied setting does not update another.</li>
+                <li>Enter repeat seeds as a list such as <code>42, 43, 44</code> or a count. <strong>Settings × seeds</strong> gives the run count. The default seed is an editable starting value, not a calibration value.</li>
+                <li>Edit feature values, read the run check, then explicitly save and run. Settings remain inspectable even when results exist.</li>
             </ol>
-            <p class="i18n-ko"><strong>Network</strong> 창에는 네트워크 목록과 새로고침 버튼, <strong>Add network</strong>(Edit 모드로
-                전환한 뒤 네트워크를 만드는 방법을 고릅니다. 실행 중이거나 결과가 열려 있으면 <a href="#switch-to-edit">전환 경고</a>가 먼저 뜹니다),
-                <strong>Export package</strong>(네트워크를 <span class="mono">.zip</span>
-                패키지로 내려받습니다), <strong>Inspect input file</strong>(<a href="#input-files">입력 파일 점검</a>)가 있습니다.
-                새로 추가한 네트워크를 실행하려면 Edit 모드에서 저장한 뒤 Run 모드로 돌아와 실행합니다. 패키지를 가져오고 내보내는 방법은
-                <a class="doc-cross" href="editor-guide.html#packages"
-                data-local="editor-guide.html#packages"
-               >Edit 모드 가이드</a>를 보세요.</p>
-            <p class="i18n-en">The <strong>Network</strong> dialog holds the network list with a reload button,
-                <strong>Add network</strong> (switches to Edit mode, then asks how to create the network — with the
-                <a href="#switch-to-edit">switch warning</a> first if a run or result is on screen),
-                <strong>Export package</strong> (downloads the network as a <span class="mono">.zip</span> package), and
-                <strong>Inspect input file</strong> (<a href="#input-files">Inspecting input files</a>). To run a
-                network you just added, save it in Edit mode, then switch back to Run mode and run it. Importing and
-                exporting packages is covered in the
-                <a class="doc-cross" href="editor-guide.html#packages"
-                data-local="editor-guide.html#packages"
-               >Edit mode guide</a>.</p>
-
-            <div class="warn i18n-ko"><strong>재생하기 전에 시나리오를 고르세요.</strong> 이벤트 시각은
-                <em>선택한 시나리오의 시작 시각을 기준으로 한 오프셋</em>으로 해석됩니다. 시나리오를 바꾸면 이벤트가
-                자동으로 다시 해석되므로, 재생 전에 목표 시나리오를 먼저 고르는 편이 안전합니다.</div>
-            <div class="warn i18n-en"><strong>Pick the scenario before you replay.</strong> Event times are
-                resolved as an <em>offset from the selected scenario's start time</em>. Switching scenarios
-                re-resolves them automatically, so choose the target scenario first.</div>
-
-            <h3><span class="i18n-ko">방법 A: Edit 모드에서 만든 입력으로 바로 실행</span><span class="i18n-en">Option A — run straight from edited inputs</span></h3>
-            <p class="i18n-ko">실행 전에 정하는 것(<strong>Target scenario</strong>, <strong>Scenario time</strong>, <strong>Route generation</strong>,
-                <strong>During the run</strong>)은 <strong>Setup → Run setup</strong> 창에 있고,
-                상단바 <strong>Simulation</strong> 창에는 실행과 결과 불러오기만 있습니다. Simulation 창 맨 위에 실행할 시나리오 번호와
-                시간대가 한 줄로 보이며, 옆의 <strong>Setup</strong>을 누르면 Run setup 창으로 갑니다.</p>
-            <p class="i18n-en">What you set before a run (<strong>Target scenario</strong>, <strong>Scenario time</strong>,
-                <strong>Route generation</strong>, <strong>During the run</strong>) is in
-                <strong>Setup → Run setup</strong>; the <strong>Simulation</strong> panel in the top bar only runs and loads
-                results. Its first line shows the scenario number and time window that will run, and the
-                <strong>Setup</strong> button beside it opens Run setup.</p>
-            <ul class="i18n-ko">
-                <li><strong>Scenario time</strong>: 선택한 시나리오의 <strong>Start</strong>·<strong>End</strong>를 실행 직전에 고칩니다.
-                    24시간제 <span class="mono">HH:MM:SS</span>(00:00:00–23:59:59)로 적고, 종료는 시작보다 늦어야 합니다.
-                    시각을 바꾼 채로 실행하면 새 시간이 시나리오 파일에 저장되고, 저장했다는 알림이 뜹니다.</li>
-                <li><strong>Route generation</strong>: 실행 전에 경로를 다시 만들지 고릅니다.
-                    <strong>Vehicle route</strong>(RouteGenerator)는 차량·대중교통 경로를, <strong>Passenger route</strong>(PaxRouteGenerator)는
-                    대중교통 승객의 정류장 사이 경로(환승 포함)를 만듭니다. 입력을 바꾸지 않았다면 꺼서 시간을 아낄 수 있습니다.
-                    다만 승객 경로 파일이 정류장이나 보행로보다 오래됐으면, 꺼 두어도 승객 경로를 다시 만듭니다.</li>
-                <li><strong>During the run › Play while running</strong>: 실행 중에 재생할지 정합니다(아래 설명). 이 선택은 브라우저에 남습니다.</li>
-                <li><strong>Run Selected Network</strong>: 다음 순서로 실행합니다.
-                    <strong>Vehicle route</strong> → (<strong>Passenger route</strong>, 켠 경우) →
-                    <strong>Simulation</strong> → <strong>Preparing result</strong>.
-                    단계 목록에 단계별 상태와 걸린 시간이, 그 위에 진행률 막대와 진행 문구
-                    (예: <span class="mono">Simulating… 08:12:30 / 09:00:00 (35%) · about 3 min left</span>)가 나오고,
-                    끝나면 결과가 자동으로 열립니다. Simulation 버튼에도 진행률이 표시되므로 창을 닫아 두어도 됩니다.
-                    (웹 실행은 엔진을 빌드하지 않고, 미리 빌드된 바이너리를 사용합니다.)</li>
-                <li><strong>Stop Run</strong>(시뮬레이션 중단): 실행 중에만 나타나는 버튼입니다. <strong>Stop run</strong> / <strong>Keep running</strong> 확인을 거친 뒤
-                    진행 중인 단계를 바로 멈춥니다. 부분 출력은 버려지고 마지막으로 완료된 결과는 그대로 남습니다.
-                    시뮬레이션이 이미 끝나 결과를 마무리하는 <strong>Preparing result</strong> 단계는 취소할 수 없으며,
-                    확인 창을 띄운 사이 실행이 끝나거나 이 단계에 들어가면 확인 창이 저절로 닫힙니다.</li>
-            </ul>
-            <ul class="i18n-en">
-                <li><strong>Scenario time</strong> — change the selected scenario's <strong>Start</strong> and
-                    <strong>End</strong> right before launching. Times are 24-hour <span class="mono">HH:MM:SS</span>
-                    (00:00:00–23:59:59), and End must be later than Start. If you run with a changed time, the new time is
-                    saved to the scenario file and a message says so.</li>
-                <li><strong>Route generation</strong> — whether to rebuild routes first:
-                    <strong>Vehicle route</strong> (RouteGenerator: vehicle and transit routes) and
-                    <strong>Passenger route</strong> (PaxRouteGenerator: routes between stations for transit passengers,
-                    with transfers). Turn them off to save time when the inputs have not changed. Passenger routes are
-                    rebuilt anyway when their file is older than the stations or walkways.</li>
-                <li><strong>During the run › Play while running</strong> — whether to replay while the run is still going
-                    (see below). The browser remembers the choice.</li>
-                <li><strong>Run Selected Network</strong> — runs <strong>Vehicle route</strong> →
-                    (<strong>Passenger route</strong>, if on) → <strong>Simulation</strong> →
-                    <strong>Preparing result</strong>. The step list shows each step's status and time, with a progress
-                    bar and a status line above it (for example
-                    <span class="mono">Simulating… 08:12:30 / 09:00:00 (35%) · about 3 min left</span>); the result opens
-                    by itself when the run finishes. The Simulation button shows the progress too, so you can close the
-                    panel. (The web run does not build the engine; it uses the pre-built binary.)</li>
-                <li><strong>Stop Run</strong> — shown only while a run is in progress. After a
-                    <strong>Stop run</strong> / <strong>Keep running</strong> confirmation it stops the current step at
-                    once. Partial output is discarded and the last completed result stays available. The final
-                    <strong>Preparing result</strong> step, which only packages an already finished simulation, cannot be
-                    cancelled; if the run finishes or reaches that step while the confirmation is open, the
-                    confirmation closes by itself.</li>
-            </ul>
-
-            <p class="i18n-ko">실행을 시작할 때 알아 둘 기본값이 있으면 오른쪽 위에 알림이 뜹니다. 예를 들어
-                <span class="mono">mode.xml</span>에 기간이 없어 모든 링크가 micro로 돈다거나, 첫 기간이 0분보다 늦게 시작해 그 전에는
-                차량이 움직이지 않는다거나, <span class="mono">mode.xml</span>에 없는 링크가 micro로 돈다는 알림입니다. 실행은 그대로 진행되므로,
-                바꾸려면 Edit 모드의 Mode 탭에서 고친 뒤 다시 실행하세요.</p>
-            <p class="i18n-en">When a run starts, a message at the top right points out defaults worth knowing:
-                <span class="mono">mode.xml</span> has no period, so every link runs as micro; the first period starts
-                after minute 0, so vehicles stand still until then; or some links are not in
-                <span class="mono">mode.xml</span> and run as micro. The run goes ahead; to change this, fix it in the Mode
-                tab of Edit mode and run again.</p>
-            <div class="warn i18n-ko"><strong>차량 수요가 없는 시나리오는 실행하지 않습니다.</strong> 고른 시나리오가 쓰는 OD 행렬의
-                수요가 0이거나 그 행렬이 <span class="mono">odmatrix.xml</span>에 없으면 <strong>No vehicle demand</strong> 창이
-                어느 행렬이 문제인지와 고칠 곳(OD 탭·Scenario 탭)을 알려 주고, 이전 결과는 그대로 남습니다.
-                버스·트램만 보려는 실행이라면 <strong>Run without vehicles</strong>로 그대로 실행할 수 있습니다.</div>
-            <div class="warn i18n-en"><strong>A scenario without vehicle demand is not run.</strong> If the OD matrices the
-                scenario uses have no flows, or are missing from <span class="mono">odmatrix.xml</span>, the
-                <strong>No vehicle demand</strong> dialog names the matrix and where to fix it (OD or Scenario tab), and the
-                last result is kept. For a run that should only show buses or trams, <strong>Run without vehicles</strong> runs it
-                anyway.</div>
-
-            <p class="i18n-ko"><strong>Play while running</strong>을 켜 두면(기본값) 시뮬레이션이 끝나기 전에도
-                <strong>이미 디스크에 확정된 구간</strong>부터 재생할 수 있습니다. 상단바 바로 아래 지도 가운데에
-                <span class="mono">Running · playable to N s</span> 표시가 뜨고, 확정 구간이 늘어나면 슬라이더 범위도
-                따라 늘어납니다. 재생할 수 있는 구간은 엔진의 실제 진행보다 이벤트 청크 하나(수십 초)만큼 늦게 늘어나며, 재생이
-                구간 끝에 닿으면 멈추지 않고 새 데이터를 기다립니다. 정류장 승객 배지는 실행이 끝나 최종 결과를 불러올 때
-                나타납니다. 실행이 끝나면 최종 결과가 같은 시점에서 이어서 로드됩니다.</p>
-            <p class="i18n-en">With <strong>Play while running</strong> on (the default) you can start replaying
-                the <strong>part of the run already confirmed on disk</strong> before the simulation finishes. A
-                <span class="mono">Running · playable to N s</span> label appears at the top center of the map, just under the top bar, and the
-                slider range grows as more of the run is confirmed. The playable range trails the engine by about one event
-                chunk (tens of seconds); when playback reaches the end of the confirmed range it waits for new data
-                instead of stopping. Bus stop passenger badges appear once the final result is loaded, which resumes at
-                the same time position when the run completes.</p>
-
-            <div class="warn i18n-ko"><strong>실행 중에는 네트워크를 바꿀 수 없습니다.</strong> Network 창의 폴더 선택은
-                실행이 끝날 때까지 잠깁니다. 네트워크를 바꾸면 실행 중인 네트워크의 궤적이 다른 지도 위에 그려지기 때문입니다.
-                결과에는 네트워크 폴더·시나리오·작업 ID와 <span class="mono">network.xml</span>의 sha256이 함께 기록되며(스토어
-                metadata와 결과 DB의 <span class="mono">NextSimRunInfo</span> 테이블), 결과를 열 때 기록된 네트워크가 지도의 네트워크와 다르면 재생을 막고
-                알림 창을 표시합니다. 알림 창에서 바로 기록된 네트워크로 전환해 결과를 이어서 열 수 있습니다. (결과를 만든 뒤 같은 네트워크를 편집한
-                경우는 <a href="#switch-to-edit">Edit 모드로 전환</a>을 보세요.)
-                결과를 열면 그 결과를 만든 시나리오가 자동으로 적용되고(Run setup의 Target scenario도 그 시나리오로 바뀝니다),
-                신호 색·신호계획·이벤트 시각은 그 시나리오 기준으로 계산됩니다. 결과를 연 채로 Run setup 창에서 다음 실행용 시나리오를 바꿔도 재생 중인 신호는 바뀌지
-                않습니다. <strong>Run Selected Network</strong>는 고른 시나리오를 그대로 실행합니다(고르지 않으면 파일의 첫 시나리오를 실행합니다).
-                시나리오가 기록되지 않은 예전 결과는 당시 엔진이 항상 실행하던 첫 시나리오의 결과로 간주합니다.</div>
-            <div class="warn i18n-en"><strong>The network cannot be changed mid-run.</strong> The folder selector in
-                the Network dialog is locked until the run finishes — switching would draw the running network's
-                trajectories on a different map. Every result records its network folder, scenario, job id and the
-                sha256 of <span class="mono">network.xml</span> (in the store metadata and in the
-                <span class="mono">NextSimRunInfo</span> table of the result DB); when a result is opened
-                on a different network, playback is blocked and a dialog explains the mismatch, offering to switch to
-                the recorded network and continue. (For a result whose network was edited afterwards, see
-                <a href="#switch-to-edit">Switching to Edit mode</a>.) Opening a result applies the scenario that
-                produced it (Run setup's Target scenario switches to it too): signal colours, signal plans and event
-                times are computed for that scenario, and changing
-                the Run setup scenario for the next run does not change the signals of the result being
-                replayed. Older results that do not record a scenario are treated as the first scenario, which older
-                engine builds always ran. <strong>Run Selected Network</strong> simulates the scenario you pick (the
-                first one of the file when none is picked).</div>
-
-            <div class="tip i18n-ko"><strong>실행 중에 페이지를 새로고침해도 됩니다.</strong> 서버 작업은 계속 실행되고,
-                Run 모드는 해당 실행의 네트워크를 불러오는 즉시 그 실행에 다시 연결됩니다. 진행률, <strong>Stop Run</strong>,
-                완료 후 자동 결과 로드가 그대로 이어집니다 (실행 중 재생은 새 청크가 확정되면 다시 이어집니다).
-                다른 탭에서 시작한 실행도 같은 네트워크를 열면 이어서 표시됩니다. 다른 네트워크를 열면 그 실행은 보이지 않습니다.</div>
-            <div class="tip i18n-en"><strong>Reloading the page mid-run is fine.</strong> The server job keeps going, and
-                Run mode reattaches to the run as soon as the run's network is loaded — the progress display,
-                <strong>Stop Run</strong> and the automatic result load continue (playback during the run resumes once new
-                chunks are confirmed). A run started in another tab is followed too when you open the same network; it is
-                not shown while another network is open.</div>
-
-            <h3 id="run-failed"><span class="i18n-ko">실행이 실패했을 때</span><span class="i18n-en">When a run fails</span></h3>
-            <p class="i18n-ko">실행이 실패하면 Run 패널의 단계 목록 아래에 <strong>실패 원인</strong> 상자가 나타납니다.
-                상자에는 다음 내용이 들어 있습니다.</p>
-            <p class="i18n-en">When a run fails, a <strong>failure box</strong> appears under the step list in the Run
-                panel. It shows:</p>
-            <ul class="i18n-ko">
-                <li><strong>실패한 단계</strong>: Route generation, Passenger route generation, Simulation, Result loading 중 하나입니다.</li>
-                <li><strong>원인</strong>: 엔진이 남긴 오류 문장입니다. 입력 파일을 읽지 못했다면 그 사실을 원인으로 보여 주고, 뒤따른 오류는 아래 목록에 넣습니다.
-                    엔진이 메시지 없이 죽었다면 종료 코드의 뜻(예: segmentation fault)과 <em>Last output</em>(멈추기 직전에 찍은 줄)을 보여 주므로 어느 단계에서 멈췄는지 알 수 있습니다.</li>
-                <li><strong>문제 요소</strong>: 메시지에 나온 링크·노드·정류장·노선 ID입니다. 링크·노드·정류장 ID를 누르면 지도가 그 위치로 이동하고 잠깐 강조됩니다.</li>
-                <li><strong>고치는 방법</strong>: 자주 나오는 오류(차로 연결이 없는 PT 노선, 읽을 수 없는 network.xml, 없는 ID 참조, 경로 파일 누락 등)에 대한 안내입니다.</li>
-            </ul>
-            <ul class="i18n-en">
-                <li><strong>The failed step</strong> — Route generation, Passenger route generation, Simulation or Result loading.</li>
-                <li><strong>The cause</strong> — the engine's error message. When an input file could not be read, that is
-                    shown as the cause and the errors that followed are listed below it. When the engine crashed without a
-                    message, the box explains the exit code (for example a segmentation fault) and shows <em>Last output</em>,
-                    the line printed just before it stopped, which tells you the phase it was in.</li>
-                <li><strong>The elements involved</strong> — link, node, station and line IDs named in the message. Clicking
-                    a link, node or station ID moves the map there and highlights it briefly.</li>
-                <li><strong>How to fix it</strong> — advice for common errors: a PT line with no lane connection, an
-                    unreadable network.xml, a reference to a missing ID, missing route files, and so on.</li>
-            </ul>
-            <p class="i18n-ko">그 아래의 <strong>Run log</strong>를 펼치면 엔진 출력이 그대로 보입니다. 실행 중에는 최근 출력이 계속 갱신되고,
-                실패하면 자동으로 펼쳐지며 전체 로그를 읽어 옵니다. 오류 줄은 빨간색, 경고 줄은 노란색으로 표시되고,
-                <strong>Error only</strong>를 켜면 오류·경고 줄만 남습니다. <strong>Copy</strong>는 보이는 로그를 복사하고,
-                <strong>Download</strong>는 이 실행의 전체 로그를 텍스트 파일로 내려받습니다. 전체 로그는 서버의
-                <span class="mono">SimulationOutput/.web_job_logs/</span>에 최근 50회분이 남습니다.</p>
-            <p class="i18n-en">Expand <strong>Run log</strong> below it to see the engine output as is. During a run the
-                latest output keeps updating; on failure it opens by itself and loads the full log. Error lines are red,
-                warnings yellow, and <strong>Error only</strong> keeps just those lines. <strong>Copy</strong> copies the
-                log shown, and <strong>Download</strong> saves the full log of the run as a text file. The server keeps the
-                full logs of the last 50 runs in <span class="mono">SimulationOutput/.web_job_logs/</span>.</p>
-
-            <h3><span class="i18n-ko">방법 B: 기존 결과 열기</span><span class="i18n-en">Option B — open an existing result</span></h3>
-            <p class="i18n-ko">같은 <strong>Simulation</strong> 패널 아래쪽의 <strong>Load a result</strong>에서 엽니다.</p>
-            <p class="i18n-en">Use the <strong>Load a result</strong> section at the bottom of the same
-                <strong>Simulation</strong> panel.</p>
-            <ul class="i18n-ko">
-                <li><strong>Load last result</strong>: 서버에 남아 있는 마지막 실행 결과를 다시 엽니다. Edit 모드로 전환하면서
-                    화면에서 내린 결과도 이 버튼으로 다시 열 수 있습니다.</li>
-                <li><strong>Select DB file</strong>: 이미 가지고 있는 결과
-                    파일(<span class="mono">.db / .sqlite / .sqlite3</span>)을 선택합니다. 이 방식은 파일을
-                    <strong>통째로 읽어들인 뒤</strong> 재생을 시작하며, 파일 크기는 <strong>512&nbsp;MB</strong>까지만 허용합니다.
-                    시간 구간별 스트리밍 로드는 서버에서 직접 실행한 경우(방법 A)에만 동작합니다.</li>
-            </ul>
-            <ul class="i18n-en">
-                <li><strong>Load last result</strong> — reopens the result of the last run still stored on the server,
-                    including one that was cleared from the screen when you switched to Edit mode.</li>
-                <li><strong>Select DB file</strong> — opens a result file you already have
-                    (<span class="mono">.db / .sqlite / .sqlite3</span>). This path reads the <strong>whole
-                    file</strong> before playback can start and is capped at <strong>512&nbsp;MB</strong>. Chunked
-                    streaming over the time axis only applies to runs launched from the server (Option A).</li>
-            </ul>
+            <p class="i18n-ko">먼저 단일/비교 모드를 고르는 선택기는 없습니다. 설정 수와 무관하게 같은 흐름을 쓰고 결과에서 비교 대상을 고릅니다. 저장된 테스트 이름의 과거 용어는 모드 선택이 아닙니다.</p>
+            <p class="i18n-en">There is no up-front single/comparison mode selector. Any number of settings uses the same workflow; select comparisons in Results. Older wording in a saved test name is not a mode selection.</p>
+            <h3><span class="i18n-ko">템플릿·값 목록·반복</span><span class="i18n-en">Templates, parameter sweeps and repeats</span></h3>
+            <p class="i18n-ko">템플릿은 시작 설정을 만듭니다. <strong>값 목록으로 설정 만들기</strong>에서는 기준 설정·한 파라미터·여러 값을 고르고 생성할 이름을 확인합니다. 방금 만든 미실행 설정은 해당 도구에서 되돌릴 수 있습니다. 수용률·장착률은 %, 속도는 km/h, 거리는 m입니다. 템플릿·범위 스윕은 모델 RSU를 만들거나 옮기지 않습니다.</p>
+            <p class="i18n-en">Templates create starting settings. In <strong>Create settings from a value list</strong>, choose a reference, one parameter and several values, then review generated names. The tool can undo newly generated, unrun settings. Acceptance/penetration use %, speed km/h and distance m. Templates and range sweeps do not create or move network RSUs.</p>
+            <p class="i18n-ko">같은 조건·시드는 난수 추출 재현에, 여러 시드는 변동성 확인에 씁니다. 반복 목록이 비면 설정 시드로 한 번 실행하고 그 시드도 비면 새 값을 뽑습니다. 같은 시드라도 수요 분할이 달라지면 동일 차량끼리 대응하지 않을 수 있습니다.</p>
+            <p class="i18n-en">A fixed seed reproduces random draws for the same conditions; several seeds show variability. An empty repeat list uses the setting seed once; if that is blank too, a new seed is drawn. Equal seeds do not imply matched vehicles when demand splitting changes.</p>
         </section>
-
-        <!-- ================================================== Edit 모드로 전환 -->
+        <section id="experiment-features">
+            <h2><span class="i18n-ko">기능 설정</span><span class="i18n-en">Feature settings</span></h2>
+            <p class="i18n-ko">규칙·돌발 상황 선택기와 추가·삭제, RSU 표시 스위치의 그룹 사이 간격은 창 너비에 따라 늘거나 줄어듭니다. Guide 반응시간 분포를 펼치면 라벨과 입력이 한 열씩 정렬되어 아래로 나타납니다.</p>
+            <p class="i18n-en">Spacing between groups of rule/incident selectors, add/delete actions and RSU display switches expands or contracts with the window width. Expanding a Guide response-time distribution reveals aligned label and input columns below its summary.</p>
+            <h3>V2X</h3>
+            <div class="tablewrap i18n-ko"><table><tr><th>항목</th><th>설정·주의</th></tr>
+                <tr><td>도로망 RSU</td><td>모델 노드·이름·기본 통신 범위를 확인하고 실험에서 활성 RSU를 고릅니다. 생성·이름·위치·기본 범위는 도로망 → 시설에서 편집합니다. 통신 범위 보기는 기본 꺼짐이며 선택한 RSU 범위는 점선입니다.</td></tr>
+                <tr><td>OBU 수요 기본값</td><td>차종·OD 장착값과 출처는 읽기 전용입니다. 장착률·자동 응답 비율은 실험 덮어쓰기이며 빈 값은 원본 유지, 0은 명시적 0입니다. ToC 적용 차종과 OBU 장착은 별개입니다.</td></tr>
+                <tr><td>메시지</td><td>종류별 사용·주기·지연·손실을 정합니다. 지연이 0.1 s의 배수가 아니면 적용값 경고를 읽습니다. 메시지 수신 자체가 모든 종류의 차량 반응을 뜻하지는 않습니다.</td></tr>
+                <tr><td>메시지 기록</td><td><strong>Record messages</strong>는 기본 꺼짐입니다. 끄면 전달 지표는 0이 아니라 <strong>기록 없음</strong>입니다. 기능 지원·이벤트·기록 여부를 구분합니다.</td></tr>
+                <tr><td>저장된 실험 입력</td><td>현재 모델과 다른 RSU·범위·장착 차종 스냅샷을 구분합니다. 현재 모델로 초기화는 확인 후 초안을 바꾸고 명시적 저장이 필요합니다. 조회·언어 전환·모델 갱신은 과거 실행을 다시 쓰지 않습니다.</td></tr>
+            </table></div>
+            <div class="tablewrap i18n-en"><table><tr><th>Item</th><th>Settings and limits</th></tr>
+                <tr><td>Network RSUs</td><td>Inspect model nodes, names and default ranges; choose active RSUs for the experiment. Edit assets under Network → Facilities. Range display starts off; selected RSU coverage uses a dashed outline.</td></tr>
+                <tr><td>OBU demand defaults</td><td>Vehicle-type/OD equipment values and sources are read-only. Penetration and automated-response percentages are experiment overrides: blank preserves source input; 0 is explicit zero. ToC applicability differs from OBU equipment.</td></tr>
+                <tr><td>Messages</td><td>Set enabled types, interval, delay and loss per type. Delay not divisible by 0.1 s warns with the applied value. Message reception does not imply that every message type changes vehicle behaviour.</td></tr>
+                <tr><td>Recording</td><td><strong>Record messages</strong> is off by default. Delivery metrics then show <strong>Not recorded</strong>, not zero. Feature support, events and recording availability differ.</td></tr>
+                <tr><td>Saved experiment input</td><td>Distinguish frozen RSUs, ranges and equipped types from current assets. Reset to current model requires confirmation and explicit saving. Reading, language changes and network refresh never rewrite earlier runs.</td></tr>
+            </table></div>
+            <h3>Guide</h3>
+            <p class="i18n-ko">규칙을 고르고 <strong>동작 / 위치 / 시간 / 반응</strong> 탭을 봅니다. 동작은 속도·차로 변경, 강도는 권고·의무이며 속도는 km/h입니다. 반응은 <strong>사람 운전자 / 자동 운전자</strong> 탭에서 수용 확률·반응시간 등을 정합니다. Guide를 켜면 필요한 V2X도 켜집니다.</p>
+            <p class="i18n-en">Select a rule and use <strong>Action / Location / Time / Responses</strong>. Choose Speed/LaneChange, Advisory/Mandatory intensity and speeds in km/h. Configure acceptance and response time under <strong>Human driver / Automated driver</strong>. Enabling Guide also enables required V2X.</p>
+            <ol class="i18n-ko">
+                <li>위치에서 지도 선택·도로 검색으로 링크를 고르고 구간 시작·끝·상류 전달 거리를 m로 정합니다. 지도 손잡이로 구간을 조절합니다.</li>
+                <li>대상·이동 차로는 선택 도로의 유효 차로 목록에서 고릅니다. 화면은 1부터, 저장 ID는 0부터입니다. 차로 1은 진행 방향 기준 가장 왼쪽입니다.</li>
+                <li><strong>링크별 차로</strong>는 실제 커넥션을 상류로 역추적해 자동 채웁니다. 행을 펼쳐 링크별 차로를 확인·수동 편집합니다. 연결이 없으면 같은 번호를 복사하지 않습니다.</li>
+                <li>수동 매핑의 기준 링크·대상 차로·이동 차로가 바뀌면 오래됨 경고와 함께 실행을 차단합니다. <strong>연결 다시 추적</strong> 또는 <strong>현재 매핑 확인</strong>으로 해결하고 비인접 차로 경고도 확인합니다.</li>
+                <li>시간의 시작·끝은 시나리오 시각 <code>HH:MM:SS</code>입니다. 반복·고급에서 송신 주기·적용 조건을 정합니다. 0 주기는 차량별 한 번 성공 전달이며 손실 시 다음 V2X 단계에서 재시도합니다.</li>
+            </ol>
+            <ol class="i18n-en">
+                <li>Pick a link on the map or search a road; set section start/end and upstream notice distance in m. Adjust the section with map handles.</li>
+                <li>Select target/destination lanes from valid lanes of the chosen road. Screen lanes start at 1, stored IDs at 0; lane 1 is leftmost in the direction of travel.</li>
+                <li><strong>Per-link lanes</strong> autofills by tracing real connections upstream. Expand rows to inspect/edit each mapping. Missing connections never copy lane numbers blindly.</li>
+                <li>Changing a manual mapping's basis link, target lanes or destination makes it stale and blocks execution. Use <strong>Trace connections again</strong> or <strong>Confirm current mapping</strong>; inspect non-adjacent-lane warnings.</li>
+                <li>Start/end use scenario-clock <code>HH:MM:SS</code>. Repeat / advanced defines transmission interval and application conditions. Zero interval means one successful delivery per vehicle; lost attempts retry next V2X step.</li>
+            </ol>
+            <h3>ToC</h3>
+            <p class="i18n-ko">상위 <strong>규칙 / 운전자 프로필 / 장착 / 설정</strong>에서 대상을 고릅니다. 규칙은 <strong>조건 / 차종 / 위치 / 시간</strong> 탭으로 편집하고 사용 스위치는 규칙 선택기 옆에 있습니다. 공유 정책을 수정하면 이를 참조하는 모든 규칙에 반영됩니다. 위치에서 기준점·구간을 지도에서 고르고 구간 행을 펼쳐 도로·차로·거리를 확인합니다. 시간은 시나리오 시각입니다. 프로필은 반응시간·인수 중 동작·회복, 장착은 차종별 프로필·초기 모드를 정합니다.</p>
+            <p class="i18n-en">Choose <strong>Rules / Driver profiles / Equipment / Settings</strong>. Edit rules in <strong>Condition / Vehicle types / Location / Time</strong>; the enable switch sits beside the rule selector. Shared-policy edits affect every referencing rule. Pick reference points/sections on the map, expand section rows for road/lane/distance, and use scenario-clock times. Profiles define response, takeover behaviour and recovery; equipment assigns profiles and initial modes to vehicle types.</p>
+            <h3><span class="i18n-ko">돌발 상황</span><span class="i18n-en">Incidents</span></h3>
+            <p class="i18n-ko"><strong>위치 → 시간 → 효과</strong> 순서입니다. 지도에서 도로를 고르면 구간으로 확대되고 시작·끝 손잡이·진행 방향이 나타납니다. 시작 손잡이는 구간을 이동하고 끝 손잡이·길이는 시작을 유지하며 크기를 바꿉니다. 위치·길이는 m, 시작·종료는 <code>HH:MM:SS</code>입니다. 통제 차로는 체크 목록에서 고르며 하나 이상 유지해야 합니다. <strong>기존 네트워크 돌발 상황 유지</strong>도 확인합니다. 한 번 드래그는 실행 취소 한 번이며 <kbd>Esc</kbd>로 취소합니다.</p>
+            <p class="i18n-en">Use <strong>Location → Time → Effect</strong>. Picking a road zooms to the incident with start/end handles and direction markers. The start handle moves the section; the end handle/length resizes without moving the start. Position/length use m; start/end use <code>HH:MM:SS</code>. Pick affected lanes in the checklist, keeping at least one. Check <strong>Keep existing network incidents</strong>. One drag is one undo action; <kbd>Esc</kbd> cancels it.</p>
+            <p class="i18n-ko">기능 구간은 해당 기능·선택 규칙에서만 표시합니다. 시계로 편집해도 파일의 경과 초는 유지합니다. 원본 도로망을 저장하는 작업과 실험 설정을 저장하는 작업은 다릅니다.</p>
+            <p class="i18n-en">Feature sections appear for their feature/selected rule. Clock-based editing preserves elapsed seconds in files. Saving source network inputs differs from saving experiment settings.</p>
+        </section>
+        <section id="run-check">
+            <h2><span class="i18n-ko">실행 점검·대기열</span><span class="i18n-en">Run checks and queue</span></h2>
+            <ol class="steps i18n-ko"><li>설정별 기능 조합·시드·총 실행 수를 확인하고 <strong>실행 점검</strong>의 한 줄 요약과 편집 링크를 읽습니다.</li><li>잘못된 시간·없는 링크/차로·오래된 수동 매핑·필수 입력 오류는 먼저 고칩니다. RSU·OBU·메시지 경고와 차단·미점검 상태를 구분합니다.</li><li>실제 엔진 입력 상세에서 적용값·출처·차이를 확인합니다. 점검은 엔진을 실행하지 않으며 모든 입력의 실행 가능성을 보증하지 않습니다.</li><li>실행하면 설정 × 시드가 대기열에 들어갑니다. <strong>Runs</strong>에서 대기·실행·완료·실패·취소와 로그를 봅니다. 대기 취소와 실행 중단은 구분하고 확인 후 수행합니다.</li></ol>
+            <ol class="steps i18n-en"><li>Check feature combinations, seeds and total runs; read the one-line <strong>Run check</strong> summary and editor links.</li><li>Fix invalid time, missing links/lanes, stale manual mappings and required-input errors. Distinguish RSU/OBU/message warnings from blockers and unchecked inputs.</li><li>Read applied values, sources and differences in effective engine inputs. Review does not run the engine or guarantee every input is runnable.</li><li>Execution queues settings × seeds. Use <strong>Runs</strong> for queued/running/completed/failed/cancelled states and logs. Confirm actions and distinguish cancelling queued runs from stopping active ones.</li></ol>
+            <h3 id="run-failed"><span class="i18n-ko">실패·연결 끊김</span><span class="i18n-en">Failures and lost contact</span></h3>
+            <p class="i18n-ko"><strong>실패 원인 / 상세</strong>에서 단계·원인·입력 파일·로그를 확인하고 필요하면 진단 묶음을 내려받습니다. 링크·노드 ID로 지도 위치를 찾습니다. 실패·취소도 실행 번호를 쓰며 삭제 후 재사용하지 않습니다. 실행 이름은 설정명과 번호, 보조 줄은 날짜·시드·알려진 시간 범위입니다. 원시 ID는 상세에서 복사합니다.</p>
+            <p class="i18n-en"><strong>Failed — why? / Details</strong> shows stage, cause, input files and logs; download diagnostics as needed. Link/node IDs locate map objects. Failed/cancelled runs consume numbers that are never reused after deletion. Labels show setting name and number, with date/seed/known time range below. Copy raw IDs from detail.</p>
+            <p class="i18n-ko">NextSIM 빠른 실행은 경로 생성 → 시뮬레이션 → 결과 준비 순서이며 마지막 단계는 취소할 수 없습니다. 새로고침해도 서버 작업은 계속되고 같은 네트워크에서 다시 연결합니다. 연결 끊김은 서버 실행 종료가 아닙니다. <strong>다시 연결</strong>로 상태 조회를 재개하고 중복 실행하지 마세요.</p>
+            <p class="i18n-en">NextSIM quick execution proceeds through route generation, simulation and result preparation; preparation cannot be cancelled. Reloading leaves the server job running and the same network reconnects. Lost contact does not mean completion: use <strong>Reconnect</strong> rather than starting a duplicate.</p>
+        </section>
+        <section id="scenario-results">
+            <h2><span class="i18n-ko">NextScenario 결과·비교</span><span class="i18n-en">NextScenario results and comparison</span></h2>
+            <p class="i18n-ko"><strong>결과</strong>에서 완료 실행을 고릅니다. 설정 선택과 실행 선택을 구분하고 이름·시드·시각을 확인합니다. <strong>요약</strong>으로 시작하고 전체 지표·차트·이벤트·상세·지도 재생을 필요할 때 엽니다.</p>
+            <p class="i18n-en">Choose a completed run under <strong>Results</strong>. Distinguish setting selection from run selection and check name, seed and time. Start with <strong>Summary</strong>, then open all metrics, charts, events, detail and replay as needed.</p>
+            <p class="i18n-ko">설정·실행 선택, 차트 제목·도로 선택, 재생 실행 선택의 그룹 사이 간격은 창 너비에 따라 늘거나 줄어들며, 좁으면 다음 행으로 이어집니다.</p>
+            <p class="i18n-en">Spacing between groups of setting and run selectors, chart titles and road selectors, and the replay run selector expands or contracts with the window width; narrow windows wrap the groups onto the next row.</p>
+            <div class="tablewrap i18n-ko"><table><tr><th>보기</th><th>사용 방법</th></tr>
+                <tr><td>요약·전체 지표</td><td>기능별 소제목이 있는 공통 표입니다. 완료 통행·속도·통행시간·지체와 V2X·Guide·ToC 지표의 정의·분모·기록 상태를 확인합니다. 기능 꺼짐·기록 없음·관측된 0은 다릅니다.</td></tr>
+                <tr><td>차트·시간 범위</td><td>시간축은 초 / 분 / HH:MM:SS이며 범위 입력도 선택 단위를 따릅니다. 내부 경과 초와 일반 차트·시간–공간도 사이의 단위·범위는 유지합니다. 분석 제외와 분석 기간을 구분합니다.</td></tr>
+                <tr><td>시간–공간도</td><td>도로명·교차로·ID로 링크를 찾고 차로 탭을 고릅니다. 지도 링크 선택을 이어받으며 안내·통제 구간을 우선 찾을 수 있습니다. 속도 색·차로 변경 점·안내 구간 파선을 읽습니다.</td></tr>
+                <tr><td>분포</td><td>지표·관측 수를 확인합니다. 시드별 관측값 통합은 실행 평균과 다릅니다. 관측이 하나면 값·1건만 표시하고 분포는 생략합니다.</td></tr>
+                <tr><td>이벤트</td><td>기능·조건·송신·수신·동작 단계의 건수를 읽고 숫자 링크로 실제 로그를 엽니다. 참고 이벤트는 선택적으로 펼칩니다.</td></tr>
+                <tr><td>도로별 차이·도로 지표</td><td>기준·비교 실행·지표를 고르면 도로 색을 바로 표시합니다. 짧은 실행명에 마우스를 올리면 전체 설정명·시드를 확인합니다. 색 막대는 비교 − 기준이며, 링크를 선택할 때만 해당 값이 나타납니다. 대시보드·재생은 창 제목줄의 아이콘으로 엽니다. 한 설정이면 단일 실행의 도로 지표를 표시합니다.</td></tr>
+            </table></div>
+            <div class="tablewrap i18n-en"><table><tr><th>View</th><th>Use</th></tr>
+                <tr><td>Summary / all metrics</td><td>One table groups metrics by feature. Read completed trips, speed, travel time, delay and V2X/Guide/ToC metrics with definitions, denominators and recording state. Feature off, no record and observed zero differ.</td></tr>
+                <tr><td>Charts / time range</td><td>Choose seconds, minutes or HH:MM:SS; range inputs follow the unit. Elapsed seconds remain internal, and units/ranges persist between ordinary and time–space charts. Distinguish analysis exclusion from analysis period.</td></tr>
+                <tr><td>Time–space</td><td>Find roads by name, junction or ID; choose a lane tab. The map link selection carries over and recorded guidance/closure sections help locate roads. Read speed colours, lane-change dots and dashed guidance sections.</td></tr>
+                <tr><td>Distribution</td><td>Check metric and count. Pooled observations across seeds differ from run means. One observation shows its value/count without a distribution plot.</td></tr>
+                <tr><td>Events</td><td>Read feature, condition, transmission, reception and action counts. Numeric links open filtered logs; expand reference events as needed.</td></tr>
+                <tr><td>Road difference / road metrics</td><td>Choose reference, comparison run and metric to colour roads immediately. Hover short run names for full setting names and seeds. The colour key shows comparison minus reference; link values appear only after selection. Header icons open Dashboard and Playback. One selected setting shows single-run road metrics.</td></tr>
+            </table></div>
+            <p class="i18n-ko">재생 창은 실행 선택·기능 탭·레이어 스위치만 표시합니다. Guide·ToC·V2X 범례는 제목과 색·상태·차량 수로 읽고, 상태를 눌러 차량 목록을 엽니다.</p>
+            <p class="i18n-en">Playback keeps run selection, feature tabs and layer switches together. Guide, ToC and V2X keys show only their title and colour/state/count rows; select a state to list its vehicles.</p>
+            <h3><span class="i18n-ko">설정별 비교와 시드 집계</span><span class="i18n-en">Setting comparison and seed aggregation</span></h3>
+            <p class="i18n-ko">설정 두 개 이상과 기준 설정을 고릅니다. 비교 축은 <strong>설정</strong>이며 반복 시드는 해당 설정 안에서만 집계합니다. 서로 다른 설정을 같은 시드라는 이유로 합치지 않습니다. 기준은 첫 열, 차이는 작은 보조 값입니다. 요약의 <strong>공통 시드 평균</strong>, 상세의 <strong>전체 평균</strong>, 공통 시드의 짝 차이를 구분합니다. 안내·툴팁에서 시드 쌍·빠진 시드·표본·신뢰구간을 확인합니다. 확인용 실행으로 명시한 설정만 효과 추정에서 제외하며 이름만 보고 제외하지 않습니다.</p>
+            <p class="i18n-en">Select at least two settings and a reference. The axis is <strong>setting</strong>; seeds aggregate only within their setting, never across different settings because seeds match. The reference is first, with small secondary differences. Distinguish Summary's <strong>Common-seed means</strong>, detailed <strong>Overall mean</strong> and shared-seed paired differences. Notes/tooltips show pairs, missing seeds, samples and confidence intervals. Only explicitly marked check-run settings are excluded from effect estimates, not particular names.</p>
+            <h3><span class="i18n-ko">표 조작·내보내기·상세</span><span class="i18n-en">Tables, exports and detail</span></h3>
+            <div class="tablewrap i18n-ko"><table><tr><th>조작</th><th>방법</th></tr><tr><td>정렬·필터</td><td>열 머리글로 정렬하고 검색 필터로 지표·구간·실행을 찾습니다. 그룹 제목은 유지합니다.</td></tr><tr><td>숨김·순서</td><td><strong>표시 열</strong>에서 열을 고르고 머리글을 끌어 순서를 바꿉니다.</td></tr><tr><td>행열 전환</td><td>전치 후 열 도구는 현재 지표 축을 따릅니다. 전치 전후 상태는 따로 유지하며 넓은 표는 표 안에서 가로 스크롤합니다.</td></tr><tr><td>내보내기</td><td>지표 CSV·비교 CSV·실험 기록·진단 다운로드를 목적에 맞게 고릅니다. 화면 공통 시드 요약과 비교 CSV의 전체 평균 정의를 구분합니다.</td></tr><tr><td>실행 상세</td><td>시나리오·범위·시드·기능·입력 차이를 먼저 봅니다. 엔진·기술 식별 정보·원문은 필요할 때 펼치거나 복사·다운로드합니다. 현재 초안이 아닌 실행 때의 기록입니다.</td></tr></table></div>
+            <div class="tablewrap i18n-en"><table><tr><th>Action</th><th>Method</th></tr><tr><td>Sort / filter</td><td>Use column headers and search filters for metrics, sections or runs. Group headings remain.</td></tr><tr><td>Hide / reorder</td><td>Choose <strong>Columns</strong>; drag headers to reorder.</td></tr><tr><td>Transpose</td><td>Column tools follow the current metric axis. Normal/transposed states persist separately. Scroll wide tables internally.</td></tr><tr><td>Export</td><td>Choose metric CSV, comparison CSV, experiment records or diagnostics. Distinguish the common-seed screen summary from overall means in comparison CSV.</td></tr><tr><td>Run detail</td><td>Read scenario, range, seed, features and input differences first. Expand/copy/download engine information, technical identity and original records as needed. These are recorded run facts, not today's draft.</td></tr></table></div>
+            <h3><span class="i18n-ko">지도 재생·이벤트 로그</span><span class="i18n-en">Map replay and event log</span></h3>
+            <p class="i18n-ko"><strong>교통 / V2X / Guide / ToC</strong> 보기 중 하나를 고릅니다. 교통은 중립색·속도, V2X는 장착 여부, Guide는 안내 상태, ToC는 자동화 모드입니다. 레이어·분류·시간 따라가기는 스위치이며 경로는 <strong>경로</strong>를 켜야 표시됩니다. NextScenario는 신호 현시를 기록하지 않아 신호 재생을 제공하지 않습니다.</p>
+            <p class="i18n-en">Choose one <strong>Traffic / V2X / Guide / ToC</strong> view. Traffic shows neutral/speed colours, V2X equipment, Guide advice state and ToC automation mode. Layers, categories and time-follow use switches; enable <strong>Route</strong> to show paths. NextScenario does not record/replay signal phases.</p>
+            <p class="i18n-ko">로그를 펼쳐 <strong>전체 이벤트 / 지금까지 / 선택 차량</strong>과 분류로 거릅니다. 차량 창은 <strong>현재 / 이벤트</strong>와 과거·현재·미래 기록을 구분합니다. 직접 스크롤하면 시간 따라가기가 멈추고 <strong>현재로</strong>로 돌아갑니다. 시각은 시나리오 시각, 정확한 경과 초는 툴팁, 소요 시간은 s입니다. 화면의 차로 전환 1 → 2는 저장 ID 0 → 1입니다.</p>
+            <p class="i18n-en">Expand logs and filter by <strong>All events / Up to now / Selected vehicle</strong> and categories. The vehicle panel separates <strong>Now / Events</strong> and past/current/future facts. Manual scrolling suspends time-follow; <strong>Back to now</strong> restores it. Times use scenario clock, exact elapsed seconds appear in tooltips, and durations remain s. Displayed lane change 1 → 2 is stored as 0 → 1.</p>
+        </section>
+        <section id="native-results">
+            <h2><span class="i18n-ko">NextSIM 일반 실행·결과 이력</span><span class="i18n-en">NextSIM native execution and history</span></h2>
+            <p class="i18n-ko"><strong>실험 → 빠른 실행</strong>에서 원본 시나리오·시간·경로 생성·실행 중 재생을 확인합니다. 웹은 미리 빌드된 엔진을 씁니다. 일반 결과는 <strong>결과 → NextSIM 결과 이력</strong>의 <strong>이력 / 비교</strong> 탭에서 열며 실행 준비·입력 점검·진행 로그와 분리되어 있습니다.</p>
+            <p class="i18n-en">Under <strong>Experiment → Quick run</strong>, check source scenario, time, route generation and Play while running. The web uses a pre-built engine. Open ordinary results in <strong>Results → NextSIM result history</strong>, with <strong>Result history / Compare</strong> tabs separate from launch setup, input checks and logs.</p>
+            <ol class="i18n-ko"><li>이력에서 실행을 고르고 고정 조작줄의 <strong>결과 불러오기</strong>로 재생합니다. 실패·중단은 사유를 확인하며 완료 결과처럼 불러오기·보관·비교할 수 없습니다.</li><li>선택 실행의 네트워크·시나리오·범위·시드·입력 차이를 확인합니다. 번호는 삭제·정리 후에도 재사용하지 않습니다.</li><li>비교 탭에서 완료 실행들을 체크하고 기준을 고릅니다. 값·차이·변화율·단위·분모를 읽습니다. 이력·비교·요약도 정렬·필터·숨김·재배치·전치를 지원합니다.</li><li>이력 문서를 열면 지도 재생·배속·슬라이더는 숨고 닫으면 복원됩니다. 열기만으로 재생 상태·저장 결과를 바꾸지 않습니다.</li></ol>
+            <ol class="i18n-en"><li>Select a run in History and use <strong>Load result</strong> in its fixed footer. Failed/cancelled runs show reasons and cannot be loaded, kept or compared as completed results.</li><li>Check network, scenario, range, seed and input differences. Numbers are never reused after deletion/pruning.</li><li>In Compare, check completed runs and choose a reference. Read value, difference, percentage change, unit and denominator. History/comparison/summary support sort, filter, hide, reorder and transpose.</li><li>The document hides map playback, speed and slider controls while open; closing restores them without changing playback state or saved results.</li></ol>
+            <p class="i18n-ko"><strong>Select DB file</strong>은 <code>.db / .sqlite / .sqlite3</code>를 최대 512 MB까지 전체 읽은 뒤 재생합니다. 서버 실행의 구간별 스트리밍과 다릅니다. 실행 중 재생은 확정 데이터까지만 진행하며 새 기록을 기다립니다. 완료하면 같은 시점에서 최종 결과로 이어집니다.</p>
+            <p class="i18n-en"><strong>Select DB file</strong> reads an entire <code>.db / .sqlite / .sqlite3</code> file up to 512 MB before replay, unlike server streaming. Mid-run playback uses confirmed data and waits for more; completion loads the final result at the same time.</p>
+            <p class="i18n-ko">빠른 실행의 차량·승객 경로 생성은 입력을 바꿨을 때 확인합니다. 정류장·보행로보다 오래된 승객 경로는 다시 생성될 수 있습니다. 차량 수요 없음 안내에서는 문제 행렬과 수정 링크를 확인하고, 대중교통만 실행하려는 경우에만 <strong>Run without vehicles</strong>를 선택합니다. V2X 점검은 없는 링크를 차단하고 RSU·OBU·메시지·통신 범위 문제를 경고합니다. 중단 시 부분 출력은 버리고 마지막 완료 결과는 유지합니다.</p>
+            <p class="i18n-en">Review vehicle/passenger route generation after input edits. Passenger routes older than stations/walkways may be rebuilt. A no-demand notice identifies matrices and editor links; choose <strong>Run without vehicles</strong> only for intended transit-only runs. V2X checks block missing-link references and warn about RSUs, OBUs, messages and coverage. Stopping discards partial output while keeping the last completed result.</p>
+        </section>
         <section id="switch-to-edit">
-            <h2><span class="i18n-ko">Edit 모드로 전환</span><span class="i18n-en">Switching to Edit mode</span></h2>
-            <p class="i18n-ko">상단바의 <strong>Edit</strong>을 누르면 같은 네트워크가 Edit 모드로 열립니다. 두 모드는 동시에 켜지지
-                않으므로, 실행 중이거나 결과가 지도에 있으면 먼저 <strong>Switch to Edit mode?</strong> 경고 창이 뜹니다.
-                둘 다 없으면 바로 넘어갑니다.</p>
-            <p class="i18n-en"><strong>Edit</strong> in the top bar opens the same network in Edit mode. Because the two
-                modes are never on together, a <strong>Switch to Edit mode?</strong> warning comes first when a run is in
-                progress or a result is on the map; otherwise it switches straight away.</p>
-            <ul class="i18n-ko">
-                <li><strong>시뮬레이션 실행 중</strong>: 전환하면 실행이 취소되고 지도의 진행 표시가 지워진다고 알립니다.
-                    마지막으로 완료된 결과는 그대로 남습니다. 버튼 이름은 <strong>Stop run and switch</strong>입니다.</li>
-                <li><strong>결과가 열려 있음</strong>(실행 중에 재생하고 있을 때 포함): 지도의 결과를 내리고 네트워크만 보여 준다고
-                    알립니다. 버튼 이름은 <strong>Clear result and switch</strong>입니다.</li>
-                <li>오른쪽 위 <strong>X</strong> 또는 <kbd>Esc</kbd>: 창을 닫고 Run 모드에 남습니다.</li>
-                <li>실행이 이미 끝나 결과를 저장하는 중(<strong>Preparing result</strong> 단계)이면 전환하지 않고, 잠시 뒤 다시 전환하라는
-                    알림을 띄웁니다.</li>
-            </ul>
-            <ul class="i18n-en">
-                <li><strong>A simulation is running</strong> — the warning says the run will be cancelled and the progress
-                    on the map cleared. The last completed result is kept. Button: <strong>Stop run and switch</strong>.</li>
-                <li><strong>A result is loaded</strong> (including playback during a run) — the warning says the result on the
-                    map will be cleared so only the network is shown. Button: <strong>Clear result and switch</strong>.</li>
-                <li><strong>X</strong> (top right) or <kbd>Esc</kbd> — close the warning and stay in Run mode.</li>
-                <li>If the run has already finished and its result is being saved (the <strong>Preparing result</strong> step),
-                    the switch does not happen yet; a message asks you to switch again in a moment.</li>
-            </ul>
-            <div class="tip i18n-ko"><strong>결과 파일은 지워지지 않습니다.</strong> 결과는 화면에서만 내려갑니다. Run 모드로
-                돌아와 <strong>Simulation › Load last result</strong>로 다시 열 수 있습니다.</div>
-            <div class="tip i18n-en"><strong>Result files are kept.</strong> The result is only removed from the screen;
-                back in Run mode, <strong>Simulation › Load last result</strong> opens it again.</div>
-            <p class="i18n-ko">모드를 바꿀 때마다 현재 네트워크 폴더를 서버에서 다시 읽으며, 지도 위치(화면)는 그대로 유지됩니다.
-                Edit 모드에서 돌아올 때 저장하지 않은 변경이 있으면 버릴지 저장할지 묻습니다. 자세한 내용은
-                <a class="doc-cross" href="editor-guide.html#switch-to-run"
-                data-local="editor-guide.html#switch-to-run"
-               >Edit 모드 가이드</a>를 참고하세요.</p>
-            <p class="i18n-en">Every mode switch reloads the current network folder from the server, and the map position
-                is kept. Coming back from Edit mode with unsaved changes asks whether to discard or save them — see the
-                <a class="doc-cross" href="editor-guide.html#switch-to-run"
-                data-local="editor-guide.html#switch-to-run"
-               >Edit mode guide</a>.</p>
-
-            <h3><span class="i18n-ko">편집한 뒤 돌아왔을 때</span><span class="i18n-en">Coming back after editing</span></h3>
-            <p class="i18n-ko">Edit 모드에서 편집을 저장하고 돌아오면
-                <em>Your edits are saved. Run the simulation again to see their effect.</em> 알림이 뜹니다.
-                실행할 때마다 결과에 <span class="mono">network.xml</span>의 sha256이 기록되므로, 현재 네트워크와
-                <span class="mono">network.xml</span>이 다른 결과를 열면(<strong>Load last result</strong> 또는 DB 파일)
-                <strong>Result does not match the loaded network</strong> 창이 결과를 만든 뒤 네트워크가 편집되었다고 알려 줍니다.
-                <strong>Load anyway</strong>를 누르면 그래도 결과를 열고, <strong>Cancel</strong>을 누르면 재생하지 않습니다.
-                바뀐 네트워크의 결과를 보려면 다시 실행하세요.</p>
-            <p class="i18n-en">Coming back from Edit mode with saved edits shows
-                <em>Your edits are saved. Run the simulation again to see their effect.</em> Each run records the sha256 of
-                <span class="mono">network.xml</span> in its result, so opening a result whose
-                <span class="mono">network.xml</span> differs from the current one (<strong>Load last result</strong> or a
-                DB file) brings up the <strong>Result does not match the loaded network</strong> dialog, explaining that
-                the network was edited after the result was produced. <strong>Load anyway</strong> opens it regardless;
-                <strong>Cancel</strong> blocks playback. Run again to see a result for the edited network.</p>
+            <h2><span class="i18n-ko">입력 수정과 기록된 결과</span><span class="i18n-en">Input edits and recorded results</span></h2>
+            <p class="i18n-ko">원본은 <strong>도로망 / 수요 / 시나리오</strong>에서 수정·저장합니다. 저장해도 완료 결과나 실험 스냅샷은 자동 갱신되지 않습니다. 새 조건의 효과는 실험 입력을 확인해 새 실행으로 측정합니다. 결과의 네트워크·시나리오·입력 해시를 확인하고 불일치 경고를 읽으세요. <strong>Load anyway</strong>는 불일치를 없애지 않습니다. 다음 실행 시나리오 선택도 현재 결과의 신호·이벤트 기준을 바꾸지 않습니다.</p>
+            <p class="i18n-en">Edit/save source inputs under <strong>Network / Demand / Scenario</strong>. This does not refresh completed results or experiment snapshots. Review experiment inputs and create a new run to measure changed conditions. Check recorded network, scenario and fingerprints; read mismatch warnings. <strong>Load anyway</strong> does not remove a mismatch. Choosing the next run's scenario does not change the current result's signal/event context.</p>
         </section>
-
-        <!-- ================================================== 재생 -->
         <section id="playback">
             <h2><span class="ws-badge" style="--ws: var(--hue-play)">Playback</span> <span class="i18n-ko">재생 컨트롤</span><span class="i18n-en">Playback controls</span></h2>
             <div class="tablewrap i18n-ko"><table>
@@ -916,9 +686,8 @@
                         배속은 브라우저에 저장되어 결과를 다시 열어도 유지됩니다.</td></tr>
                 <tr><td><strong>Timestep 슬라이더</strong></td>
                     <td>드래그해 원하는 시점으로 즉시 이동합니다(스크럽). 재생 중에 끌면 놓은 자리에서 재생이 이어집니다.
-                        오른쪽에 표시되는 앞 숫자는 <strong>시나리오 시작 이후 경과한 초</strong>입니다.
-                        결과를 열면 그 옆에 시나리오 시각(시작 시각 + 경과 시간)이 회색으로 함께 표시됩니다
-                        (<span class="mono">123.4s 08:02:03</span>).</td></tr>
+                        시각은 <strong>시나리오 시각 HH:MM:SS</strong>이며 정확한 경과 초는 툴팁에서 확인합니다. 자정을 지나면 24시 이상으로 이어집니다.</td></tr>
+                <tr><td><strong>시각으로 이동</strong> / <kbd>G</kbd></td><td>시계 숫자를 누르거나 G를 누른 뒤 시나리오 시각 <span class="mono">HH:MM(:SS)</span> 또는 경과 초(<span class="mono">900</span>, <span class="mono">900s</span>)를 입력합니다. Enter로 기록된 가장 가까운 시점으로 이동하고 Esc로 취소합니다. 잘못된 값은 입력칸 아래 유효 범위와 함께 표시됩니다. 슬라이더 양끝은 재생 가능 구간이며, 결과를 불러오기 전에는 재생 컨트롤이 비활성화됩니다.</td></tr>
                 <tr><td><kbd>Space</kbd></td><td>재생 / 일시정지</td></tr>
                 <tr><td><kbd>,</kbd> / <kbd>.</kbd></td><td>1초 뒤로 / 앞으로 (2D·3D 같음)</td></tr>
                 <tr><td><kbd>Shift</kbd>+<kbd>,</kbd> / <kbd>.</kbd></td><td>10초 뒤로 / 앞으로</td></tr>
@@ -931,60 +700,68 @@
                 <tr><td><strong>Speed</strong></td><td>Playback rate, 0.5× to 32×. <strong>1.0× is real time</strong> (one simulated second per second).
                         The choice persists in the browser across result loads.</td></tr>
                 <tr><td><strong>Timestep slider</strong></td>
-                    <td>Drag to scrub to any point in time; if it was playing, playback carries on from where you let go. The readout on the right is
-                        <strong>elapsed seconds since the scenario start</strong>; once a result is loaded it is followed
-                        by the scenario clock (start time plus elapsed) in grey
-                        (<span class="mono">123.4s 08:02:03</span>).</td></tr>
+                    <td>Drag to scrub; playback resumes from the released position if it was playing. The readout uses <strong>scenario clock HH:MM:SS</strong>, with exact elapsed seconds in its tooltip. Times continue beyond 24:00 across midnight.</td></tr>
+                <tr><td><strong>Go to time</strong> / <kbd>G</kbd></td><td>Click the clock readout or press G, then enter scenario time <span class="mono">HH:MM(:SS)</span> or elapsed seconds (<span class="mono">900</span>, <span class="mono">900s</span>). Enter seeks to the nearest recorded timestep; Esc cancels. Invalid values show an inline error with the valid range. Slider ends show the replay window. Playback controls are disabled until a result is loaded.</td></tr>
                 <tr><td><kbd>Space</kbd></td><td>Play / pause</td></tr>
                 <tr><td><kbd>,</kbd> / <kbd>.</kbd></td><td>Step 1 s back / forward (same in 2D and 3D)</td></tr>
                 <tr><td><kbd>Shift</kbd>+<kbd>,</kbd> / <kbd>.</kbd></td><td>Step 10 s back / forward</td></tr>
                 <tr><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td>Move the map while held (<kbd>Shift</kbd> is faster; in 3D they move the camera). Stops following a vehicle</td></tr>
             </table></div>
-            <p class="i18n-ko">재생 중에는 차량이 이동하고, 신호등이 교차로 정지선 위 색 박스(적/황/녹)로 표시되며,
-                진행 중인 이벤트 구간이 링크 위에 패턴으로 나타납니다. 재생 중에도 차량을 클릭해 정보를 볼 수 있습니다.
-                재생 단축키는 결과가 열려 있을 때만, 방향키 지도 이동은 결과 없이도 동작합니다. 입력칸(시간 슬라이더 포함)에 커서가 있거나
-                대화 창·BIMS 대시보드·검지기 패널 안에서는 동작하지 않습니다.
-                지도 오른쪽 아래 <strong>Shortcut</strong>에 같은 목록이 있습니다. 많이 축소하면 차량 대신 히트맵이 표시됩니다. 자세한 내용은
-                <a href="#faq">FAQ</a>를 참고하세요.</p>
-            <p class="i18n-en">During playback vehicles move, signals appear as red/yellow/green boxes above each
-                intersection stop line, and any event active at that moment is drawn as a hatched band on its link.
-                You can click vehicles while it plays. The playback keys need a result; the arrow keys move the map
-                without one. None of them work while an input (the time slider included) has focus, or inside a dialog,
-                the BIMS dashboard or the detector panel. The same list is under
-                <strong>Shortcut</strong> at the bottom right of the map. When zoomed far out, vehicles give way to the
-                heatmap — see the <a href="#faq">FAQ</a>.</p>
+            <ul class="i18n-ko">
+                <li>재생 중에는 차량이 이동하고, 신호등이 교차로 정지선 위 색 박스(적/황/녹)로 표시되며, 진행 중인 이벤트 구간이 링크 위에 패턴으로 나타납니다.</li>
+                <li>재생 중에도 차량을 클릭해 정보를 볼 수 있습니다.</li>
+                <li>재생 단축키는 결과가 열려 있을 때만, 방향키 지도 이동은 결과 없이도 동작합니다.</li>
+                <li>입력칸(시간 슬라이더 포함)에 커서가 있거나 대화 창·BIMS 대시보드·검지기 패널 안에서는 동작하지 않습니다.</li>
+                <li>지도 오른쪽 아래 <strong>Shortcut</strong>에 같은 목록이 있습니다.</li>
+                <li>많이 축소하면 차량 대신 색상 지도이 표시됩니다. 자세한 내용은 <a href="#faq">FAQ</a>를 참고하세요.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li>During playback vehicles move, signals appear as red/yellow/green boxes above each intersection stop line, and any event active at that moment is drawn as a hatched band on its link.</li>
+                <li>You can click vehicles while it plays.</li>
+                <li>The playback keys need a result; the arrow keys move the map without one.</li>
+                <li>None of them work while an input (the time slider included) has focus, or inside a dialog, the BIMS dashboard or the detector panel.</li>
+                <li>The same list is under <strong>Shortcut</strong> at the bottom right of the map.</li>
+                <li>When zoomed far out, vehicles give way to the heatmap — see the <a href="#faq">FAQ</a>.</li>
+            </ul>
         </section>
 
         <!-- ================================================== 표시 -->
         <section id="display">
             <h2><span class="ws-badge" style="--ws: var(--hue-display)">Display</span> <span class="i18n-ko">표시 옵션</span><span class="i18n-en">Display options</span></h2>
-            <p class="i18n-ko">상단바 <strong>Setup → Display</strong>(또는 <kbd>D</kbd>)를 누르면 지도 오른쪽에 세로로 Display 창이 열립니다.
-                지도를 눌러도 닫히지 않으며, 같은 버튼이나 <kbd>D</kbd>, <kbd>Esc</kbd>를 누르면 닫힙니다. 머리의 <strong>－</strong>는 창을 접습니다.
-                창 맨 위에는 <strong>2D map | 3D view</strong>(<kbd>2</kbd> · <kbd>3</kbd> 키)가 있고, 3D에서는 그 아래에 <strong>Look</strong>이 나옵니다.
-                나머지 옵션은 <strong>Vehicles</strong> · <strong>Scene</strong>(3D에서만) · <strong>Overlays</strong> · <strong>Map</strong> 탭에 있으며, 줄마다 짧은 설명이 붙어 있습니다.</p>
-            <p class="i18n-en"><strong>Setup → Display</strong> in the top bar (or <kbd>D</kbd>) opens the Display panel down
-                the right of the map. Clicking the map leaves it open; the same button, <kbd>D</kbd> or <kbd>Esc</kbd> closes it, and <strong>−</strong> in its head folds it.
-                The top holds <strong>2D map | 3D view</strong> (<kbd>2</kbd> / <kbd>3</kbd> keys); in 3D, <strong>Look</strong> appears below it.
-                The other options sit in the <strong>Vehicles</strong> · <strong>Scene</strong> (3D only) · <strong>Overlays</strong> · <strong>Map</strong> tabs, each row with a short description.</p>
+            <ul class="i18n-ko">
+                <li>상단바 <strong>Setup → Display</strong>(또는 <kbd>D</kbd>)를 누르면 지도 오른쪽에 세로로 Display 창이 열립니다.</li>
+                <li>지도를 눌러도 닫히지 않으며, 같은 버튼이나 <kbd>D</kbd>, <kbd>Esc</kbd>를 누르면 닫힙니다.</li>
+                <li>머리의 <strong>－</strong>는 창을 접습니다.</li>
+                <li>창 맨 위의 <strong>2D | 3D</strong>(<kbd>2</kbd> · <kbd>3</kbd>)로 화면을 바꿉니다. 아래의 <strong>Look</strong>은 두 화면에서 함께 씁니다.</li>
+                <li>나머지 옵션은 <strong>Vehicles</strong> · <strong>Scene</strong>(3D 전용) · <strong>Overlays</strong> · <strong>Map</strong> 탭에 있습니다. 항목에 마우스를 올리면 설명이 나옵니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li><strong>Setup → Display</strong> in the top bar (or <kbd>D</kbd>) opens the Display panel down the right of the map.</li>
+                <li>Clicking the map leaves it open; the same button, <kbd>D</kbd> or <kbd>Esc</kbd> closes it, and <strong>−</strong> in its head folds it.</li>
+                <li><strong>2D | 3D</strong> at the top switches views (<kbd>2</kbd> / <kbd>3</kbd> keys); the <strong>Look</strong> presets below it work in both views.</li>
+                <li>Other options are in <strong>Vehicles</strong> · <strong>Scene</strong> (3D only) · <strong>Overlays</strong> · <strong>Map</strong>. Hover an option for its description.</li>
+            </ul>
             <div class="tablewrap i18n-ko"><table>
                 <tr><th>자리</th><th>옵션</th><th>내용</th></tr>
                 <tr><td><strong>맨 위</strong></td>
-                    <td><strong>2D map | 3D view</strong></td><td>2D 지도와 <a href="#view-3d">3D 보기</a>를 오갑니다(<kbd>2</kbd> · <kbd>3</kbd> 키).</td></tr>
-                <tr><td><strong>Look</strong> (3D)</td>
-                    <td><strong>Analysis</strong> · <strong>Realistic</strong> · Custom</td>
-                    <td>여러 줄을 한 번에 바꿉니다. <strong>Analysis</strong>는 처음 기본값(혼잡 색, 신호 커넥션, 커넥션 선, 신호 박스를 켜고 차종 색)이고,
-                        <strong>Realistic</strong>은 <strong>Real vehicle color</strong>, <strong>Detailed buildings</strong>, <strong>Sun by time of day</strong>, <strong>Sun shadow</strong>를 켜고 혼잡 색·신호 커넥션·커넥션 선·신호 박스를 끕니다.
-                        줄을 따로 바꾸면 Custom으로 표시됩니다.</td></tr>
+                    <td><strong>2D | 3D</strong></td><td>2D 화면과 <a href="#view-3d">3D 화면</a>을 오갑니다(<kbd>2</kbd> · <kbd>3</kbd> 키).</td></tr>
+                <tr><td><strong>Look</strong></td>
+                    <td><strong>Traffic</strong> · <strong>Signals</strong> · <strong>Transit</strong> · <strong>Network only</strong> · Custom</td>
+                    <td>Traffic은 차종 색과 혼잡 색, Signals는 신호 커넥션·신호 박스·연결선(혼잡 색 끔), Transit은 대중교통 색과 철도 노선·역·열차 및 버스정류장 대기 승객을 켭니다.
+                        Network only는 micro/meso 차량과 위 분석 표시를 끕니다. 네트워크의 도로·정류장 같은 기본 시설은 남습니다.
+                        3D에서는 기존 Analysis·Realistic도 고를 수 있습니다. 표시만 바꾸며 입력·결과 데이터는 바꾸지 않습니다.
+                        선택은 브라우저에 기억하고, 항목을 수동으로 바꾸면 Custom이 됩니다. Tab으로 묶음에 들어간 뒤 방향키 또는 Home/End로 고릅니다.
+                        지도 범례의 Display 버튼은 해당 탭과 설정 행을 열고 키보드 초점을 옮깁니다.</td></tr>
                 <tr><td rowspan="5"><strong>Vehicles</strong></td>
                     <td><strong>Micro / Meso vehicle</strong></td>
                     <td>micro/meso 구간 차량 표시를 각각 켜고 끕니다. 이름 옆 색 견본은 <em>라벨 장식</em>이며,
                         지도 위 차량 색은 아래 <strong>Color by</strong> 설정만 따릅니다.</td></tr>
                 <tr><td><strong>Color by</strong></td>
                     <td>차량 색을 정하는 기준(<span class="mono">Vehicle type</span> · <span class="mono">Transit focus</span> · <span class="mono">Autonomous focus</span> · <span class="mono">Powertrain</span>)입니다.
-                        차량 데이터가 로드되어 있으면 지도 오른쪽 아래에 범례가 함께 표시됩니다. <span class="mono">Vehicle type</span>에서는 노선에 버스 유형(Edit 모드 PT 탭에서 지정)이 있는 버스가 그 유형 색으로 그려지고, 범례에도 버스 유형이 나옵니다.</td></tr>
+                        차량 데이터가 로드되면 지도 범례가 표시됩니다. 노선의 버스 유형(도로망 → 대중교통에서 지정)이 있으면 해당 유형 색과 범례를 사용합니다.</td></tr>
                 <tr><td><strong>Follow highlight</strong></td><td>따라가는 차량을 표시하는 방법입니다(2D·3D 공통).</td></tr>
                 <tr><td><strong>Real vehicle color</strong> (3D)</td><td>Color by 대신 일상적인 차 색으로 칠합니다.</td></tr>
-                <tr><td><strong>Detailed vehicle</strong> · <strong>Bus livery</strong> (3D)</td><td>가까이서 자세한 차량 모델(재생이 느리면 끕니다)과 버스 도색 무늬입니다.</td></tr>
+                <tr><td><strong>Detailed vehicle</strong> · <strong>버스 색 무늬</strong> (3D)</td><td>가까이서 자세한 차량 모델(재생이 느리면 끕니다)과 버스 색 무늬 (두 가지 색 · 줄무늬 · 한 가지 색)입니다.</td></tr>
                 <tr><td><strong>Scene</strong> (3D)</td>
                     <td colspan="2"><strong>Background</strong>(None · Ground and trees · Natural colors, <kbd>E</kbd>), <strong>Detailed buildings</strong>(건물 창·벽 색·1층 상점, 건물이 있을 때),
                         <strong>Street tree</strong>와 <strong>Trees in view</strong>(보도가 있는 네트워크), <strong>Sidewalk paving</strong>, <strong>Walking passenger</strong>(정류장·역 사이를 걷는 승객),
@@ -992,50 +769,51 @@
                         <strong>Sun shadow</strong>(보는 곳 둘레의 건물·나무·차량 그림자, GPU를 더 씁니다), <strong>Power saver (30 fps)</strong>.
                         가로등·보행 신호등과 차량 브레이크등·방향지시등은 늘 보입니다. 보행 신호는 건너는 도로의 차량 신호로 정하고(엔진에 보행 현시가 없습니다),
                         브레이크등은 멈추거나 감속할 때, 방향지시등은 차로를 바꾸거나 회전하는 동안 켜집니다.</td></tr>
-                <tr><td rowspan="8"><strong>Overlays</strong></td>
-                    <td><strong>Link heatmap</strong></td>
+                <tr><td rowspan="9"><strong>Overlays</strong></td>
+                    <td><strong>Congestion colors</strong></td>
                     <td>재생 시점의 밀도(속도 정보가 있으면 속도도 함께)를 기준으로 링크를 혼잡도 색으로 칠합니다(기본 켜짐). 데이터가 있는 링크만 칠해지며,
                         CI 범례가 함께 나타납니다.</td></tr>
-                <tr><td><strong>Heatmap basis</strong></td><td>Link heatmap 이 칠하는 값을 고릅니다. <strong>Congestion index</strong>(기본),
+                <tr><td><strong>Heatmap basis</strong></td><td>Congestion colors 가 칠하는 값을 고릅니다. <strong>Congestion index</strong>(기본),
                         <strong>TTI</strong>(재생 시각이 든 5분 칸의 자유속도 ÷ 속도, 일반 차량 기준), 실측 비교 자료가 있으면
                         <strong>vs observed</strong>(시뮬레이션 속도가 ITS 평소 속도보다 느리면 빨강, 빠르면 파랑, 자료가 없으면 회색)입니다.
                         웹에서 실행한 결과에서만 TTI·vs observed 가 칠해집니다.</td></tr>
                 <tr><td><strong>Meso link state</strong></td><td>meso 구간 링크를 혼잡지수(CI)에 따라 색칠합니다. 같은 CI 범례를 씁니다.</td></tr>
+                <tr><td><strong>Micro area</strong></td><td>현재 재생 시각에 micro 모드로 실행되는 링크를 엷게 표시합니다. 동적 모드 전환과 mode.xml 시간대를 따릅니다.</td></tr>
                 <tr><td><strong>Signal connection</strong></td><td>교차로 커넥션을 현재 신호 상태에 따라 칠합니다. 녹색은 진행, 주황색은 황색 신호이며, 적색 신호인 커넥션은 평소 모양 그대로입니다(기본 켜짐).</td></tr>
                 <tr><td><strong>Connection line</strong> · <strong>Stop-line signal box</strong> (3D)</td>
-                    <td>3D 교차로 안의 커넥션 회색 점선과 정지선 노면의 신호 박스를 켜고 끕니다(기본 켜짐). 3D 신호등에도 신호 상태가 보이므로 끄고 봐도 됩니다. 2D 지도는 그대로입니다.</td></tr>
+                    <td>3D 교차로 안의 커넥션 회색 점선과 정지선 노면의 신호 박스를 켜고 끕니다(기본 켜짐). 3D 신호등에도 신호 상태가 보이므로 끄고 봐도 됩니다. 2D 화면은 그대로입니다.</td></tr>
                 <tr><td><strong>Bus stop pax</strong></td>
-                    <td>정류장마다 대기 승객 수 알약을 표시합니다(기본 켜짐). 원의 색은 인원 수준(10명 미만·10–24명·25명 이상)입니다. 축소해도 같은 크기로 남고,
-                        알약끼리 겹치면 대기 인원이 많은 쪽만 보입니다. 지하철역의 대기 인원은 <strong>Rail network</strong>가 켜져 있을 때 역 배지 옆에 나옵니다.</td></tr>
+                    <td>정류장마다 대기 승객 수를 표시합니다(기본 켜짐). 원의 색은 인원 수준(10명 미만·10–24명·25명 이상)입니다. 겹치면 대기 인원이 많은 쪽만 보입니다. 지하철역의 대기 인원은 <strong>Rail network</strong>가 켜져 있을 때 역 표시 옆에 나옵니다.</td></tr>
                 <tr><td><strong>Event</strong></td><td>진행 중인 이벤트 구간을 오버레이로 표시합니다(기본 켜짐).</td></tr>
                 <tr><td><strong>Rail network</strong></td>
                     <td>철도 노선·역·출구와 <strong>시간표대로 운행하는 열차</strong>를 보여 줍니다(기본은 꺼짐). 켜면 도로망이 살짝 흐려져 철도가 앞에 보입니다.
                         열차는 <span class="mono">railPTline.xml</span>의 출발 시각과 역별 <span class="mono">timeOffset</span>으로 엔진과 같은 규칙(정차 없이 역 사이를 일정한 속도로)에 따라
                         재생 시각의 위치에 그려지며, 흰 몸체에 노선색 테두리와 진행 방향 화살이 붙습니다. 역을 누르면 <a href="#inspect">역 정보</a>가 열립니다.
-                        3D 보기에서는 지하 선로와 열차가 반투명하게 보입니다.</td></tr>
+                        3D 화면에서는 지하 선로와 열차가 반투명하게 보입니다.</td></tr>
                 <tr><td rowspan="3"><strong>Map</strong></td>
                     <td><strong>Label</strong></td>
                     <td><strong>Node IDs</strong> · <strong>Link IDs</strong>로 노드·링크 ID 라벨을 켜고 끕니다. 링크 ID는 화면에 보이는 것만 그리며,
                         많이 축소해 600개를 넘으면 표시하지 않습니다. <strong>Background</strong>는 지도 배경색(스크린샷·발표 자료용)이고 ↺를 누르면 기본값으로 돌아갑니다.</td></tr>
-                <tr><td><strong>Satellite basemap</strong></td><td>위성/항공사진을 배경으로 표시하고, <strong>Align imagery</strong>를 열어 네트워크와 위치를 맞춥니다. 자세한 내용은 <a href="#basemap">위성 배경</a> 절을 참고하세요.</td></tr>
-                <tr><td><strong>Building</strong></td><td>3D 보기에 쓸 건물을 받습니다. <strong>Building data</strong>를 열고 <strong>Source</strong>에서 OpenStreetMap 또는 VWorld (Korea)를 고른 뒤
-                    <strong>Fetch</strong>를 누르면 네트워크 주변 건물을 받아 네트워크 폴더의 <span class="mono">buildings.json</span>에 저장합니다(패키지에도 함께 들어갑니다).
+                <tr><td><strong>Satellite basemap</strong></td><td>위성/항공사진을 배경으로 표시하고, <strong>위성사진 맞추기</strong>를 열어 네트워크와 위치를 맞춥니다. 자세한 내용은 <a href="#basemap">위성 배경</a> 절을 참고하세요.</td></tr>
+                <tr><td><strong>Building</strong></td><td>3D 화면에 쓸 건물을 받습니다. <strong>Building data</strong>를 열고 <strong>Source</strong>에서 OpenStreetMap 또는 VWorld (Korea)를 고른 뒤
+                    <strong>건물 불러오기</strong>를 누르면 네트워크 주변 건물을 받아 네트워크 폴더의 <span class="mono">buildings.json</span>에 저장합니다(패키지에도 함께 들어갑니다).
                     VWorld는 위성 배경에 넣은 인증키를 쓰며, 인증키를 발급할 때 등록한 서비스 URL이 이 페이지 주소와 다르면 <strong>Domain</strong> 칸에 그 URL을 적습니다.
-                    저장한 건물이 지금 네트워크의 정합이나 범위와 맞지 않으면 상태 줄에 경고가 나옵니다.</td></tr>
+                    저장한 건물이 지금 네트워크의 위치나 범위와 맞지 않으면 상태 줄에 경고가 나옵니다.</td></tr>
                 <tr><td colspan="3" class="mono" style="font-size:12px">
                     표시 옵션·고른 탭·배경색·위성 배경 설정은 브라우저에 저장되어 다음 접속에도 유지됩니다.</td></tr>
             </table></div>
             <div class="tablewrap i18n-en"><table>
                 <tr><th>Place</th><th>Option</th><th>What it does</th></tr>
                 <tr><td><strong>Top</strong></td>
-                    <td><strong>2D map | 3D view</strong></td><td>Switches between the 2D map and the <a href="#view-3d">3D view</a>
+                    <td><strong>2D | 3D</strong></td><td>Switches between the 2D view and the <a href="#view-3d">3D view</a>
                         (<kbd>2</kbd> / <kbd>3</kbd> keys).</td></tr>
-                <tr><td><strong>Look</strong> (3D)</td>
-                    <td><strong>Analysis</strong> · <strong>Realistic</strong> · Custom</td>
-                    <td>Changes several rows at once. <strong>Analysis</strong> is the starting default (congestion colours, signal connections,
-                        connection lines and signal boxes on, vehicle type colours); <strong>Realistic</strong> turns on <strong>Real vehicle color</strong>,
-                        <strong>Detailed buildings</strong>, <strong>Sun by time of day</strong> and <strong>Sun shadow</strong> and turns off congestion colours, signal connections, connection lines and signal boxes.
-                        Changing one of those rows yourself shows Custom.</td></tr>
+                <tr><td><strong>Look</strong></td>
+                    <td><strong>Traffic</strong> · <strong>Signals</strong> · <strong>Transit</strong> · <strong>Network only</strong> · Custom</td>
+                    <td>Traffic enables vehicle-type and congestion colours. Signals enables signal connections, connection lines and stop-line boxes, with congestion off.
+                        Transit enables transit colours, rail lines/stations/trains and waiting bus passengers. Network only hides micro/meso vehicles and those analysis overlays; base infrastructure such as roads and bus stops remains.
+                        The existing Analysis and Realistic choices are also available in 3D. Presets change visibility and colours, never inputs or result data.
+                        The browser remembers the selection; any manual row change shows Custom. Tab into the radio group, then use arrow keys or Home/End to choose.
+                        Each map legend's Display button opens its governing tab and focuses the control.</td></tr>
                 <tr><td rowspan="5"><strong>Vehicles</strong></td>
                     <td><strong>Micro / Meso vehicle</strong></td>
                     <td>Show or hide vehicles in the micro and meso parts of the network independently. The colour
@@ -1044,11 +822,11 @@
                 <tr><td><strong>Color by</strong></td>
                     <td>What vehicle colour encodes (<span class="mono">Vehicle type</span> · <span class="mono">Transit focus</span> · <span class="mono">Autonomous focus</span> · <span class="mono">Powertrain</span>).
                         A legend appears at the bottom right once vehicle data is loaded. With <span class="mono">Vehicle type</span>,
-                        buses whose line has a bus type (set in the PT tab of Edit mode) take that type's colour, and the
+                        buses whose line has a bus type (set under Network → Transit) take that type's colour, and the
                         legend lists the bus types.</td></tr>
                 <tr><td><strong>Follow highlight</strong></td><td>How the vehicle you follow is marked (2D and 3D).</td></tr>
                 <tr><td><strong>Real vehicle color</strong> (3D)</td><td>Everyday car colours instead of Color by.</td></tr>
-                <tr><td><strong>Detailed vehicle</strong> · <strong>Bus livery</strong> (3D)</td><td>Detailed models up close (turn off if playback is slow) and the paint pattern of buses.</td></tr>
+                <tr><td><strong>Detailed vehicle</strong> · <strong>Bus color pattern</strong> (3D)</td><td>Detailed models up close (turn off if playback is slow) and the bus color pattern (Two colors · With stripe · One color).</td></tr>
                 <tr><td><strong>Scene</strong> (3D)</td>
                     <td colspan="2"><strong>Background</strong> (None · Ground and trees · Natural colors, <kbd>E</kbd>), <strong>Detailed buildings</strong> (windows, wall colours and shop fronts, when there are buildings),
                         <strong>Street tree</strong> and <strong>Trees in view</strong> (networks with sidewalks), <strong>Sidewalk paving</strong>, <strong>Walking passenger</strong> (passengers walking between stops and stations)
@@ -1056,20 +834,21 @@
                         <strong>Sun shadow</strong> (shadows of buildings, trees and vehicles around where you look; uses more GPU) and <strong>Power saver (30 fps)</strong>.
                         Street lights, pedestrian signals and vehicle brake lights and turn signals are always shown. Pedestrian signals follow the vehicle signals of the road they cross
                         (the engine has no pedestrian phase); brake lights come on when a vehicle stops or slows down, turn signals while it changes lanes or turns.</td></tr>
-                <tr><td rowspan="8"><strong>Overlays</strong></td>
-                    <td><strong>Link heatmap</strong></td>
+                <tr><td rowspan="9"><strong>Overlays</strong></td>
+                    <td><strong>Congestion colors</strong></td>
                     <td>Colours links by congestion from the density (and speed, where available) at the current
                         time (on by default). Only links with data are coloured; the CI legend comes up with it.</td></tr>
-                <tr><td><strong>Heatmap basis</strong></td><td>What Link heatmap colours: <strong>Congestion index</strong> (default),
+                <tr><td><strong>Heatmap basis</strong></td><td>What Congestion colors colours: <strong>Congestion index</strong> (default),
                         <strong>TTI</strong> (free-flow speed ÷ speed in the 5-minute step around the playback time, general traffic) or,
                         when observed data is set up, <strong>vs observed</strong> (red where the simulation is slower than the typical
                         ITS speed, blue where faster, grey without data). TTI and vs observed colour results run from the web only.</td></tr>
                 <tr><td><strong>Meso link state</strong></td><td>Colours meso links by congestion index (CI), with the same CI legend.</td></tr>
+                <tr><td><strong>Micro area</strong></td><td>Highlights the links running in micro at the playback time, following dynamic mode switches and mode.xml periods.</td></tr>
                 <tr><td><strong>Signal connection</strong></td><td>Colours intersection connections by the current signal state:
                         green for go, amber for yellow. Connections on red keep their plain look. On by default.</td></tr>
                 <tr><td><strong>Connection line</strong> · <strong>Stop-line signal box</strong> (3D)</td>
                     <td>Show or hide the gray dashed connections across 3D intersections and the signal boxes painted at the stop line (on by default).
-                        The 3D signal heads show the signal state too, so both can be off. The 2D map keeps them.</td></tr>
+                        The 3D signal heads show the signal state too, so both can be off. The 2D view keeps them.</td></tr>
                 <tr><td><strong>Bus stop pax</strong></td>
                     <td>Shows each stop's waiting-passenger count in a pill (on by default), its circle coloured by level (under 10,
                         10–24, 25 or more). Pills keep their size when you zoom out; where two overlap, the one with more people waiting
@@ -1087,10 +866,10 @@
                     <td><strong>Node IDs</strong> · <strong>Link IDs</strong> show node and link ID labels. Only on-screen link labels are drawn;
                         past about 600 they are withheld until you zoom in. <strong>Background</strong> sets the map background colour for
                         screenshots and slides; ↺ restores the default.</td></tr>
-                <tr><td><strong>Satellite basemap</strong></td><td>Satellite or aerial imagery behind the network; open <strong>Align imagery</strong>
+                <tr><td><strong>Satellite basemap</strong></td><td>Satellite or aerial photos behind the network; open <strong>Adjust satellite photo</strong>
                     to line it up — see <a href="#basemap">Satellite basemap</a>.</td></tr>
                 <tr><td><strong>Building</strong></td><td>Buildings for the 3D view. Open <strong>Building data</strong>, pick OpenStreetMap or
-                    VWorld (Korea) under <strong>Source</strong> and press <strong>Fetch</strong>: the buildings around the
+                    VWorld (Korea) under <strong>Source</strong> and press <strong>Load buildings</strong>: the buildings around the
                     network are saved as <span class="mono">buildings.json</span> in the network folder (and travel with
                     packages). VWorld uses the key entered for the satellite basemap; if the service URL you registered for
                     the key differs from this page's address, enter it under <strong>Domain</strong>. The status line warns
@@ -1099,7 +878,9 @@
                     Display toggles, the chosen tab, background colour, and basemap settings persist in the browser across sessions.</td></tr>
             </table></div>
 
-            <h3><span class="i18n-ko">혼잡지수(CI) 색상</span><span class="i18n-en">Congestion index (CI) colors</span></h3>
+            <h3 id="congestion-index"><span class="i18n-ko">혼잡지수(CI) 색상</span><span class="i18n-en">Congestion index (CI) colors</span></h3>
+            <p class="i18n-ko">화면의 해당 컨트롤 옆 <strong>?</strong>를 누르면 이 설명이 새 탭으로 열리며 작업 화면은 그대로 유지됩니다.</p>
+            <p class="i18n-en">The <strong>?</strong> beside the matching control opens this section in a new tab, keeping your workspace open.</p>
             <div class="ci-scale">
                 <span style="--sw:#00c853">0.00<em>Free flow</em></span>
                 <span style="--sw:#8ee000">0.25<em>Light</em></span>
@@ -1107,85 +888,115 @@
                 <span style="--sw:#ff8a00">0.75<em>Heavy</em></span>
                 <span style="--sw:#ff1744">1.00<em>Congested</em></span>
             </div>
-            <p class="i18n-ko"><strong>Link heatmap</strong>의 CI는 <strong>밀도 지수</strong>(차로당 밀도 ÷ 80 veh/km/lane)와
-                <strong>속도저하 지수</strong>(1 − 평균속도 ÷ 자유속도) 중 <strong>큰 값</strong>입니다.
-                재생 시점에 따라 실시간으로 갱신됩니다. 이벤트 테이블에 속도(<span class="mono">spd</span>) 컬럼이 없는
-                예전 DB에서는 밀도 지수만 사용하고, <strong>Meso link state</strong>는 차량 대수로 구한 밀도 지수만 사용합니다.
-                지도 아래 범례의 마지막 줄에는 <em>현재 사용 중인 계산식</em>이 표시됩니다.</p>
-            <p class="i18n-en">For <strong>Link heatmap</strong>, CI is the <strong>larger</strong> of a
-                <strong>density index</strong> (per-lane density ÷ 80 veh/km/lane) and a <strong>speed-drop
-                index</strong> (1 − mean speed ÷ free-flow speed), updated live as playback advances. Older DBs
-                whose event table has no speed (<span class="mono">spd</span>) column fall back to the density
-                index alone, and <strong>Meso link state</strong> uses only the density index derived from vehicle
-                counts. The last line of the on-map legend always shows <em>the formula currently in use</em>.</p>
+            <p class="i18n-ko">CI는 재생 시점에 따라 갱신되며, 지도 범례의 마지막 줄에 현재 계산식이 표시됩니다.</p>
+            <p class="i18n-en">CI updates with playback; the map legend's last line shows the current formula.</p>
+            <p class="i18n-ko">혼잡도·차량 색·버스 유형·3D 도보 환승 범례는 제목의 접기 버튼으로 줄이고 다시 눌러 펼칩니다. 키보드 Enter/Space도 사용할 수 있습니다. 브라우저가 범례별 상태를 기억하며, <strong>Time, scenario, legend</strong> 캡처에는 접힌 범례도 전체 내용이 저장됩니다.</p>
+            <p class="i18n-en">Collapse and expand congestion, vehicle-colour, bus-type and 3D walking-transfer legends with their header control or Enter/Space. The browser remembers each state; <strong>Time, scenario, legend</strong> captures retain full legends even when collapsed on screen.</p>
+            <div class="tablewrap i18n-ko"><table>
+                <tr><th>표시·데이터</th><th>계산식</th></tr>
+                <tr><td><strong>혼잡도 색상</strong></td><td>다음 두 지수 중 <strong>큰 값</strong>:<ul><li>밀도 지수 = 차로당 밀도 ÷ 80 veh/km/lane</li><li>속도저하 지수 = 1 − 평균속도 ÷ 자유속도</li></ul></td></tr>
+                <tr><td>이벤트 테이블에 <span class="mono">spd</span>(속도) 컬럼이 없는 예전 DB</td><td>밀도 지수만 사용</td></tr>
+                <tr><td><strong>Meso link state</strong></td><td>차량 대수로 구한 밀도 지수만 사용</td></tr>
+            </table></div>
+            <div class="tablewrap i18n-en"><table>
+                <tr><th>Overlay / data</th><th>Formula</th></tr>
+                <tr><td><strong>Congestion colors</strong></td><td>The <strong>larger</strong> of:<ul><li>Density index = per-lane density ÷ 80 veh/km/lane</li><li>Speed-drop index = 1 − mean speed ÷ free-flow speed</li></ul></td></tr>
+                <tr><td>Older DB without an event-table <span class="mono">spd</span> (speed) column</td><td>Density index only</td></tr>
+                <tr><td><strong>Meso link state</strong></td><td>Density index derived from vehicle counts only</td></tr>
+            </table></div>
         </section>
 
         <!-- ================================================== BIMS -->
         <section id="bims">
             <h2><span class="ws-badge" style="--ws: var(--hue-inspect)">BIMS</span> <span class="i18n-ko">버스 정보 관리(BIMS)</span><span class="i18n-en">Bus Information Management System (BIMS)</span></h2>
+            <p class="i18n-ko">결과가 없으면 대시보드의 <strong>Load last result</strong> 또는 <strong>Select DB file</strong>로 기존 결과를 불러올 수 있습니다. 대시보드 상단의 <strong>현재 재생 시점</strong>은 차량 상태·승객 수 등 현재 시점 지표의 기준입니다. 완료 운행 기반 속도 등 개별 지표의 출처도 함께 확인하세요.</p>
+            <p class="i18n-en">Without a result, use <strong>Load last result</strong> or <strong>Select DB file</strong> in BIMS. <strong>Current replay time</strong> identifies the time used for fleet status and passenger counts; check each metric's source for completed-trip or segment-based speeds.</p>
+            <p class="i18n-ko">대시보드와 버스·정류장·노선 창의 상단 지표는 <strong>지표 | 값 | 단위 | 의미</strong> 표입니다. <strong>재생 시각 기준</strong> 배지를 유지하며, 추가 정의가 있는 의미를 누르면 산식·출처가 펼쳐집니다. 이상상황 지표명을 누르면 Issues 탭으로 이동합니다. 기존 차량·정류장 목록과 지도 이동 기능은 그대로 사용할 수 있습니다.</p>
+            <p class="i18n-en">Dashboard and bus, stop and route summaries use a compact <strong>Metric | Value | Unit | Meaning</strong> table with an <strong>At replay time</strong> badge. Expand definitions where available to read the formula or source. The Operational Issues label opens the Issues tab. Fleet and stop lists and their map actions remain available.</p>
+            <p class="i18n-ko">한국어 화면의 <strong>Fleet → 버스 목록</strong>은 결과에 포함된 버스를 상태별로 찾는 표입니다. <strong>Current Occupancy → 현재 재차율</strong>은 재차인원÷가정 정원이며, <strong>Onboard Passengers → 재차인원</strong>과 다릅니다. <strong>Observed interval → 실제 운행간격</strong>은 결과에서 관측한 값이고, 입력에서 정하는 <strong>배차간격</strong>은 계획값입니다. 표시 설정의 <strong>Scene → 주변 환경</strong>, <strong>Overlays → 교통 정보</strong>는 각각 3D 주변 환경과 지도 위 교통 정보를 조절하며, <strong>Bus stop pax → 정류장 대기인원</strong>은 버스 안이 아니라 정류장에서 기다리는 인원입니다.</p>
+            <p class="i18n-en">On the Korean screen, <strong>Fleet → 버스 목록</strong> lists result buses by status. <strong>Current Occupancy → 현재 재차율</strong> is onboard passengers divided by assumed capacity, unlike <strong>Onboard Passengers → 재차인원</strong>. <strong>Observed interval → 실제 운행간격</strong> is measured in the result; <strong>Dispatch interval → 배차간격</strong> is the input plan. In Display, <strong>Scene → 주변 환경</strong> controls 3D surroundings, <strong>Overlays → 교통 정보</strong> controls map information, and <strong>Bus stop pax → 정류장 대기인원</strong> counts people waiting at stops, not people on board.</p>
             <p class="i18n-ko">결과 DB가 로드되면 버스·정류장·노선의 운영 정보를 볼 수 있습니다. 평소 지도 화면은 바뀌지 않으며,
                 BIMS는 다음 세 곳에서 열 수 있습니다.</p>
             <p class="i18n-en">Once a result DB is loaded, bus, station and route operations can be inspected. The normal
                 map stays unchanged; BIMS opens from three places.</p>
             <ul class="i18n-ko">
-                <li><strong>버스 클릭 → 차량 정보 패널의 BIMS 버튼</strong>: Bus Information 모달을 엽니다. 현재 재차 인원·혼잡도, 이전/다음
-                    정류장, 다음 정류장까지 거리, 도착 예측(예측과 실제 병기), 운행 진행률을 보여 줍니다. 탭: Overview(노선 스트립과 같은 노선의
-                    다른 버스), Passengers(승하차·재차 프로파일), Stops(정류장별 도착·출발·정차·승하차·실제 운행간격), History(속도·재차·
-                    정차·구간 통행시간 그래프).</li>
-                <li><strong>버스정류장 클릭</strong>: BIMS 버스정류장 화면을 엽니다(Network information 패널에도 정류장 정보와 <strong>Open in BIMS</strong> 버튼이 나옵니다). 대기 승객, 누적 승하차, 서비스 대수, 평균 정차시간,
-                    평균 실제 운행간격과 <strong>Upcoming / Recent buses</strong>(Approaching·En Route·At Stop·Departed)를 보여 줍니다. 탭:
-                    Arrivals, Waiting Passengers, Lines, Charts(대기 인원·승하차·도착·정차·실제 운행간격 시계열).
-                    <strong>View Approaching Buses</strong>로 이 정류장으로 오는 버스만 지도에서 강조합니다. 헤더의 경유 노선 목록은
-                    <strong>Routes (N)</strong> 토글로 펼칠 수 있으며, 기본값은 접힌 상태입니다.</li>
-                <li><strong>상단바 Tools → BIMS</strong>: 관제 대시보드를 엽니다. 이상상황이 있으면 메뉴 항목 옆에 그 개수가 표시됩니다. 대시보드는 KPI(운행 버스, 노선, 승객, 평균속도, 평균 운행간격, bunching,
-                    이상상황 수), Fleet Status(상태 필터: Running / At Stop / Delayed / Bunched / Finished), Route Performance,
-                    Bus stop status(지도의 버스정류장을 상태 색으로 표시), Issues(bunching·과대 실제 운행간격·과밀·장기 정차·장기 대기·저속 자동 탐지)로 구성됩니다.
-                    표의 행을 누르면 지도가 그 객체로 이동하고 모달이 열립니다. 톱니 버튼으로 임계값을 조정합니다.</li>
+                <li><strong>버스 클릭 → 차량 정보 패널의 BIMS 버튼</strong>: Bus Information 모달을 엽니다.
+                    <ul>
+                        <li>현재 재차 인원·혼잡도, 이전/다음 정류장, 다음 정류장까지 거리, 도착 예측(예측과 실제 병기), 운행 진행률을 보여 줍니다.</li>
+                        <li>탭:<ul><li><strong>Overview</strong>: 노선 스트립·같은 노선의 다른 버스</li><li><strong>Passengers</strong>: 승하차·재차 프로파일</li><li><strong>Stops</strong>: 정류장별 도착·출발·정차·승하차·실제 운행간격</li><li><strong>History</strong>: 속도·재차·정차·구간 통행시간 그래프</li></ul></li>
+                    </ul>
+                </li>
+                <li><strong>버스정류장 클릭</strong>: BIMS 버스정류장 화면을 엽니다(Network information 패널에도 정류장 정보와 <strong>Open in BIMS</strong> 버튼이 나옵니다).
+                    <ul>
+                        <li>대기 승객, 누적 승하차, 서비스 대수, 평균 정차시간, 평균 실제 운행간격과 <strong>Upcoming / Recent buses</strong>(Approaching·En Route·At Stop·Departed)를 보여 줍니다.</li>
+                        <li>탭: <strong>Arrivals</strong> · <strong>Waiting Passengers</strong> · <strong>Lines</strong> · <strong>Charts</strong>(대기 인원·승하차·도착·정차·실제 운행간격 시계열).</li>
+                        <li><strong>View Approaching Buses</strong>로 이 정류장으로 오는 버스만 지도에서 강조합니다.</li>
+                        <li>헤더의 경유 노선 목록은 <strong>Routes (N)</strong> 토글로 펼칠 수 있으며, 기본값은 접힌 상태입니다.</li>
+                    </ul>
+                </li>
+                <li><strong>상단바 Tools → BIMS</strong>: 관제 대시보드를 엽니다. 이상상황이 있으면 메뉴 항목 옆에 그 개수가 표시됩니다.
+                    <ul>
+                        <li>대시보드 구성:<ul><li><strong>KPI</strong>: 운행 버스·노선·승객·평균속도·평균 운행간격·bunching·이상상황 수</li><li><strong>Fleet</strong>(차량): Running / At Stop / Delayed / Bunched / Finished 필터</li><li><strong>Bus routes</strong>(버스 노선): 노선 실적</li><li><strong>Bus stops</strong>(버스정류장): 지도 정류장을 상태 색으로 표시</li><li><strong>Issues</strong>: bunching·과대 실제 운행간격·과밀·장기 정차·장기 대기·저속 자동 탐지</li></ul></li>
+                        <li>표의 행을 누르면 지도가 그 객체로 이동하고 모달이 열립니다.</li>
+                        <li>톱니 버튼으로 임계값을 조정합니다.</li>
+                    </ul>
+                </li>
             </ul>
             <ul class="i18n-en">
-                <li><strong>Click a bus → BIMS button in the vehicle panel</strong> — Bus Information modal: occupancy, onboard
-                    passengers, previous/next stop, distance to next stop, estimated arrival (predicted and actual side by side)
-                    and trip progress. Tabs: Overview (route strip with the other buses of the route), Passengers, Stops
-                    (arrival, departure, dwell, board, alight, headway per stop) and History (speed, load, dwell, segment time).</li>
-                <li><strong>Click a bus stop</strong> — BIMS bus stop view (the Network information panel also shows the
-                    stop with an <strong>Open in BIMS</strong> button): waiting passengers, total boarding/alighting,
-                    buses served, average dwell and headway, and <strong>Upcoming / Recent buses</strong> (Approaching, En Route,
-                    At Stop, Departed). Tabs: Arrivals, Waiting Passengers, Lines, Charts. <strong>View Approaching Buses</strong>
-                    highlights only the buses heading to this bus stop. The routes serving the bus stop are behind a
-                    <strong>Routes (N)</strong> toggle in the header, collapsed by default.</li>
-                <li><strong>Tools → BIMS in the top bar</strong> — the operations dashboard (the menu item shows the number of
-                    current issues): KPIs, Fleet Status with filters,
-                    Route Performance, Bus stop status (bus stops coloured by state on the map) and Issues (automatic detection of
-                    bunching, excessive headway, overcrowding, long dwell, long waiting and slow buses). Clicking a row moves the
-                    map to that object and opens its modal. The gear button adjusts thresholds.</li>
+                <li><strong>Click a bus → BIMS button in the vehicle panel</strong> — Bus Information modal:
+                    <ul>
+                        <li>Occupancy, onboard passengers, previous/next stop, distance to next stop, estimated arrival (predicted and actual side by side) and trip progress.</li>
+                        <li>Tabs:<ul><li><strong>Overview</strong>: route strip and other buses on the route</li><li><strong>Passengers</strong>: boarding, alighting and load profile</li><li><strong>Stops</strong>: arrival, departure, dwell, boardings, alightings and actual headway per stop</li><li><strong>History</strong>: speed, load, dwell and segment-time charts</li></ul></li>
+                    </ul>
+                </li>
+                <li><strong>Click a bus stop</strong> — BIMS bus stop view (the Network information panel also shows the stop with an <strong>Open in BIMS</strong> button):
+                    <ul>
+                        <li>Waiting passengers, total boarding/alighting, buses served, average dwell and headway, and <strong>Upcoming / Recent buses</strong> (Approaching, En Route, At Stop, Departed).</li>
+                        <li>Tabs: <strong>Arrivals</strong> · <strong>Waiting Passengers</strong> · <strong>Lines</strong> · <strong>Charts</strong> (waiting counts, boarding/alighting, arrivals, dwell and actual headway over time).</li>
+                        <li><strong>View Approaching Buses</strong> highlights only the buses heading to this bus stop.</li>
+                        <li>The routes serving the bus stop are behind a <strong>Routes (N)</strong> toggle in the header, collapsed by default.</li>
+                    </ul>
+                </li>
+                <li><strong>Tools → BIMS in the top bar</strong> — the operations dashboard (the menu item shows the number of current issues):
+                    <ul>
+                        <li>Dashboard sections:<ul><li><strong>KPIs</strong>: operating buses, routes, passengers, mean speed, mean headway, bunching and issue count</li><li><strong>Fleet</strong>: Running / At Stop / Delayed / Bunched / Finished filters</li><li><strong>Bus routes</strong>: route performance</li><li><strong>Bus stops</strong>: stops coloured by state on the map</li><li><strong>Issues</strong>: automatic detection of bunching, excessive actual headway, overcrowding, long dwell, long waiting and slow buses</li></ul></li>
+                        <li>Clicking a row moves the map to that object and opens its modal.</li>
+                        <li>The gear button adjusts thresholds.</li>
+                    </ul>
+                </li>
             </ul>
-            <p class="i18n-ko">BIMS 창은 기본적으로 화면 중앙에 열리지만, 헤더의 <strong>Dock</strong> 버튼을 누르면 오른쪽 패널에 고정할 수
-                있습니다(이 선택은 브라우저에 저장됩니다). Follow·Focus·Highlight처럼 지도를 봐야 하는 동작을 실행하면 창이 자동으로 도킹됩니다.
-                대시보드의 폭은 왼쪽 가장자리를 끌어 조절하며, 가장자리를 두 번 클릭하면 기본 폭으로 돌아갑니다. 시각은 시나리오 시각
-                (HH:MM:SS)으로 표시되며, 상단바의 Timestep 옆에도 같은 시각이 나옵니다. 네트워크 폴더에
-                <span class="mono">ptNames.json</span>(<span class="mono">{"stations": {"30000123": "KAIST"}, "routes": {"1": "102"}}</span>)
-                파일을 두면 ID 대신 이름이 표시됩니다.</p>
-            <p class="i18n-ko">Route ID·Bus ID·Bus stop ID는 어디서나 칩으로 표시되며 클릭하면 해당 뷰로 이동합니다(브레드크럼으로
-                이전 뷰로 돌아갈 수 있습니다). Route 뷰의 <strong>Highlight on map</strong>은 노선을, <strong>Show all buses</strong>는 운행 중인
-                버스를 지도에 강조합니다. Charts 탭에는 실제 운행간격 추이, 시간-거리(Marey) 다이어그램, 재차 프로파일이 있습니다. 검색 창 <strong>On the map</strong> 탭에
-                <span class="mono">line:102</span>처럼 입력해 고르면 노선 뷰가 열립니다.</p>
-            <p class="i18n-en">The BIMS window opens centered by default; the <strong>Dock</strong> button in its header pins it to
-                the right side (remembered in the browser). Actions that need the map, such as Follow, Focus and Highlight, dock
-                it automatically. Drag the dashboard's left edge to resize it; double-click restores the default width. Times are
-                shown as scenario clock (HH:MM:SS), also next to Timestep in the top bar. Put a
-                <span class="mono">ptNames.json</span> (<span class="mono">{"stations": {"30000123": "KAIST"}, "routes": {"1": "102"}}</span>)
-                in the network folder to show names instead of IDs.</p>
-            <p class="i18n-en">Route, bus and bus stop IDs are chips everywhere; clicking one switches the view (breadcrumbs go
-                back). In the Route view, <strong>Highlight on map</strong> emphasises the route and <strong>Show all buses</strong>
-                its buses; the Charts tab holds headway over time, a time–distance (Marey) diagram and the load profile. Typing
-                <span class="mono">line:102</span> in the <strong>On the map</strong> tab of the search window and picking it opens the route view.</p>
-            <div class="warn i18n-ko"><strong>데이터 한계.</strong> 재차 인원은 정류장 승하차 기록을 누적(승차−하차)해 계산하며,
-                버스 정원은 입력 데이터에 없으므로 차종별 기본값(NB/AB 50, TRT 80)을 가정합니다. 계획 시각표가 없으므로 지연은 "운행간격 과대 또는
-                저속" 플래그로 정의합니다. 실행 중에 재생할 때는 정류장 이벤트를 best-effort 방식으로 읽기 때문에 일부만 보일 수 있습니다.</div>
-            <div class="warn i18n-en"><strong>Data limits.</strong> Onboard counts are cumulative boardings minus alightings from
-                station events; bus capacity is not in the inputs, so a per-type default (NB/AB 50, TRT 80) is assumed. There is
-                no planned timetable, so "Delayed" means excessive headway or a slow segment. While a run is in progress, station
-                events are read best-effort and may be incomplete.</div>
+            <ul class="i18n-ko">
+                <li>BIMS 창은 기본적으로 화면 중앙에 열리지만, 헤더의 <strong>Dock</strong> 버튼을 누르면 오른쪽 패널에 고정할 수 있습니다(이 선택은 브라우저에 저장됩니다).</li>
+                <li>Follow·Focus·Highlight처럼 지도를 봐야 하는 동작을 실행하면 창이 자동으로 도킹됩니다.</li>
+                <li>대시보드의 폭은 왼쪽 가장자리를 끌어 조절하며, 가장자리를 두 번 클릭하면 기본 폭으로 돌아갑니다.</li>
+                <li>시각은 시나리오 시각 (HH:MM:SS)으로 표시되며, 상단바의 Timestep 옆에도 같은 시각이 나옵니다.</li>
+                <li>네트워크 폴더에 <span class="mono">ptNames.json</span>(<span class="mono">{"stations": {"30000123": "KAIST"}, "routes": {"1": "102"}}</span>) 파일을 두면 ID 대신 이름이 표시됩니다.</li>
+            </ul>
+            <ul class="i18n-ko">
+                <li>노선·버스·버스정류장 ID 링크는 해당 정보 화면을 열고 상위 경로로 이전 화면에 돌아갑니다.</li>
+                <li>Route 뷰의 <strong>Highlight on map</strong>은 노선을, <strong>Show all buses</strong>는 운행 중인 버스를 지도에 강조합니다.</li>
+                <li>Charts 탭에는 실제 운행간격 추이, 시간-거리(Marey) 다이어그램, 재차 프로파일이 있습니다.</li>
+                <li>검색 창 <strong>On the map</strong> 탭에 <span class="mono">line:102</span>처럼 입력해 고르면 노선 뷰가 열립니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li>The BIMS window opens centered by default; the <strong>Dock</strong> button in its header pins it to the right side (remembered in the browser).</li>
+                <li>Actions that need the map, such as Follow, Focus and Highlight, dock it automatically.</li>
+                <li>Drag the dashboard's left edge to resize it; double-click restores the default width.</li>
+                <li>Times are shown as scenario clock (HH:MM:SS), also next to Timestep in the top bar.</li>
+                <li>Put a <span class="mono">ptNames.json</span> (<span class="mono">{"stations": {"30000123": "KAIST"}, "routes": {"1": "102"}}</span>) in the network folder to show names instead of IDs.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li>Route, bus and bus-stop ID links open the corresponding information view; breadcrumbs return to earlier views.</li>
+                <li>In the Route view, <strong>Highlight on map</strong> highlights the route; <strong>Show all buses</strong> highlights its operating buses.</li>
+                <li><strong>Charts</strong>: actual headway over time, a time–distance (Marey) diagram and the load profile.</li>
+                <li>Typing <span class="mono">line:102</span> in the <strong>On the map</strong> tab of the search window and picking it opens the route view.</li>
+            </ul>
+            <div class="warn i18n-ko"><strong>데이터 한계</strong>
+                <ul><li>재차 인원: 정류장 승하차 기록의 누적 승차−하차</li><li>정원: 입력에 없어 차종별 기본값 가정(NB/AB 50, TRT 80)</li><li>지연: 계획 시각표가 없어 “운행간격 과대 또는 저속” 플래그로 정의</li><li>운행 기록 없음: 정차 기록 없이 시작·종료·거리·시간이 모두 비어 있거나 0인 차량은 완료 운행으로 집계하지 않습니다. 차량 기본 정보만으로 미운행인지 기록 누락인지 단정하지 않습니다. TRT 차량은 Bus 대신 TRT로 표시합니다.</li><li>현재 재생 시점까지 해당 정류장의 관측 기록이 없으면 승하차·도착·대기 지표는 0 대신 “— (기록 없음)”, 상태는 “기록 없음”으로 표시합니다. 관측된 0은 그대로 0입니다.</li><li>실행 중 재생: 정류장 이벤트를 best-effort로 읽어 일부만 보일 수 있음</li></ul>
+            </div>
+            <div class="warn i18n-en"><strong>Data limits</strong>
+                <ul><li>Onboard count: cumulative station boardings minus alightings.</li><li>Capacity: absent from inputs; per-type defaults assumed (NB/AB 50, TRT 80).</li><li>Delayed: no planned timetable; defined as excessive headway or a slow segment.</li><li>No trip record: a vehicle with no stop visits and entirely absent or zero start/end/time/distance fields is not a completed trip. Metadata alone does not establish whether it was unoperated or its records are missing. TRT vehicles are labelled TRT, not Bus.</li><li>Without an observation at a stop by the current replay time, arrivals, boardings, alightings and waiting show “— (no record)” rather than zero, with “No record” status. Observed zeros remain zero.</li><li>Mid-run playback: station events are read best-effort and may be incomplete.</li></ul>
+            </div>
         </section>
 
         <!-- ================================================== 위성 배경 -->
@@ -1193,10 +1004,10 @@
             <h2><span class="i18n-ko">위성 배경</span><span class="i18n-en">Satellite basemap</span></h2>
             <p class="i18n-ko"><strong>Display</strong> 창 <strong>Map</strong> 탭의 <strong>Satellite basemap</strong>에서 네트워크
                 아래에 위성/항공사진을 배경으로 표시할 수 있습니다. 결과를 실제 지형과 함께 보여 줄 때 유용합니다.
-                Edit 모드와 같은 기능이며 정합값도 공유합니다.</p>
+                입력 편집과 결과 재생은 같은 지도 위치 설정을 공유합니다.</p>
             <p class="i18n-en">The <strong>Satellite basemap</strong> card in the <strong>Map</strong> tab of the <strong>Display</strong>
-                panel puts satellite or aerial imagery under the network — useful when presenting results
-                against real geography. It is the same feature as in Edit mode and shares its alignment data.</p>
+                panel puts satellite or aerial photos under the network — useful when presenting results
+                against real geography. Input editing and replay share the same alignment data.</p>
             <ul class="i18n-ko">
                 <li><strong>Esri Satellite</strong>: 인증키 없이 바로 사용할 수 있는 전 세계 위성영상입니다.</li>
                 <li><strong>VWorld Aerial</strong>: 국내 최고 해상도의 항공영상입니다.
@@ -1205,105 +1016,130 @@
                 <li><strong>Opacity</strong>: 배경이 진하면 도로가 잘 보이지 않으므로 슬라이더로 투명도를 조절합니다.</li>
             </ul>
             <ul class="i18n-en">
-                <li><strong>Esri Satellite</strong> — worldwide imagery, no key required.</li>
-                <li><strong>VWorld Aerial</strong> — the highest-resolution aerial imagery for Korea. Get a
+                <li><strong>Esri Satellite</strong> — worldwide satellite photos, no key required.</li>
+                <li><strong>VWorld Aerial</strong> — the highest-resolution aerial photos for Korea. Get a
                     free key at <a href="https://www.vworld.kr" target="_blank" rel="noopener">vworld.kr</a>
                     (register the address you serve from) and paste it into the <strong>Key</strong> field.</li>
-                <li><strong>Opacity</strong> — dial the imagery back so the roads stay readable.</li>
+                <li><strong>Opacity</strong> — dial the photo back so the roads stay readable.</li>
             </ul>
-            <p class="i18n-ko">네트워크 좌표는 원점이 bbox 남서 모서리인 <em>국소 미터 좌표</em>이므로 좌표만으로는 지구상
-                위치를 알 수 없습니다. NextSIM이 <span class="mono">basemap.json</span> →
-                <span class="mono">osm_import.json</span> → 노드의 <span class="mono">osm_lat/osm_lon</span> →
-                <span class="mono">nodelink_import.json</span> 순서로 정합 정보를 자동으로 찾으며, 결과는 패널 아래
-                상태줄에 표시됩니다. 위치를 맞추는 도구도 같은 그룹에 있습니다. 정합 정보가 없는 네트워크는 <strong>Center</strong>에
-                중심 위경도를 넣고 <strong>Place</strong>를 누르고, <strong>Align</strong>(드래그 이동·<kbd>Alt</kbd> 회전·<kbd>Shift</kbd> 축척)이나
-                <strong>Point</strong>(네트워크와 사진에서 같은 지점을 차례로 눌러 대응점으로 맞춤)로 다듬은 뒤 <strong>Save</strong>로
-                네트워크 폴더의 <span class="mono">basemap.json</span>에 저장합니다. 저장한 정합은 Run·Edit 두 모드가 함께 씁니다.
-                자세한 방법은 <a class="doc-cross" href="editor-guide.html#map-basics"
-                data-local="editor-guide.html#map-basics"
-               >Edit 모드 가이드</a>를 보세요.</p>
-            <p class="i18n-en">Network coordinates are <em>local metric</em> with the origin at the bounding
-                box's south-west corner, so they carry no earth position on their own. The tooling looks for a
-                georeference in this order — <span class="mono">basemap.json</span>,
-                <span class="mono">osm_import.json</span>, <span class="mono">osm_lat/osm_lon</span> tags on
-                nodes, then <span class="mono">nodelink_import.json</span> — and reports what it found in the
-                status line under the panel. The alignment tools sit in the same group: for a network with none of
-                those, type the centre's latitude and longitude into <strong>Center</strong> and press
-                <strong>Place</strong>, then refine with <strong>Align</strong> (drag moves, <kbd>Alt</kbd> rotates,
-                <kbd>Shift</kbd> scales) or <strong>Point</strong> (click the same spot on the network and on the imagery
-                to add control points), and <strong>Save</strong> it to <span class="mono">basemap.json</span> in the
-                network folder. Run and Edit mode share the saved alignment. See the
-                <a class="doc-cross" href="editor-guide.html#map-basics"
-                data-local="editor-guide.html#map-basics"
-               >Edit mode guide</a>
-                for details.</p>
+            <h3><span class="i18n-ko">사진 위치 맞추기</span><span class="i18n-en">Satellite photo position</span></h3>
+            <p class="i18n-ko">네트워크는 bbox 남서 모서리가 원점인 <em>국소 미터 좌표</em>를 쓰므로 좌표만으로 지구상 위치를 알 수 없습니다.</p>
+            <p class="i18n-en">Network coordinates are <em>local metric</em>, originating at the bounding box's south-west corner; they do not identify an earth position.</p>
+            <p class="i18n-ko">지도 위치 정보를 찾는 순서(결과는 패널 아래 상태줄에 표시):</p>
+            <p class="i18n-en">Map position lookup order (reported in the status line below the panel):</p>
+            <ol class="i18n-ko">
+                <li><span class="mono">basemap.json</span></li>
+                <li><span class="mono">osm_import.json</span></li>
+                <li>노드의 <span class="mono">osm_lat/osm_lon</span></li>
+                <li><span class="mono">nodelink_import.json</span></li>
+            </ol>
+            <ol class="i18n-en">
+                <li><span class="mono">basemap.json</span></li>
+                <li><span class="mono">osm_import.json</span></li>
+                <li>Node <span class="mono">osm_lat/osm_lon</span> tags</li>
+                <li><span class="mono">nodelink_import.json</span></li>
+            </ol>
+            <p class="i18n-ko">지도 위치 정보가 없으면 같은 그룹의 도구로 맞춥니다.</p>
+            <p class="i18n-en">Without a map position, use the tools in the same group:</p>
+            <ol class="steps i18n-ko">
+                <li><strong>Center</strong>에 중심 위경도를 넣고 <strong>Place</strong>를 누릅니다.</li>
+                <li><strong>Align</strong>(드래그 이동·<kbd>Alt</kbd> 회전·<kbd>Shift</kbd> 축척) 또는 <strong>Point</strong>(네트워크와 사진의 같은 지점을 차례로 눌러 대응점 추가)로 다듬습니다.</li>
+                <li><strong>Save</strong>로 네트워크 폴더의 <span class="mono">basemap.json</span>에 저장합니다. 입력 편집과 재생에서 함께 씁니다.</li>
+            </ol>
+            <ol class="steps i18n-en">
+                <li>Enter the centre latitude and longitude in <strong>Center</strong>, then press <strong>Place</strong>.</li>
+                <li>Refine with <strong>Align</strong> (drag to move, <kbd>Alt</kbd> to rotate, <kbd>Shift</kbd> to scale) or <strong>Point</strong> (click the same spot on the network and photo to add control points).</li>
+                <li><strong>Save</strong> to <span class="mono">basemap.json</span> in the network folder, shared by editing and replay.</li>
+            </ol>
+            <p class="i18n-ko">자세한 방법: <a href="editor-guide.html#map-basics">지도 기본 조작</a>.</p>
+            <p class="i18n-en">Details: <a href="editor-guide.html#map-basics">Map basics</a>.</p>
         </section>
 
-        <!-- ================================================== 3D 보기 -->
+        <!-- ================================================== 3D 화면 -->
         <section id="view-3d">
-            <h2><span class="i18n-ko">3D 보기</span><span class="i18n-en">3D view</span></h2>
-            <p class="i18n-ko">Display 창 맨 위의 <strong>2D map | 3D view</strong>(또는 <kbd>2</kbd> · <kbd>3</kbd> 키)로 같은 결과를 3D로 봅니다.
-                재생·속도·시간·Display 패널은 2D 것을 그대로 쓰므로 두 화면의 시각·차량·색이 늘 같습니다.
-                도로·신호·정류장과 대기 승객·검지기·이벤트·혼잡도·차량 경로·노선 강조가 3D에도 나오고,
-                차량 클릭·Follow·검색 이동도 2D와 같이 동작합니다. Run 모드에서만 쓸 수 있습니다:
-                Edit 모드의 Display 패널에서 3D view 를 고르면 Run 모드로 넘어간 뒤 3D 가 열리고,
-                3D 중에 Edit 를 누르면 3D 를 닫고 2D 지도로 편집 화면에 갑니다. 3D 에서만 쓰는 표시 옵션(건물 외관, 실제 차량 색, 가로수,
-                걷는 승객, 자세한 차량 모델)은 <a href="#display">Display 창</a>의 Vehicles·Scene 탭에 나오고, <strong>Look</strong>의 <strong>Realistic</strong>은 실제 차량 색과 자세한 건물을 켜고 분석 표시를 끕니다.
-                단축키는 오른쪽 아래 <strong>Shortcut</strong>에 있습니다.</p>
-            <p class="i18n-en"><strong>2D map | 3D view</strong> at the top of the Display panel (or the <kbd>2</kbd> / <kbd>3</kbd> keys)
-                shows the same result in 3D. Playback, speed, time and the Display panel are shared with 2D, so both
-                views always show the same moment, vehicles and colours. Roads, signals, stations with waiting
-                passengers, detectors, events, congestion, vehicle routes and line highlights appear in 3D, and vehicle
-                click, Follow and search work as in 2D. Run mode only: choosing 3D view in the Edit-mode Display panel
-                switches to Run mode and opens 3D, and pressing Edit while 3D is open closes 3D and opens Edit mode on the 2D map.
-                Options for 3D only (building facades, real vehicle colours, street trees, walking passengers, detailed
-                vehicle models) are in the Vehicles and Scene tabs of the <a href="#display">Display panel</a>, and <strong>Realistic</strong> under <strong>Look</strong> turns on real car colours and detailed buildings and hides the analysis overlays.
-                The shortcuts are under <strong>Shortcut</strong> at the bottom right.</p>
+            <h2><span class="i18n-ko">3D 화면</span><span class="i18n-en">3D view</span></h2>
+            <ul class="i18n-ko">
+                <li>Display 창 맨 위의 <strong>2D | 3D</strong>(<kbd>2</kbd> · <kbd>3</kbd>)로 같은 결과를 3D로 봅니다.</li>
+                <li>재생·속도·시간·Display 패널은 2D 것을 그대로 쓰므로 두 화면의 시각·차량·색이 늘 같습니다.</li>
+                <li>도로·신호·정류장과 대기 승객·검지기·이벤트·혼잡도·차량 경로·노선 강조가 3D에도 나오고, 차량 클릭·Follow·검색 이동도 2D와 같이 동작합니다.</li>
+                <li>3D는 결과 재생용입니다. 입력 수정은 왼쪽 도로망·수요·시나리오 단계의 2D 편집기를 사용합니다.</li>
+                <li>3D 에서만 쓰는 표시 옵션(건물 외관, 실제 차량 색, 가로수, 걷는 승객, 자세한 차량 모델)은 <a href="#display">Display 창</a>의 Vehicles·Scene 탭에 나오고, <strong>Look</strong>의 <strong>Realistic</strong>은 실제 차량 색과 자세한 건물을 켜고 분석 표시를 끕니다.</li>
+                <li>단축키는 오른쪽 아래 <strong>Shortcut</strong>에 있습니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li><strong>2D | 3D</strong> at the top of Display (<kbd>2</kbd> / <kbd>3</kbd>) shows the same result in 3D.</li>
+                <li>Playback, speed, time and the Display panel are shared with 2D, so both views always show the same moment, vehicles and colours.</li>
+                <li>Roads, signals, stations with waiting passengers, detectors, events, congestion, vehicle routes and line highlights appear in 3D, and vehicle click, Follow and search work as in 2D.</li>
+                <li>3D is for result replay. Use the 2D editors under Network, Demand and Scenario to change inputs.</li>
+                <li>Options for 3D only (building facades, real vehicle colours, street trees, walking passengers, detailed vehicle models) are in the Vehicles and Scene tabs of the <a href="#display">Display panel</a>, and <strong>Realistic</strong> under <strong>Look</strong> turns on real car colours and detailed buildings and hides the analysis overlays.</li>
+                <li>The shortcuts are under <strong>Shortcut</strong> at the bottom right.</li>
+            </ul>
             <ul class="i18n-ko">
                 <li><strong>카메라</strong>: 왼쪽 드래그 = 이동, 오른쪽 드래그 = 회전·기울기(Top 에서는 이동), 휠 = 확대.
-                    방향키는 누르고 있는 동안 보는 방향을 기준으로 <kbd>↑</kbd> 앞, <kbd>↓</kbd> 뒤, <kbd>←</kbd> 왼쪽, <kbd>→</kbd> 오른쪽으로 옮깁니다
-                    (<kbd>Shift</kbd> = 빠르게, Top 에서는 화면 방향). <kbd>N</kbd> = 북쪽 위로. 시간 이동은 2D 와 같이 <kbd>,</kbd> / <kbd>.</kbd> 입니다.
-                    <strong>Free</strong> / <strong>Top</strong> 버튼 또는 <kbd>T</kbd>로 카메라를 바꾸고, 전체 보기 아이콘(<kbd>F</kbd>)으로 네트워크 전체를 맞춥니다. 아이콘 버튼은 마우스를 올리면 이름과 기능이 뜹니다.
-                    <kbd>Esc</kbd>는 차량 따라가기를 끝냅니다.</li>
-                <li id="view-3d-touchpad"><strong>노트북 터치패드</strong>: 두 손가락으로 쓸면 지도가 손가락을 따라 이동하고, <kbd>Shift</kbd>를 누른 채
-                    두 손가락으로 쓸면 회전·기울기, 핀치는 확대·축소입니다. 오른쪽 버튼 대신 <kbd>Shift</kbd>(또는 <kbd>Ctrl</kbd>·<kbd>⌘</kbd>)를 누른 채
-                    끌어도 회전합니다. 마우스 휠은 그대로 확대·축소입니다. 터치패드와 마우스 휠은 움직임의 크기로 자동 구분합니다.</li>
+                    <ul>
+                        <li>방향키는 누르고 있는 동안 보는 방향을 기준으로 <kbd>↑</kbd> 앞, <kbd>↓</kbd> 뒤, <kbd>←</kbd> 왼쪽, <kbd>→</kbd> 오른쪽으로 옮깁니다 (<kbd>Shift</kbd> = 빠르게, Top 에서는 화면 방향).</li>
+                        <li><kbd>N</kbd> = 북쪽 위로.</li>
+                        <li>시간 이동은 2D 와 같이 <kbd>,</kbd> / <kbd>.</kbd> 입니다.</li>
+                        <li><strong>Free</strong> / <strong>Top</strong> 버튼 또는 <kbd>T</kbd>로 카메라를 바꾸고, 전체 보기 아이콘(<kbd>F</kbd>)으로 네트워크 전체를 맞춥니다.</li>
+                        <li>아이콘 버튼은 마우스를 올리면 이름과 기능이 뜹니다.</li>
+                        <li><kbd>Esc</kbd>는 차량 따라가기를 끝냅니다.</li>
+                    </ul>
+                </li>
+                <li id="view-3d-touchpad"><strong>노트북 터치패드</strong>: 두 손가락으로 쓸면 지도가 손가락을 따라 이동하고, <kbd>Shift</kbd>를 누른 채 두 손가락으로 쓸면 회전·기울기, 핀치는 확대·축소입니다.
+                    <ul>
+                        <li>오른쪽 버튼 대신 <kbd>Shift</kbd>(또는 <kbd>Ctrl</kbd>·<kbd>⌘</kbd>)를 누른 채 끌어도 회전합니다.</li>
+                        <li>마우스 휠은 그대로 확대·축소입니다.</li>
+                        <li>터치패드와 마우스 휠은 움직임의 크기로 자동 구분합니다.</li>
+                    </ul>
+                </li>
                                 <li>건물 아이콘(<kbd>B</kbd>): OSM 또는 VWorld 건물. 건물 자료가 있는 네트워크만 켜집니다
-                    (Display 창 <strong>Map</strong> 탭의 <strong>Building data</strong>에서 출처를 고르고 <strong>Fetch</strong>로 받습니다).</li>
-                <li><kbd>S</kbd>: 2D 위성 배경(Display 패널)을 켜고 끄며, 켜면 3D 지면에도 깝니다. 정합 정보가 있는 네트워크에서만 됩니다.</li>
-                <li><strong>카메라 경로</strong>: 지점 추가 아이콘(<kbd>K</kbd>)으로 지금 카메라 위치를 경로에 넣고, 두 개 이상이면
-                    경로 재생 아이콘(<kbd>G</kbd>)으로 그 경로를 따라 날아갑니다. 휴지통 아이콘은 넣은 지점을 지웁니다.
-                    화면 저장과 녹화는 2D 와 같이 상단바 <strong>Tools</strong> 메뉴에서 합니다.</li>
-                <li><strong>지하철</strong>: 지하철역이 있는 네트워크는 역 배지와 출입구가 지상에 보이고, <strong>Rail network</strong>를 켜면
-                    지하 선로와 시간표대로 다니는 열차가 반투명하게 보입니다. 역 배지를 누르면 역 정보가 열리고, 그 안의
-                    <strong>View inside (3D)</strong>나 출입구 번호를 누르면 역 안(승강장, 열차, 기다리는 승객)으로 들어갑니다.
-                    <kbd>Esc</kbd>나 왼쪽 위 <strong>Map</strong>을 누르면 지상으로 돌아옵니다.</li>
+                    (Display 창 <strong>Map</strong> 탭의 <strong>Building data</strong>에서 출처를 고르고 <strong>건물 불러오기</strong>로 받습니다).</li>
+                <li><kbd>S</kbd>: 2D 위성 배경(Display 패널)을 켜고 끄며, 켜면 3D 지면에도 깝니다. 지도 위치 정보가 있는 네트워크에서만 됩니다.</li>
+                <li><strong>카메라 경로</strong>: 지점 추가 아이콘(<kbd>K</kbd>)으로 지금 카메라 위치를 경로에 넣고, 두 개 이상이면 경로 재생 아이콘(<kbd>G</kbd>)으로 그 경로를 따라 날아갑니다.
+                    <ul>
+                        <li>휴지통 아이콘은 넣은 지점을 지웁니다.</li>
+                        <li>화면 저장과 녹화는 2D 와 같이 상단바 <strong>Tools</strong> 메뉴에서 합니다.</li>
+                    </ul>
+                </li>
+                <li><strong>지하철</strong>: 지하철역이 있는 네트워크는 역 배지와 출입구가 지상에 보이고, <strong>Rail network</strong>를 켜면 지하 선로와 시간표대로 다니는 열차가 반투명하게 보입니다.
+                    <ul>
+                        <li>역 배지를 누르면 역 정보가 열리고, 그 안의 <strong>View inside (3D)</strong>나 출입구 번호를 누르면 역 안(승강장, 열차, 기다리는 승객)으로 들어갑니다.</li>
+                        <li><kbd>Esc</kbd>나 왼쪽 위 <strong>Map</strong>을 누르면 지상으로 돌아옵니다.</li>
+                    </ul>
+                </li>
             </ul>
             <ul class="i18n-en">
                 <li><strong>Camera</strong> — left drag moves, right drag rotates and tilts (moves in Top), wheel zooms.
-                    Hold the arrow keys to move relative to where you look: <kbd>↑</kbd> forward, <kbd>↓</kbd> back,
-                    <kbd>←</kbd> left, <kbd>→</kbd> right (<kbd>Shift</kbd> is faster; screen directions in Top).
-                    <kbd>N</kbd> turns north up. Step time with <kbd>,</kbd> / <kbd>.</kbd>, as in 2D.
-                    The <strong>Free</strong> / <strong>Top</strong> buttons or <kbd>T</kbd> switch the camera, and
-                    the Fit all icon (<kbd>F</kbd>) fits the whole network. Hover an icon button to see its name. <kbd>Esc</kbd> stops following a vehicle.</li>
-                <li id="view-3d-touchpad-en"><strong>Laptop touchpad</strong> — a two-finger swipe moves the map with your fingers, <kbd>Shift</kbd> +
-                    two-finger swipe rotates and tilts, and a pinch zooms. Instead of the right button you can also drag with <kbd>Shift</kbd>
-                    (or <kbd>Ctrl</kbd> / <kbd>⌘</kbd>) held to rotate. A mouse wheel still zooms; the touchpad and the wheel are told apart by
-                    the size of their steps.</li>
+                    <ul>
+                        <li>Hold the arrow keys to move relative to where you look: <kbd>↑</kbd> forward, <kbd>↓</kbd> back, <kbd>←</kbd> left, <kbd>→</kbd> right (<kbd>Shift</kbd> is faster; screen directions in Top).</li>
+                        <li><kbd>N</kbd> turns north up.</li>
+                        <li>Step time with <kbd>,</kbd> / <kbd>.</kbd>, as in 2D.</li>
+                        <li>The <strong>Free</strong> / <strong>Top</strong> buttons or <kbd>T</kbd> switch the camera, and the Fit all icon (<kbd>F</kbd>) fits the whole network.</li>
+                        <li>Hover an icon button to see its name.</li>
+                        <li><kbd>Esc</kbd> stops following a vehicle.</li>
+                    </ul>
+                </li>
+                <li id="view-3d-touchpad-en"><strong>Laptop touchpad</strong> — a two-finger swipe moves the map with your fingers, <kbd>Shift</kbd> + two-finger swipe rotates and tilts, and a pinch zooms.
+                    <ul>
+                        <li>Instead of the right button you can also drag with <kbd>Shift</kbd> (or <kbd>Ctrl</kbd> / <kbd>⌘</kbd>) held to rotate.</li>
+                        <li>A mouse wheel still zooms; the touchpad and the wheel are told apart by the size of their steps.</li>
+                    </ul>
+                </li>
                 <li>Buildings icon (<kbd>B</kbd>) — OSM or VWorld buildings, for networks that have building data
-                    (pick a source under <strong>Building data</strong> in the Map tab of the Display panel and press <strong>Fetch</strong>).</li>
+                    (pick a source under <strong>Building data</strong> in the Map tab of the Display panel and press <strong>Load buildings</strong>).</li>
                 <li><kbd>S</kbd> — turns the 2D satellite basemap (Display panel) on or off; when on it is also laid on
-                    the 3D ground. Needs a georeferenced network.</li>
-                <li><strong>Camera path</strong> — the Add point icon (<kbd>K</kbd>) adds the current camera as a path
-                    point; with two or more, the Play path icon (<kbd>G</kbd>) flies along them, and
-                    the trash icon removes them. Pictures and recordings use the <strong>Tools</strong> menu in the
-                    top bar, as in 2D.</li>
-                <li><strong>Subway</strong> — on a network with subway stations, station badges and entrances stand on the
-                    ground; with <strong>Rail network</strong> on, the underground tracks and the trains running to the
-                    timetable are drawn see-through. Clicking a station badge opens its station popover;
-                    <strong>View inside (3D)</strong> there, or an entrance number, takes you into the station (platforms,
-                    trains and waiting passengers). <kbd>Esc</kbd> or <strong>Map</strong> at the top left brings you back
-                    outside.</li>
+                    the 3D ground. Needs a network with its map position set.</li>
+                <li><strong>Camera path</strong> — the Add point icon (<kbd>K</kbd>) adds the current camera as a path point; with two or more, the Play path icon (<kbd>G</kbd>) flies along them, and the trash icon removes them.
+                    <ul>
+                        <li>Pictures and recordings use the <strong>Tools</strong> menu in the top bar, as in 2D.</li>
+                    </ul>
+                </li>
+                <li><strong>Subway</strong> — on a network with subway stations, station badges and entrances stand on the ground; with <strong>Rail network</strong> on, the underground tracks and the trains running to the timetable are drawn see-through.
+                    <ul>
+                        <li>Click a station badge to open its popover. Choose <strong>View inside (3D)</strong> or an entrance number to enter the station (platforms, trains and waiting passengers).</li>
+                        <li><kbd>Esc</kbd> or <strong>Map</strong> at the top left brings you back outside.</li>
+                    </ul>
+                </li>
             </ul>
             <p class="i18n-ko">WebGL 을 쓸 수 없는 브라우저에서는 처음 3D 를 켤 때 이유가 표시되고, 그 뒤로 3D 버튼이 꺼집니다.</p>
             <p class="i18n-en">If the browser cannot start WebGL, the first try says why and the 3D button is then disabled.</p>
@@ -1312,18 +1148,20 @@
         <!-- ================================================== 캡처 -->
         <section id="capture">
             <h2><span class="i18n-ko">화면 저장과 녹화</span><span class="i18n-en">Pictures and recordings</span></h2>
-            <p class="i18n-ko">상단바 <strong>Tools</strong> 메뉴에서 지금 보이는 지도를 저장합니다. 2D·3D 모두 됩니다.
-                <strong>Save PNG</strong>(<kbd>P</kbd>)는 그림 한 장, <strong>Record video</strong>(<kbd>R</kbd>)는 다시 누를 때까지 녹화합니다(최대 10분). 영상 형식은 메뉴의 <strong>Video format</strong>에서 WebM 또는 MP4를 고릅니다(MP4는 MP4 녹화를 지원하는 브라우저에서만).
-                <strong>Time, scenario, legend</strong>를 켜 두면 저장본 왼쪽 위에 네트워크·시나리오·시뮬레이션 시각을, 오른쪽 아래에 화면에 떠 있는 범례를 적어 넣습니다.
-                녹화 중에는 지도 위쪽 가운데에 <strong>REC</strong> 카드(경과 시간과 <strong>Stop</strong> 버튼)가 뜨고, 2D·3D 를 바꾸거나 Edit 로 넘어가면 그때까지 녹화한 파일을 저장합니다.
-                2D 에서는 위성 배경 타일을 읽을 수 없어 저장본에서 빠집니다.</p>
-            <p class="i18n-en">The <strong>Tools</strong> menu in the top bar saves the map as it is on screen, in 2D or 3D.
-                <strong>Save PNG</strong> (<kbd>P</kbd>) saves one picture and <strong>Record video</strong> (<kbd>R</kbd>)
-                records until you press it again (up to 10 minutes). <strong>Video format</strong> in the menu picks WebM or MP4 (MP4 only where the browser can record it).
-                With <strong>Time, scenario, legend</strong> on, the saved file carries the network, scenario and simulation time at the top left and the legends on screen at the bottom right. While recording, a <strong>REC</strong> card with the
-                elapsed time and a <strong>Stop</strong> button sits at the top centre of the map;
-                switching between 2D and 3D or to Edit mode saves what was recorded so far. In 2D the satellite basemap
-                cannot be read back, so it is left out of pictures and recordings.</p>
+            <ul class="i18n-ko">
+                <li>상단바 <strong>Tools</strong> 메뉴에서 지금 보이는 지도를 저장합니다. 2D·3D 모두 됩니다.</li>
+                <li><strong>Save PNG</strong>(<kbd>P</kbd>)는 그림 한 장, <strong>Record video</strong>(<kbd>R</kbd>)는 다시 누를 때까지 녹화합니다(최대 10분). 영상 형식은 메뉴의 <strong>Video format</strong>에서 WebM 또는 MP4를 고릅니다(MP4는 MP4 녹화를 지원하는 브라우저에서만).</li>
+                <li><strong>Time, scenario, legend</strong>를 켜 두면 저장본 왼쪽 위에 네트워크·시나리오·시뮬레이션 시각을, 오른쪽 아래에 화면에 떠 있는 범례를 적어 넣습니다.</li>
+                <li>녹화 중에는 <strong>REC</strong> 표시와 경과 시간·<strong>Stop</strong>이 나옵니다. 녹화를 끝내 저장한 뒤 작업 화면을 전환하세요.</li>
+                <li>2D 에서는 위성 배경 타일을 읽을 수 없어 저장본에서 빠집니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li>The <strong>Tools</strong> menu in the top bar saves the map as it is on screen, in 2D or 3D.</li>
+                <li><strong>Save PNG</strong> (<kbd>P</kbd>) saves one picture and <strong>Record video</strong> (<kbd>R</kbd>) records until you press it again (up to 10 minutes). <strong>Video format</strong> in the menu picks WebM or MP4 (MP4 only where the browser can record it).</li>
+                <li>With <strong>Time, scenario, legend</strong> on, the saved file carries the network, scenario and simulation time at the top left and the legends on screen at the bottom right.</li>
+                <li>Recording shows <strong>REC</strong>, elapsed time and <strong>Stop</strong>. Stop and save the recording before changing workspace.</li>
+                <li>In 2D the satellite basemap cannot be read back, so it is left out of pictures and recordings.</li>
+            </ul>
         </section>
 
         <!-- ================================================== 지도/검색 -->
@@ -1345,17 +1183,20 @@
             </ul>
 
             <h3><span class="i18n-ko">검색</span><span class="i18n-en">Search</span></h3>
-            <p class="i18n-ko">상단바 <strong>Search</strong>(<kbd>Ctrl</kbd>+<kbd>F</kbd>)를 누르면 검색 창이 열립니다. 창 위의 탭 두 개 옆에는 지금 친 말에 맞는 개수가 붙고,
-                <kbd>Tab</kbd>으로 탭을 바꿉니다. 창은 마지막에 쓴 탭으로 열립니다(처음에는 On the map).
-                <strong>On the map</strong> 탭은 ID에 그 글자가 들어 있는 객체를 보여 줍니다(정확히 일치하는 것이 먼저 옵니다). <kbd>↑</kbd><kbd>↓</kbd>로 고르고,
-                <kbd>Enter</kbd>나 클릭으로 그 위치로 확대해 이동하며 5초간 강조합니다. <kbd>Esc</kbd>로 창을 닫습니다.
-                <strong>Features</strong> 탭은 기능 이름을 몰라도 하고 싶은 일을 치면 그 기능이 있는 메뉴·탭을 열고 단추를 짚어 줍니다.</p>
-            <p class="i18n-en"><strong>Search</strong> in the top bar (<kbd>Ctrl</kbd>+<kbd>F</kbd>) opens the search window. Each of its
-                two tabs shows how many results match what you typed; <kbd>Tab</kbd> switches tabs, and the window opens on the
-                tab you used last (On the map the first time). <strong>On the map</strong> lists objects whose ID contains the
-                text, exact matches first. <kbd>↑</kbd><kbd>↓</kbd> move, <kbd>Enter</kbd> or a click zooms to it (highlighted for
-                five seconds), and <kbd>Esc</kbd> closes the window. In <strong>Features</strong>, type what you want to do and it
-                opens the menu or tab that has it and points at the button.</p>
+            <ul class="i18n-ko">
+                <li>상단바 <strong>Search</strong>(<kbd>Ctrl</kbd>+<kbd>F</kbd>)로 검색 창을 엽니다. 두 탭에는 검색어에 맞는 결과 수가 표시됩니다.</li>
+                <li><kbd>Tab</kbd>으로 탭을 바꿉니다. 창은 마지막에 쓴 탭으로 열립니다(처음에는 On the map).</li>
+                <li><strong>On the map</strong> 탭은 ID에 그 글자가 들어 있는 객체를 보여 줍니다(정확히 일치하는 것이 먼저 옵니다). <kbd>↑</kbd><kbd>↓</kbd>로 고르고, <kbd>Enter</kbd>나 클릭으로 그 위치로 확대해 이동하며 5초간 강조합니다.</li>
+                <li><kbd>Esc</kbd>로 창을 닫습니다.</li>
+                <li><strong>Features</strong> 탭은 기능 이름을 몰라도 하고 싶은 일을 치면 그 기능이 있는 메뉴·탭을 열고 단추를 짚어 줍니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li><strong>Search</strong> in the top bar (<kbd>Ctrl</kbd>+<kbd>F</kbd>) opens the search window.</li>
+                <li>Each of its two tabs shows how many results match what you typed; <kbd>Tab</kbd> switches tabs, and the window opens on the tab you used last (On the map the first time).</li>
+                <li><strong>On the map</strong> lists objects whose ID contains the text, exact matches first.</li>
+                <li><kbd>↑</kbd><kbd>↓</kbd> move, <kbd>Enter</kbd> or a click zooms to it (highlighted for five seconds), and <kbd>Esc</kbd> closes the window.</li>
+                <li>In <strong>Features</strong>, type what you want to do and it opens the menu or tab that has it and points at the button.</li>
+            </ul>
             <div class="tablewrap i18n-ko"><table>
                 <tr><th>입력</th><th>의미</th></tr>
                 <tr><td class="mono">1234</td><td>노드·링크·정류장·지도 위 차량·대중교통 노선 가운데 ID에 1234가 들어 있는 것을 모두 보여 줍니다.</td></tr>
@@ -1380,51 +1221,51 @@
 
         <!-- ================================================== 조회 -->
         <section id="inspect">
-            <h2><span class="ws-badge" style="--ws: var(--hue-inspect)">Inspect</span> <span class="i18n-ko">정보 조회</span><span class="i18n-en">Inspecting objects</span></h2>
+            <h2><span class="ws-badge" style="--ws: var(--hue-inspect)">Details</span> <span class="i18n-ko">정보 조회</span><span class="i18n-en">Viewing details</span></h2>
 
             <h3><span class="i18n-ko">차량</span><span class="i18n-en">Vehicles</span></h3>
-            <p class="i18n-ko">차량을 클릭하면(재생 중에도 됩니다) <strong>Vehicle Information</strong> 패널이 열리고 차종, 현재
-                위치(링크·차로), 속도 등의 상태가 표시됩니다. 재생을 계속하면 값이 실시간으로 갱신됩니다.
-                버스는 정류장에 서 있는 동안 승하차 인원도 함께 보입니다.</p>
+            <ul class="i18n-ko">
+                <li>차량을 클릭하면(재생 중에도 됩니다) <strong>Vehicle Information</strong> 패널이 열리고 차종, 현재 위치(링크·차로), 속도 등의 상태가 표시됩니다. 재생을 계속하면 값이 실시간으로 갱신됩니다.</li>
+                <li>버스는 정류장에 서 있는 동안 승하차 인원도 함께 보입니다.</li>
+            </ul>
             <ul class="i18n-ko">
                 <li><strong>Follow vehicle</strong>(트램은 <strong>Follow tram</strong>): 카메라가 해당 차량을 화면 가운데에 두고 따라가며,
-                    지도 위쪽 가운데에 <em>Following V &lt;id&gt;</em> 칩이 나옵니다. 따라가는 동안에도 확대·축소는 됩니다.
-                    칩의 이름을 누르면 차량 정보가 다시 열리고, ×를 누르면 따라가기가 끝납니다.</li>
+                    지도 위쪽 상태 표시에서 <em>Following</em>(따라가는 중), <em>Locating…</em>(위치 찾는 중), 출발 전, 운행 종료 또는 궤적 없음을 확인합니다. 따라가는 동안 확대·축소도 됩니다.
+                    기록된 궤적의 시작·끝 시각을 확인할 수 있으면 시나리오 시각(HH:MM:SS)과 <strong>Jump to departure</strong> / <strong>Jump to last position</strong> 버튼이 나옵니다. 이 버튼은 재생을 멈추고 해당 기록 시각으로 이동합니다.
+                    현재 위치가 있을 때 상태 표시의 이름을 누르면 차량 정보가 다시 열리고 ×는 따라가기를 끝냅니다. 실행 중 미리보기의 마지막 기록을 운행 종료로 판단하지 않습니다.</li>
                 <li><strong>Show route</strong>: 경로를 지도에 강조합니다. 대중교통 차량은 노선의 정해진 경로를, 그 밖의 차량은
                     기점·종점(OD)의 후보 경로를 보여 줍니다(기·종점 정보가 없으면 비활성화됩니다). 강조하는 동안
-                    <em>Showing route</em> 칩이 나오며, ×로 끕니다.</li>
+                    <em>Showing route</em> 상태가 나타나며 ×로 끕니다.</li>
                 <li><strong>BIMS</strong>: 버스·TRT 차량에만 있으며, <a href="#bims">Bus Information</a> 창을 엽니다.</li>
             </ul>
-            <p class="i18n-en">Clicking a vehicle (also while it plays) opens the <strong>Vehicle Information</strong>
-                panel with its type, current position (link and lane), speed, and other state, updating live as
-                playback continues. A bus standing at a stop also shows who got on and off.</p>
+            <ul class="i18n-en">
+                <li>Clicking a vehicle (also while it plays) opens the <strong>Vehicle Information</strong> panel with its type, current position (link and lane), speed, and other state, updating live as playback continues.</li>
+                <li>A bus standing at a stop also shows who got on and off.</li>
+            </ul>
             <ul class="i18n-en">
                 <li><strong>Follow vehicle</strong> (<strong>Follow tram</strong> for trams) — the camera keeps it in the
-                    middle of the map and a <em>Following V &lt;id&gt;</em> chip appears at the top centre. Zoom still
-                    works while following. Click the chip's name to reopen the vehicle, or its × to stop following.</li>
+                    middle of the map. The status shows <em>Following</em>, <em>Locating…</em>, <em>Not departed yet</em>, <em>Trip finished</em> or <em>No trajectory available</em>. Zoom remains available.
+                    Recorded trajectory bounds use scenario clock (HH:MM:SS); <strong>Jump to departure</strong> / <strong>Jump to last position</strong> pause and seek to those times.
+                    Click the name to reopen information when a current position exists, or × to stop following. The last preview sample is not treated as a finished trip.</li>
                 <li><strong>Show route</strong> — highlights its route on the map: the fixed route of its line for a
                     transit vehicle, otherwise the candidate routes for its origin and destination (disabled when it has
-                    none). A <em>Showing route</em> chip appears while it is on; its × hides the route.</li>
+                    none). A <em>Showing route</em> status appears while enabled; × hides the route.</li>
                 <li><strong>BIMS</strong> — buses and TRT only; opens the <a href="#bims">Bus Information</a> window.</li>
             </ul>
 
             <h3><span class="i18n-ko">링크 · 노드</span><span class="i18n-en">Links and nodes</span></h3>
-            <p class="i18n-ko">링크나 노드를 클릭하면 <strong>Network information</strong> 플로팅 패널이 열려 속성이
-                표시됩니다. 결과가 열려 있으면 링크 속성 아래 <strong>This result</strong>에 그 링크의 결과 값이 붙습니다:
-                <strong>Vehicle</strong>(링크를 끝까지 지난 차량 수, 들어왔다가 다 지나지 못한 차량이 있으면 들어온 수도 함께),
-                <strong>Mean speed</strong>(km/h), <strong>Mean travel time</strong>(s), <strong>Mean delay</strong>(차량 한 대당 s).
-                이 값은 서버에 남아 있는 마지막 실행의 결과에서 계산하므로, 방금 끝난 실행이나 <strong>Load last result</strong>로 연 결과에서만 보입니다.
-                신호가 설치된 노드에서는 적용 중인 신호계획(주기·옵셋)이 함께 표시되고,
-                <strong>🚦 View signal plan</strong> 버튼으로 현시 구성 다이어그램을 팝업으로 볼 수
-                있습니다.</p>
-            <p class="i18n-en">Clicking a link or node opens the floating <strong>Network information</strong>
-                panel with its attributes. With a result open, a link also gets <strong>This result</strong> rows:
-                <strong>Vehicle</strong> (vehicles that passed the whole link, plus how many entered if some did not
-                finish it), <strong>Mean speed</strong> (km/h), <strong>Mean travel time</strong> (s) and
-                <strong>Mean delay</strong> (s per vehicle). They come from the last run stored on the server, so they appear
-                for a run that just finished or a result opened with <strong>Load last result</strong>.
-                Signalized nodes also show the plan in effect (cycle and offset),
-                and the <strong>🚦 View signal plan</strong> button opens a phase diagram.</p>
+            <ul class="i18n-ko">
+                <li>링크나 노드를 클릭하면 <strong>Network information</strong> 플로팅 패널이 열려 속성이 표시됩니다.</li>
+                <li><strong>This result</strong>(결과가 열렸을 때 링크 속성 아래):<ul><li><strong>Vehicle</strong>: 링크를 끝까지 지난 차량 수. 미완주 차량이 있으면 들어온 수도 표시</li><li><strong>Mean speed</strong>: km/h</li><li><strong>Mean travel time</strong>: s</li><li><strong>Mean delay</strong>: 차량 한 대당 s</li></ul></li>
+                <li>이 값은 서버에 남아 있는 현재 실행의 결과에서 계산하므로, 방금 끝난 실행이나 <strong>Results › Current result › Load result</strong>로 연 결과에서만 보입니다.</li>
+                <li>신호가 설치된 노드에서는 적용 중인 신호계획(주기·옵셋)이 함께 표시되고, <strong>🚦 View signal plan</strong> 버튼으로 현시 구성 다이어그램을 팝업으로 볼 수 있습니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li>Clicking a link or node opens the floating <strong>Network information</strong> panel with its attributes.</li>
+                <li><strong>This result</strong> (below link attributes when a result is open):<ul><li><strong>Vehicle</strong>: vehicles that passed the whole link; also entrants if some did not finish</li><li><strong>Mean speed</strong>: km/h</li><li><strong>Mean travel time</strong>: s</li><li><strong>Mean delay</strong>: s per vehicle</li></ul></li>
+                <li>They come from the current run stored on the server, so they appear for a run that just finished or the result opened with <strong>Results › Current result › Load result</strong>.</li>
+                <li>Signalized nodes also show the plan in effect (cycle and offset), and the <strong>🚦 View signal plan</strong> button opens a phase diagram.</li>
+            </ul>
 
             <h3><span class="i18n-ko">정류장 · 대중교통</span><span class="i18n-en">Bus stops, subway stations and transit</span></h3>
             <ul class="i18n-ko">
@@ -1433,7 +1274,7 @@
                 <li>Display 패널에서 <strong>Bus stop pax</strong> 표시를 켜면 재생 중 각 정류장의
                     대기 승객 수가 배지로 표시됩니다.</li>
                 <li>지하철역(<strong>Rail network</strong>를 켰을 때)을 클릭하면 역 팝오버가 열립니다. 방향별로 정차 중인 열차나 다음 열차까지 남은 시간과
-                    기다리는 인원, 직전 열차의 하차·승차 인원이 보이며, <strong>View inside (3D)</strong>는 <a href="#view-3d">3D 보기</a>에서 역 안으로 들어갑니다.</li>
+                    기다리는 인원, 직전 열차의 하차·승차 인원이 보이며, <strong>View inside (3D)</strong>는 <a href="#view-3d">3D 화면</a>에서 역 안으로 들어갑니다.</li>
             </ul>
             <ul class="i18n-en">
                 <li>Clicking a bus stop opens the BIMS bus stop view, and the Network information
@@ -1447,35 +1288,48 @@
             </ul>
 
             <h3><span class="i18n-ko">검지기 분석</span><span class="i18n-en">Detector analysis</span></h3>
-            <p class="i18n-ko">지도의 검지기 표시를 클릭하면 <strong>Detector Analysis</strong> 패널이 열립니다
-                (Edit 모드 Infra 탭의 Detectors에서 정의한 E1·E2·E3 검지기가 대상입니다).
-                <strong>Plot</strong> 탭은 시간에 따른 값의 변화를 그래프로, <strong>Data</strong> 탭은 원자료를 표로 보여 주며,
-                지표(Metric)와 집계 간격(Interval)을 골라 볼 수 있습니다. 검지기는 micro 링크에서만 기록됩니다.</p>
-            <p class="i18n-en">Clicking a detector marker on the map opens the <strong>Detector Analysis</strong>
-                panel (for the E1/E2/E3 detectors defined under Detectors in the Infra tab of Edit mode). The
-                <strong>Plot</strong> tab charts values over time and <strong>Data</strong> shows the raw table;
-                both follow the Metric and Interval selectors. Detectors only record on micro links.</p>
+            <ul class="i18n-ko">
+                <li>도로망 → 시설 → 검지기에서 정의한 E1·E2·E3 표식을 누르면 <strong>Detector Analysis</strong>가 열립니다.</li>
+                <li><strong>Plot</strong>: 시간에 따른 값의 변화 그래프. <strong>Data</strong>: 원자료 표.</li>
+                <li>지표(Metric)와 집계 간격(Interval)을 골라 볼 수 있습니다.</li>
+                <li>검지기는 micro 링크에서만 기록됩니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li>Click an E1/E2/E3 marker defined under Network → Facilities → Detectors to open <strong>Detector Analysis</strong>.</li>
+                <li><strong>Plot</strong>: values over time. <strong>Data</strong>: raw table.</li>
+                <li>Select Metric and Interval for either tab.</li>
+                <li>Detectors only record on micro links.</li>
+            </ul>
 
             <h3><span class="i18n-ko">이벤트</span><span class="i18n-en">Events</span></h3>
-            <p class="i18n-ko">Events 표시가 켜져 있으면 <strong>현재 재생 시점에 활성인</strong> 이벤트만 링크
-                위에 패턴으로 나타나며, 클릭하면 유형, 시간, 영향을 받는 차로 등을 보여 주는 상세 팝오버가 열립니다. 이벤트가 보이지 않는다면
-                대개 <em>아직 시작 시각 전이거나 이미 끝난</em> 경우입니다. 타임스텝을 이벤트 구간으로 옮겨 보세요.</p>
-            <p class="i18n-en">With Events enabled, only the events <strong>active at the current playback
-                time</strong> are drawn as a hatched band on their link; clicking one opens a popover with its
-                type, times, and affected lanes. If you see none, the usual reason is that the current time is
-                <em>before the event starts or after it ends</em> — scrub into the event's window.</p>
+            <ul class="i18n-ko">
+                <li><strong>Events</strong>를 켜면 현재 재생 시점에 활성인 이벤트만 링크 위에 패턴으로 표시됩니다.</li>
+                <li>클릭하면 유형, 시간, 영향을 받는 차로 등을 보여 주는 상세 팝오버가 열립니다.</li>
+                <li>이벤트가 보이지 않는다면 대개 <em>아직 시작 시각 전이거나 이미 끝난</em> 경우입니다. 타임스텝을 이벤트 구간으로 옮겨 보세요.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li>With <strong>Events</strong> enabled, only events active at the current playback time appear as hatched bands on their links.</li>
+                <li>Click one for its type, times and affected lanes.</li>
+                <li>If you see none, the usual reason is that the current time is <em>before the event starts or after it ends</em> — scrub into the event's window.</li>
+            </ul>
         </section>
 
         <!-- ================================================== 요약 -->
         <section id="summary">
             <h2><span class="ws-badge" style="--ws: var(--hue-summary)">Analyze</span> <span class="i18n-ko">결과 요약 (Summary)</span><span class="i18n-en">Result summary</span></h2>
+            <p class="i18n-ko">요약 지표·링크 순위와 링크 정보의 결과 통계는 <strong>전체 실행</strong> 기준입니다. 순위 열 제목은 선택한 실제 수량과 단위를 표시합니다(차량 대수, 차로 변경 제약 기록 건수, 속도 저하율 %). 비교 수치는 천 단위 구분과 일관된 소수 자릿수를 사용하며 ID에는 구분 기호를 넣지 않습니다. 메뉴에서 열면 패널 제목으로 키보드 초점이 이동하며 지도 단축키는 계속 사용할 수 있습니다.</p>
+            <p class="i18n-en">Summary figures, link rankings and link-inspector result statistics cover the <strong>Whole run</strong>. Ranking headers name the selected quantity and unit (vehicles, constrained lane-change records, or speed drop %). Measurements use grouped thousands and consistent precision; IDs are never grouped. Opening a panel from the menu focuses its heading without blocking map shortcuts.</p>
+            <p class="i18n-ko">네 지표는 큰 숫자 카드 대신 <strong>지표 | 값 | 단위 | 의미</strong> 표로 나란히 읽습니다. 의미를 누르면 상세 정의와 장시간 정지 기준을 펼칠 수 있습니다. 지도 이동은 아래 <strong>상위 링크</strong>의 행을 누릅니다. 검지기 요약·NextAssess 상단 지표·NextDTA 실행/네트워크 요약·Assistant 수치 요약도 표 형식이며, 결과 비교는 기존 비교표를 유지합니다.</p>
+            <p class="i18n-en">Read the four figures in a <strong>Metric | Value | Unit | Meaning</strong> table instead of large-number cards. Expand a meaning to inspect its definition and long-stop thresholds. Use a <strong>Top links</strong> row to locate a link on the map. Detector summaries, NextAssess metrics, NextDTA run/network summaries and Assistant numeric summaries also use tables; result comparison keeps its existing comparison table.</p>
 
-            <p class="i18n-ko">결과를 불러온 뒤 상단바 <strong>Tools → Summary</strong>를 누르면 작은 요약 창이 열립니다(다시 누르면 닫힙니다).
-                맨 위 한 줄에 네트워크, 시나리오, 시간대(길이), 실행한 날짜와 시각이 나와 어느 결과의 요약인지 알 수 있습니다.
-                그 아래에 네 지표와 정의가 있습니다.</p>
-            <p class="i18n-en">After a result is loaded, <strong>Tools → Summary</strong> in the top bar opens a small summary
-                (press it again to close). Its first line names the network, scenario, time window (with its length) and when
-                the run was made, so you know which result it describes. Four figures and their definitions follow.</p>
+            <ul class="i18n-ko">
+                <li>결과를 불러온 뒤 상단바 <strong>Tools → Summary</strong>를 누르면 작은 요약 창이 열립니다(다시 누르면 닫힙니다).</li>
+                <li>맨 위 한 줄에 네트워크, 시나리오, 시간대(길이), 실행한 날짜와 시각이 나와 어느 결과의 요약인지 알 수 있습니다. 그 아래에 네 지표와 정의가 있습니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li>After a result is loaded, <strong>Tools → Summary</strong> in the top bar opens a small summary (press it again to close).</li>
+                <li>Its first line names the network, scenario, time window (with its length) and when the run was made, so you know which result it describes. Four figures and their definitions follow.</li>
+            </ul>
             <div class="tablewrap i18n-ko"><table>
                 <tr><th>지표</th><th>정의</th></tr>
                 <tr><td><strong>Vehicle</strong></td><td>실행 동안 생성된 차량 수</td></tr>
@@ -1508,38 +1362,38 @@
                 <tr><td><strong>Observed speed</strong></td><td>A section shown when the network has observed data (<span class="mono">observed/linkmap.json</span> and a typical-speed profile, made with <span class="mono">tools/its_observed.py</span>): matched links, bias, RMSE and MAPE over 5-minute steps. A step counts when it has 3 or more observed days and 300 veh·s of simulated traffic. The link panel shows that link's observed speed and the gap.</td></tr>
                 <tr><td><strong>TTI / PTI / BTI</strong></td><td>Shown under This result in the Network information panel when you click a link. PTI is the 95th percentile of each vehicle's travel time ÷ free-flow travel time; BTI is how far that sits above the mean. These are usually measured across days; here they measure the spread between vehicles within one run. A link needs 5 or more vehicles.</td></tr>
             </table></div>
-            <p class="i18n-ko">아래 <strong>Top links</strong>는 고른 기준으로 먼저 볼 링크 5개와 그 값을 보여 줍니다. 기준은
-                <strong>Long stops</strong>(장시간 정지 차량 수), <strong>Lane-change limits</strong>(차로 변경이 제약된 기록 수),
-                <strong>Reroutes</strong>(우회한 차량 수), <strong>Speed drop</strong>(자유속도 대비 평균 속도 저하율), 통행시간 지표가 있을 때는 <strong>TTI</strong>, 실측 비교가 있을 때는 <strong>Observed gap</strong>(실측과 차이가 큰 순, 비교 칸 3개 이상)입니다.
-                행을 누르면 지도가 그 링크로 이동하고 Network information 패널에 링크의 결과 값이 열립니다.
-                대중교통·도로 서비스수준(LOS)·안전 지표처럼 자세한 분석은 창 아래 <strong>Open NextAssess</strong>로 같은 네트워크를 NextAssess 에서 엽니다
-                (NextAssess 가 없는 배포판에서는 이 줄이 보이지 않습니다). 요약 기능이 생기기 전에 서버에 저장된 결과는 Summary가 꺼져 있으므로, 다시 실행해야 볼 수 있습니다.</p>
-            <p class="i18n-en"><strong>Top links</strong> below lists the five links to look at first under the chosen
-                criterion, with their values: <strong>Long stops</strong> (long-stopped vehicles), <strong>Lane-change
-                limits</strong> (constrained lane-change records), <strong>Reroutes</strong> (rerouted vehicles) or
-                <strong>Speed drop</strong> (mean speed below free-flow speed, as a share), <strong>TTI</strong> when the travel-time figures are there, and <strong>Observed gap</strong> (largest gap to observed speed first, 3 or more compared steps) with observed data. Clicking a row moves the map to that
-                link and opens its result values in the Network information panel. For detailed transit, road LOS and safety
-                indicators, <strong>Open NextAssess</strong> at the bottom opens the same network in NextAssess (the line is
-                hidden where NextAssess is not installed). A result stored on the server before the summary existed leaves
-                Summary disabled; run again to get one.</p>
+            <ul class="i18n-ko">
+                <li><strong>Top links</strong>: 선택한 기준의 상위 링크 5개와 값.<ul><li><strong>Long stops</strong>: 장시간 정지 차량 수</li><li><strong>Lane-change limits</strong>: 차로 변경 제약 기록 수</li><li><strong>Reroutes</strong>: 우회 차량 수</li><li><strong>Speed drop</strong>: 자유속도 대비 평균속도 저하율</li><li><strong>TTI</strong>: 통행시간 지표가 있을 때 표시</li><li><strong>Observed gap</strong>: 실측과 차이가 큰 순(비교 칸 3개 이상)</li></ul></li>
+                <li>행을 누르면 지도가 그 링크로 이동하고 Network information 패널에 링크의 결과 값이 열립니다.</li>
+                <li>대중교통·도로 서비스수준(LOS)·안전 지표처럼 자세한 분석은 창 아래 <strong>Open NextAssess</strong>로 같은 네트워크를 NextAssess 에서 엽니다 (NextAssess 가 없는 배포판에서는 이 줄이 보이지 않습니다).</li>
+                <li>요약 기능이 생기기 전에 서버에 저장된 결과는 Summary가 꺼져 있으므로, 다시 실행해야 볼 수 있습니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li><strong>Top links</strong>: five priority links and their values under the chosen criterion.<ul><li><strong>Long stops</strong>: long-stopped vehicle count</li><li><strong>Lane-change limits</strong>: constrained lane-change record count</li><li><strong>Reroutes</strong>: rerouted vehicle count</li><li><strong>Speed drop</strong>: mean-speed reduction relative to free-flow speed</li><li><strong>TTI</strong>: shown with travel-time figures</li><li><strong>Observed gap</strong>: largest gap to observed speed first (3 or more compared steps)</li></ul></li>
+                <li>Clicking a row moves the map to that link and opens its result values in the Network information panel.</li>
+                <li>For detailed transit, road LOS and safety indicators, <strong>Open NextAssess</strong> at the bottom opens the same network in NextAssess (the line is hidden where NextAssess is not installed).</li>
+                <li>A result stored on the server before the summary existed leaves Summary disabled; run again to get one.</li>
+            </ul>
         </section>
 
         <!-- ================================================== 입력 점검 -->
         <section id="input-files">
-            <h2><span class="i18n-ko">입력 파일 점검</span><span class="i18n-en">Inspecting input files</span></h2>
-            <p class="i18n-ko"><strong>Network 창의 Inspect input files</strong>(Run 모드)는 선택한 네트워크 폴더에 어떤 입력
-                파일이 있는지와 각 파일의 핵심 내용(규모·시간 범위 등)을 요약해 보여 줍니다. 재생 결과가
-                예상과 다를 때 "어떤 입력으로 실행했는지"를 먼저 확인하는 데 사용합니다. 입력을 고쳐야
-                한다면 <a class="doc-cross" href="editor-guide.html"
-                data-local="editor-guide.html"
-               >Edit 모드</a>로
-                전환하세요.</p>
-            <p class="i18n-en"><strong>Inspect input file</strong> in the Network dialog (Run mode) summarizes which input
-                files the selected network folder contains and the gist of each (size, time range, and so on).
-                Use it to answer "what exactly did this run use?" when a result looks wrong. To change an input,
-                switch to <a class="doc-cross" href="editor-guide.html"
-                data-local="editor-guide.html"
-               >Edit mode</a>.</p>
+            <h2><span class="i18n-ko">입력 파일 점검</span><span class="i18n-en">Viewing input files</span></h2>
+            <ul class="i18n-ko">
+                <li>네트워크 창의 <strong>View input file</strong>로 현재 폴더 입력을 확인합니다. 실행 당시 입력은 <strong>실행 상세</strong>·실험 기록·진단 묶음에서 구분합니다.</li>
+                <li>수정은 <a href="editor-guide.html">도로망·수요·시나리오 가이드</a>를 따르고 새 실행 전 실험 스냅샷을 확인합니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li><strong>View input file</strong> in the Network dialog describes the current folder. Use <strong>Run detail</strong>, experiment records or diagnostics for the inputs actually used by a run.</li>
+                <li>Follow the <a href="editor-guide.html">network, demand and scenario guide</a> to edit; inspect experiment snapshots before a new run.</li>
+            </ul>
+        </section>
+        <section id="other-tools">
+            <h2>NextDTA · NextAssess</h2>
+            <p class="i18n-ko">NextDTA는 동적 통행배정 도구입니다. <strong>1 · 수요·시간 / 2 · 경로 선택 / 3 · 수렴 방식 / 4 · 수렴 조건</strong> 네 탭에서 OD·시간, 후보 경로, 갱신 방식, 수렴 지표·임계값·연속 반복 횟수를 확인합니다. 실행 후 반복 차수를 고르면 지도·경로 분석이 해당 반복을 따릅니다. 시뮬레이션 횟수와 배정 반복 횟수는 다릅니다.</p>
+            <p class="i18n-en">NextDTA performs dynamic traffic assignment. Review <strong>1 · Demand and time / 2 · Route choice / 3 · Update scheme / 4 · Convergence criteria</strong>: OD/time, candidate routes, update scheme, then convergence indicators, thresholds and consecutive iterations. Selecting a completed iteration updates map/route analysis. Simulation count and assignment iterations are different.</p>
+            <p class="i18n-ko">NextAssess는 도로·대중교통·안전 등을 분석합니다. 단계 메뉴로 입력·분석 설정·실행·결과를 따라가고 분석 모듈의 탭에서 상세를 확인합니다. 해당 단계에 없는 빈 패널은 표시하지 않습니다. <strong>지표 | 값 | 단위 | 의미</strong>와 정의를 읽고 현재 재생 시점·전체 실행·분석 기간 중 어느 기준인지 확인합니다. 요약의 <strong>Open NextAssess</strong>로 같은 네트워크를 엽니다.</p>
+            <p class="i18n-en">NextAssess analyses road, transit and safety results. Follow its step menu through inputs, analysis settings, execution and results; inspect module tabs. Empty panels unrelated to the active step stay hidden. Read <strong>Metric | Value | Unit | Meaning</strong> and check whether it covers replay time, the whole run or an analysis period. <strong>Open NextAssess</strong> in Summary opens the same network.</p>
         </section>
 
         <hr class="divider">
@@ -1551,17 +1405,16 @@
             <h3><span class="i18n-ko">차량이 안 보여요</span><span class="i18n-en">I can't see any vehicles</span></h3>
             <ul class="i18n-ko">
                 <li>결과 DB가 로드되었는지(Simulation 패널의 상태 표시), 재생 시점이 시나리오 시간 범위 안인지 확인하세요.</li>
-                <li>Edit 모드로 전환했다가 돌아왔다면 결과가 화면에서 내려가 있습니다. <strong>Simulation › Load last result</strong>로 다시 여세요.</li>
+                <li>결과 → NextSIM 결과 이력에서 완료 실행을 골라 다시 불러올 수 있습니다.</li>
                 <li>Display 창 <strong>Vehicles</strong> 탭의 <strong>Micro / Meso vehicle</strong>이 꺼져 있지 않은지 확인하세요.</li>
                 <li>큰 DB는 구간별로 로드되므로, 방금 이동한 시점의 데이터가 아직 로드 중일 수 있습니다.</li>
-                <li>아주 많이 축소한 상태에서는 차량 한 대가 1픽셀 미만이 되어, 대신 링크 혼잡도 히트맵이
+                <li>아주 많이 축소한 상태에서는 차량 한 대가 1픽셀 미만이 되어, 대신 링크 혼잡도 색상 지도이
                     표시됩니다(집계 데이터가 있는 경우). 조금 확대하면 차량이 다시 표시됩니다.</li>
             </ul>
             <ul class="i18n-en">
                 <li>Check that a result DB is loaded (status in the Simulation panel) and that the current time is
                     inside the scenario's range.</li>
-                <li>After a trip to Edit mode the result is cleared from the screen — reopen it with
-                    <strong>Simulation › Load last result</strong>.</li>
+                <li>Reopen a completed run under Results → NextSIM result history if needed.</li>
                 <li>Check that <strong>Micro vehicle</strong> / <strong>Meso vehicle</strong> are still
                     enabled in the Display panel.</li>
                 <li>Large DBs load in chunks — the data for the time you just jumped to may still be loading.</li>
@@ -1570,24 +1423,25 @@
             </ul>
 
             <h3><span class="i18n-ko">축소하면 차량이 사라지는 이유는?</span><span class="i18n-en">Why do vehicles thin out when I zoom out?</span></h3>
-            <p class="i18n-ko">차량 표시는 두 가지 기준에 따라 자동으로 조절됩니다. 화면에서 차량 한 대가
-                <strong>1픽셀보다 작아지면</strong> 개별 차량보다 링크 혼잡도 히트맵이 상황을 더 정확하게 보여 주므로
-                히트맵으로 바뀝니다(대체할 집계 데이터가 없으면 바뀌지 않습니다). 또한 화면 안의 차량이
-                <strong>6,000대를 넘으면</strong> 일부만 표본으로 그려 프레임률을 유지합니다. 도시 전체가 한 화면에
-                들어오는 배율에서도 대개는 모든 차량이 그대로 보입니다.</p>
-            <p class="i18n-en">Vehicle drawing adapts on two axes. When a vehicle would be
-                <strong>smaller than one pixel</strong> on screen, the link congestion heatmap is the more
-                accurate picture and is drawn instead (this substitution is skipped when there is no aggregate
-                data to show). Separately, when more than <strong>6,000 vehicles</strong> are in view, a sample
-                is drawn to hold the frame rate. At a zoom that fits a whole city on screen you normally still
-                see all of them.</p>
+            <ul class="i18n-ko">
+                <li>화면에서 차량 한 대가 <strong>1픽셀보다 작아지면</strong> 개별 차량보다 링크 혼잡도 색상 지도이 상황을 더 정확하게 보여 주므로 색상 지도으로 바뀝니다(대체할 집계 데이터가 없으면 바뀌지 않습니다).</li>
+                <li>또한 화면 안의 차량이 <strong>6,000대를 넘으면</strong> 일부만 표본으로 그려 프레임률을 유지합니다.</li>
+                <li>도시 전체가 한 화면에 들어오는 배율에서도 대개는 모든 차량이 그대로 보입니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li>When a vehicle would be <strong>smaller than one pixel</strong> on screen, the link congestion heatmap is the more accurate picture and is drawn instead (this substitution is skipped when there is no aggregate data to show).</li>
+                <li>Separately, when more than <strong>6,000 vehicles</strong> are in view, a sample is drawn to hold the frame rate. At a zoom that fits a whole city on screen you normally still see all of them.</li>
+            </ul>
 
             <h3><span class="i18n-ko">큰 네트워크에서 지도가 느려요</span><span class="i18n-en">The map is slow on a large network</span></h3>
-            <p class="i18n-ko">네트워크는 규모와 무관하게 항상 캔버스로 그려지며, 뷰포트 컬링과 배율별 LOD를 사용해
-                수만 개 링크 규모까지 부드럽게 동작합니다. 차량은 전용 레이어에서 WebGL2로 그리며, WebGL2를 지원하지 않는 브라우저에서는 자동으로 Canvas 2D를 사용합니다.</p>
-            <p class="i18n-en">The network is always drawn on canvas regardless of size, using viewport culling
-                and zoom-based level of detail; it stays smooth into the tens of thousands of links. Vehicles are
-                drawn on their own layer with WebGL2, falling back to Canvas 2D on browsers without it.</p>
+            <ul class="i18n-ko">
+                <li>네트워크는 규모와 무관하게 항상 캔버스로 그려지며, 뷰포트 컬링과 배율별 LOD를 사용해 수만 개 링크 규모까지 부드럽게 동작합니다.</li>
+                <li>차량은 전용 레이어에서 WebGL2로 그리며, WebGL2를 지원하지 않는 브라우저에서는 자동으로 Canvas 2D를 사용합니다.</li>
+            </ul>
+            <ul class="i18n-en">
+                <li>The network is always drawn on canvas regardless of size, using viewport culling and zoom-based level of detail; it stays smooth into the tens of thousands of links.</li>
+                <li>Vehicles are drawn on their own layer with WebGL2, falling back to Canvas 2D on browsers without it.</li>
+            </ul>
 
             <h3><span class="i18n-ko">이벤트가 지도에 안 나타나요</span><span class="i18n-en">Events don't show on the map</span></h3>
             <ul class="i18n-ko">
@@ -1595,14 +1449,14 @@
                 <li>이벤트는 <strong>활성 시간대에만</strong> 그려집니다. 이벤트 시각은 선택한 시나리오의 시작
                     시각을 기준으로 한 오프셋으로 해석됩니다. 예를 들어 08:00에 시작하는 시나리오에서 08:05에 시작하는 이벤트는
                     재생 300초 지점부터 보입니다.</li>
-                <li>시나리오를 바꾸면 이벤트가 새 기준으로 다시 해석되므로, 재생 전에 목표 시나리오를 먼저 고르세요.</li>
+                <li>현재 결과에 기록된 시나리오·이벤트를 확인하세요. 다음 실행용 시나리오를 바꾸어도 현재 재생 기준은 바뀌지 않습니다.</li>
             </ul>
             <ul class="i18n-en">
                 <li>Check that <strong>Event</strong> is enabled in the Display panel.</li>
                 <li>Events are drawn <strong>only while they are active</strong>. Their times are offsets from
                     the selected scenario's start, so an event starting at 08:05 in a scenario that starts at
                     08:00 appears 300 s into playback.</li>
-                <li>Switching scenarios re-resolves event times — pick the target scenario before replaying.</li>
+                <li>Check the scenario and events recorded with this result. Choosing a scenario for the next run does not change the current replay context.</li>
             </ul>
 
             <h3><span class="i18n-ko">지도가 안 움직여요</span><span class="i18n-en">The map won't pan</span></h3>
@@ -1612,31 +1466,24 @@
                 minimap also moves the view.</p>
 
             <h3><span class="i18n-ko">네트워크·수요를 고치고 다시 실행하고 싶어요</span><span class="i18n-en">I want to change the network or demand and re-run</span></h3>
-            <p class="i18n-ko">상단바의 <strong>Edit</strong>으로 전환해 입력을 수정하고 저장한 뒤 <strong>Run</strong>으로 돌아와
-                <strong>Simulation › Run Selected Network</strong>를 다시 실행하면 됩니다. 저장하지 않은 변경이 있으면
-                Run으로 전환할 때 <strong>Discard</strong> / <strong>Save &amp; switch</strong> 중 무엇을 할지 묻습니다. 자세한 편집
-                방법은 <a class="doc-cross" href="editor-guide.html"
-                data-local="editor-guide.html"
-               >Edit 모드
-                가이드</a>를 참고하세요.</p>
-            <p class="i18n-en">Switch to <strong>Edit</strong> in the top bar, change and save the inputs, switch back
-                to <strong>Run</strong>, and run <strong>Simulation › Run Selected Network</strong> again. If anything is
-                still unsaved when you switch back, you are asked to <strong>Discard</strong> or
-                <strong>Save &amp; switch</strong>. See the
-                <a class="doc-cross" href="editor-guide.html"
-                data-local="editor-guide.html"
-               >Edit mode
-                guide</a> for editing details.</p>
+            <ol class="steps i18n-ko">
+                <li>도로망·수요·시나리오 단계에서 원본 입력을 수정하고 저장합니다.</li>
+                <li>실험 단계에서 저장된 스냅샷과 실행할 설정을 확인합니다.</li>
+                <li>실행 점검을 읽고 새 실행을 만듭니다.</li>
+            </ol>
+            <ol class="steps i18n-en">
+                <li>Edit/save source inputs under Network, Demand and Scenario.</li>
+                <li>Inspect the experiment's saved snapshot and target settings.</li>
+                <li>Read Run check and create a new run.</li>
+            </ol>
+            <p class="i18n-ko">편집 방법: <a href="editor-guide.html">입력 가이드</a>.</p>
+            <p class="i18n-en">Editing details: <a href="editor-guide.html">Input guide</a>.</p>
         </section>
 
         <footer>
-            NextSIM Run Mode Guide · KAIST AIxMobility Lab —
-            <span class="i18n-ko">입력 편집은 <a class="doc-cross" href="editor-guide.html"
-                data-local="editor-guide.html"
-               >Edit 모드 가이드</a>를 보세요.</span>
-            <span class="i18n-en">For authoring inputs, see the <a class="doc-cross" href="editor-guide.html"
-                data-local="editor-guide.html"
-               >Edit mode guide</a>.</span>
+            NextSIM Experiment &amp; Results Guide · KAIST AIxMobility Lab —
+            <span class="i18n-ko"><a href="editor-guide.html">도로망·수요·시나리오 가이드</a></span>
+            <span class="i18n-en"><a href="editor-guide.html">Network, demand and scenario guide</a></span>
         </footer>
     </main>
 </div>
@@ -1676,26 +1523,5 @@
         });
     })();
 
-    // 한/영 전환: 처음 언어는 머리의 스크립트가 정한다(고른 언어 → 브라우저 언어 → 영어).
-    // 버튼으로 고른 언어만 저장해 두 가이드가 다음에도 그 언어로 열린다. 예전 키(nextsim-doc-lang)도
-    // 함께 써서 개요·설치·NextCI 문서가 같은 언어를 따른다.
-    (function () {
-        const root = document.documentElement;
-        const buttons = Array.from(document.querySelectorAll('.lang-switch button[data-lang]'));
-        if (!buttons.length) return;
-        const apply = (lang) => {
-            root.setAttribute('data-lang', lang);
-            root.setAttribute('lang', lang);
-            buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
-        };
-        apply(root.getAttribute('data-lang') === 'ko' ? 'ko' : 'en');
-        buttons.forEach(b => b.addEventListener('click', () => {
-            const lang = b.dataset.lang === 'ko' ? 'ko' : 'en';
-            apply(lang);
-            try {
-                window.localStorage.setItem('nextsim-doc-lang-choice', lang);
-                window.localStorage.setItem('nextsim-doc-lang', lang);
-            } catch (e) { /* 무시 */ }
-        }));
-    })();
 </script>
+<script src="guideShell.js"></script>
