@@ -563,7 +563,7 @@
                 <tr><th>화면</th><th>Assistant 역할</th></tr>
                 <tr><td>홈</td><td>네트워크 설명과 알맞은 화면 안내</td></tr>
                 <tr><td>NextSIM</td><td>네트워크·수요·시나리오 입력 도움말과 편집 제안, 빠른 시뮬레이션과 NextSIM 결과 분석</td></tr>
-                <tr><td>내장 NextScenario · NextAssess · NextDTA</td><td>각 도구의 전용 작업 화면을 사용합니다. Assistant가 모든 도구의 설정·결과를 대신 조작하지는 않습니다.</td></tr>
+                <tr><td>내장 NextScenario · NextAssess · NextDTA</td><td>도구마다 전용 작업 화면을 씁니다. Assistant가 모든 도구의 설정·결과를 대신 조작하지는 않습니다.</td></tr>
             </table></div>
             <div class="tablewrap i18n-en"><table>
                 <tr><th>Screen</th><th>Assistant role</th></tr>
@@ -591,9 +591,9 @@
                     <tr><td>Moving the screen</td><td>"Go to 08:15", "Show this intersection in 3D", "Save a picture of the map"</td></tr>
                 </tbody>
             </table></div>
-            <p class="i18n-ko">기본 작업 순서는 <strong>네트워크 → 수요 → 시나리오 → 실험 → 결과</strong>입니다. 실험의 설정·반복 시드·실행 대기열은 <strong>실험</strong>, 저장된 실행 선택·비교·재생은 <strong>결과</strong>에서 다룹니다. Assistant의 실행 카드는 NextSIM 빠른 시뮬레이션용이며, NextScenario 실험 설정을 만드는 화면과 다릅니다.</p>
+            <p class="i18n-ko">기본 작업 순서는 <strong>네트워크 → 수요 → 시나리오 → 실험 → 결과</strong>입니다. 실험 설정과 반복 시드, 실행 대기열은 <strong>실험</strong>, 저장된 실행을 선택해 비교하거나 재생하는 일은 <strong>결과</strong>에서 다룹니다. Assistant 실행 카드는 NextSIM 빠른 시뮬레이션용입니다. NextScenario 실험 설정을 만드는 화면과는 다릅니다.</p>
             <p class="i18n-en">Follow <strong>Network → Demand → Scenario → Experiment → Results</strong>. Use <strong>Experiment</strong> for settings, repeated seeds and the run queue; use <strong>Results</strong> to select, compare and replay saved runs. Assistant run cards launch native NextSIM quick simulations, not NextScenario experiment settings.</p>
-            <p class="i18n-ko">AI 연결·데이터 전송 동의·실행 승인·편집 승인·파일 저장은 별개입니다. 편집은 먼저 미리보기로 적용되며, <strong>Accept</strong>로 받아도 파일에 자동 저장되지 않습니다. 단일 실행은 대화의 첫 승인 이후 바로 시작할 수 있고, 배치는 매번 승인을 요청합니다.</p>
+            <p class="i18n-ko">AI 연결, 데이터 전송 동의, 실행 승인, 편집 승인, 파일 저장은 서로 별개입니다. 편집은 먼저 미리보기로 적용되며 <strong>Accept</strong>로 받아도 파일에 자동 저장되지 않습니다. 단일 실행은 대화의 첫 승인 이후 바로 시작할 수 있지만 배치를 실행할 때는 매번 승인을 요청합니다.</p>
             <p class="i18n-en">AI connection, data consent, run approval, edit acceptance and file saving are separate decisions. Edits appear as previews first; <strong>Accept</strong> does not save them to disk. A single run can start automatically after the conversation’s first approval; every batch asks again.</p>
         </section>
 
@@ -603,9 +603,9 @@
             <ol class="steps i18n-ko">
                 <li>상단바의 <strong>Assistant</strong> 버튼을 누르거나 <kbd>Ctrl</kbd>+<kbd>J</kbd>로 패널을 엽니다.</li>
                 <li>연결 전에는 <strong>AI 연결 안 됨</strong>과 로컬 도움말이 보입니다. 도움말에는 키나 동의가 필요하지 않습니다.</li>
-                <li>AI를 쓰려면 톱니바퀴의 <strong>설정</strong>에서 연결 상태와 데이터 전송 범위를 확인합니다. API 연결은 구독 포함 사용량과 다르게 별도로 과금됩니다. 이 빌드에서 구독 연결을 사용할 수 없으면 로컬 도움말을 사용하세요.</li>
-                <li>AI 제공자 선택의 이름과 과금·지원 상태는 한 줄에 표시됩니다. 좁은 창에서 상태 설명이 잘리면 해당 행에 마우스를 올려 전체 설명을 확인합니다.</li>
-                <li>연결과 전송 동의가 완료된 경우 입력창에 질문을 쓰고 <kbd>Enter</kbd>로 보냅니다. <kbd>Shift</kbd>+<kbd>Enter</kbd>는 줄바꿈입니다. 연결하지 않았다면 로컬 도움말 검색을 사용합니다.</li>
+                <li>AI를 쓰려면 톱니바퀴의 <strong>설정</strong>에서 연결 상태와 데이터 전송 범위를 확인합니다. API 연결은 구독에 포함된 사용량과 달리 별도로 과금됩니다. 이 빌드에서 구독 연결을 쓸 수 없으면 로컬 도움말을 사용하세요.</li>
+                <li>AI 제공자 선택에서는 제공자 이름과 과금·지원 상태가 한 줄에 나옵니다. 좁은 창에서 상태 설명이 잘리면 그 행에 마우스를 올려 전체 설명을 봅니다.</li>
+                <li>연결하고 전송에 동의했으면 입력창에 질문을 쓰고 <kbd>Enter</kbd>로 보냅니다. <kbd>Shift</kbd>+<kbd>Enter</kbd>는 줄바꿈입니다. 연결하지 않았다면 로컬 도움말 검색을 씁니다.</li>
             </ol>
             <ol class="steps i18n-en">
                 <li>Press <strong>Assistant</strong> in the top bar, or <kbd>Ctrl</kbd>+<kbd>J</kbd>.</li>
@@ -619,8 +619,8 @@
                 <tbody>
                     <tr><td>모델</td><td>제공자의 모델 이름. 비워 두면 기본 모델을 씁니다.</td></tr>
                     <tr><td>추론 강도</td><td>low · medium · high. 높을수록 오래 생각하고 토큰을 더 씁니다.</td></tr>
-                    <tr><td>답변당 도구 호출 수</td><td>답 하나에서 부를 수 있는 도구 수 (기본 12).</td></tr>
-                    <tr><td>대화당 토큰 수</td><td>대화 하나의 토큰 상한 (기본 1,000,000). 캐시에서 다시 읽은 토큰은 1/10로 셉니다. 넘으면 새 대화를 시작합니다.</td></tr>
+                    <tr><td>답변당 도구 호출 수</td><td>답 하나에서 부를 수 있는 도구 수(기본 12).</td></tr>
+                    <tr><td>대화당 토큰 수</td><td>대화 하나의 토큰 상한(기본 1,000,000). 캐시에서 다시 읽은 토큰은 1/10로 셉니다. 넘으면 새 대화를 시작합니다.</td></tr>
                 </tbody>
             </table></div>
             <div class="tablewrap i18n-en"><table>
@@ -651,10 +651,10 @@
                 <tr><th>위치·버튼</th><th>역할</th></tr>
                 <tr><td>Past conversation · New conversation</td><td>지난 대화 열기 · 새 대화 시작</td></tr>
                 <tr><td>상단 설정 · 넓히기</td><td>설정 열기 · 차트와 표를 넓게 보기</td></tr>
-                <tr><td>접기 · 닫기</td><td>패널 접기 · 닫기(대화 유지). AI 미연결 상태에서는 접어도 메시지 입력창이 나타나지 않습니다.</td></tr>
-                <tr><td>질문의 대상</td><td>현재 네트워크·시나리오·선택한 도로/교차로 또는 재생 중인 차량·시각을 사용합니다. “이 링크”, “지금”처럼 물을 때는 대상과 결과가 맞는지 확인합니다.</td></tr>
-                <tr><td>입력창</td><td><em>Ask, or type / for commands</em>. 답하는 동안 보내기가 <strong>Stop</strong>으로 바뀌며 답과 그 답이 시작한 실행을 함께 중단</td></tr>
-                <tr><td>연결·사용량</td><td>연결 상태를 표시합니다. 연결 방식과 모델은 설정에서 확인하고, AI 대화의 토큰 수와 <strong>Report a wrong answer</strong>는 아래 줄에서 확인합니다.</td></tr>
+                <tr><td>접기 · 닫기</td><td>패널 접기 · 닫기(대화 유지). AI에 연결하지 않았으면 접어도 메시지 입력창이 나타나지 않습니다.</td></tr>
+                <tr><td>질문의 대상</td><td>현재 네트워크와 시나리오, 선택한 도로/교차로 또는 재생 중인 차량·시각을 씁니다. “이 링크”, “지금”처럼 물을 때는 대상과 결과가 맞는지 확인합니다.</td></tr>
+                <tr><td>입력창</td><td><em>Ask, or type / for commands</em>. 답하는 동안 보내기가 <strong>Stop</strong>으로 바뀌며 답과 그 답이 시작한 실행을 함께 중단합니다.</td></tr>
+                <tr><td>연결·사용량</td><td>연결 상태를 표시합니다. 연결 방식과 모델은 설정에서 확인하고 AI 대화의 토큰 수와 <strong>Report a wrong answer</strong>는 아래 줄에서 봅니다.</td></tr>
             </table></div>
             <div class="tablewrap i18n-en"><table>
                 <tr><th>Location / control</th><th>Role</th></tr>
@@ -670,7 +670,7 @@
         <!-- ================================================== 질문 -->
         <section id="asking">
             <h2><span class="i18n-ko">질문과 결과 카드</span><span class="i18n-en">Questions and result cards</span></h2>
-            <p class="i18n-ko">자주 묻는 질문은 숫자를 카드로, 판단을 글로 답합니다. 카드의 숫자는 조회 결과 그대로이고, 글은 두세 문장으로 결론과 다음 할 일을 말합니다.</p>
+            <p class="i18n-ko">자주 묻는 질문에는 카드와 글로 답합니다. 카드의 숫자는 조회 결과 그대로입니다. 글은 판단을 맡아 두세 문장으로 결론과 다음 할 일을 말합니다.</p>
             <p class="i18n-en">Common questions are answered with a card for the numbers and a few sentences for the
                 judgement. The card holds the query result as it came back; the text gives the conclusion and a next step.</p>
             <ul class="i18n-ko">
@@ -692,7 +692,7 @@
             <h3 id="quick-answers"><span class="i18n-ko">AI 없이 도움말 찾기</span><span class="i18n-en">Find help without AI</span></h3>
             <ol class="steps i18n-ko">
                 <li>빈 대화의 도움말 검색에 “신호”, “버스전용차로”처럼 작업 이름을 입력합니다. 검색 전에는 전체 주제 목록을 표시하지 않습니다.</li>
-                <li>검색한 주제와 질문을 선택하면 짧은 답, 해당 조작을 짚는 <strong>보기</strong>, 설명서 링크가 열립니다. 현재 작업 단계에 맞는 추천 질문은 두 개입니다.</li>
+                <li>검색한 주제와 질문을 선택하면 짧은 답, 해당 조작을 가리키는 <strong>보기</strong>, 설명서 링크가 열립니다. 현재 작업 단계에 맞는 추천 질문은 두 개입니다.</li>
                 <li>작업 순서는 <strong>네트워크 → 수요 → 시나리오 → 실험 → 결과</strong>입니다. 정류장·노선은 네트워크, 차량·승객 OD와 차종은 수요에서 엽니다.</li>
                 <li>홈의 추천 질문은 관련 사용자 가이드를 엽니다. 언어는 화면의 <strong>EN / 한</strong> 또는 문서의 언어 선택과 함께 바뀝니다.</li>
             </ol>
@@ -702,11 +702,9 @@
                 <li>The workflow is <strong>Network → Demand → Scenario → Experiment → Results</strong>. Stops and lines belong to Network; vehicle and passenger OD and vehicle types belong to Demand.</li>
                 <li>Suggested questions on Home open the relevant guide. The screen’s <strong>EN / 한</strong> control and document language selection share the same preference.</li>
             </ol>
-            <p class="i18n-ko">로컬 도움말은 외부 전송·API 과금 없이 사용할 수 있습니다. AI에 연결하지 않은 상태에서는 메시지 입력창이 표시되지 않습니다.</p>
+            <p class="i18n-ko">로컬 도움말은 외부 전송·API 과금 없이 쓸 수 있습니다. AI에 연결하지 않은 상태에서는 메시지 입력창이 표시되지 않습니다.</p>
             <p class="i18n-en">Local help requires no external transmission or API billing. The message composer is hidden when AI is not connected.</p>
-            <div class="tip i18n-ko"><strong>어느 결과인지 확인하세요.</strong> 결과 카드 아래에는 그 결과의 네트워크·시나리오·시드가 적힙니다.
-                화면의 네트워크와 다른 결과라면 Assistant가 먼저 알려 줍니다. 답이 틀렸다고 생각되면 <strong>Report a wrong answer</strong>로
-                대화를 이 작업 폴더의 <code>.assistant/reports</code>에 남겨 주세요.</div>
+            <div class="tip i18n-ko"><strong>어느 결과인지 확인하세요.</strong> 결과 카드 아래에는 그 결과가 나온 네트워크와 시나리오, 시드가 적힙니다. 화면의 네트워크와 다른 결과라면 Assistant가 먼저 알려 줍니다. 답이 틀린 것 같으면 <strong>Report a wrong answer</strong>로 대화를 이 작업 폴더의 <code>.assistant/reports</code>에 남겨 주세요.</div>
             <div class="tip i18n-en"><strong>Check which result it is.</strong> Result cards name the network, scenario and
                 seed of the result underneath. If the result belongs to another network than the one on screen, the
                 Assistant says so first. If an answer looks wrong, <strong>Report a wrong answer</strong> keeps a copy of the
@@ -716,7 +714,7 @@
         <!-- ================================================== 명령 -->
         <section id="commands">
             <h2><span class="i18n-ko">/ 명령</span><span class="i18n-en">/ commands</span></h2>
-            <p class="i18n-ko"><strong>AI 연결과 전송 동의 후</strong> 메시지 입력창 맨 앞에 <code>/</code>를 치면 명령 목록이 뜹니다. 명령을 고른 뒤 인자를 입력하고 <kbd>Enter</kbd>로 보냅니다. 홈에서는 <code>/network</code>와 <code>/howto</code>만 제공됩니다. / 명령도 AI 요청이며 로컬 도움말 검색과 다릅니다.</p>
+            <p class="i18n-ko"><strong>AI 연결과 전송 동의 후</strong> 메시지 입력창 맨 앞에 <code>/</code>를 치면 명령 목록이 뜹니다. 명령을 고른 뒤 인자를 입력하고 <kbd>Enter</kbd>로 보냅니다. 홈에서는 <code>/network</code>와 <code>/howto</code>만 쓸 수 있습니다. / 명령도 AI 요청이며 로컬 도움말 검색과 다릅니다.</p>
             <p class="i18n-en"><strong>After AI connection and data consent</strong>, type <code>/</code> at the beginning of the message composer, choose a command, add arguments and press <kbd>Enter</kbd>. Home offers only <code>/network</code> and <code>/howto</code>. Slash commands are AI requests, not local-help searches.</p>
             <div class="tablewrap i18n-ko"><table>
                 <thead><tr><th>명령</th><th>인자</th><th>하는 일</th></tr></thead>
@@ -724,7 +722,7 @@
                     <tr><td><code>/summary</code></td><td></td><td>지금 결과의 KPI 카드와 한두 문장 판단</td></tr>
                     <tr><td><code>/bottleneck</code></td><td>[시간대] [개수]</td><td>지체가 큰 링크 순위, 지도에 번호 핀</td></tr>
                     <tr><td><code>/why</code></td><td>[링크 또는 노드 id] [시간대]</td><td>막히는 원인 추정과 근거, 하류 대기 행렬이면 시작점까지</td></tr>
-                    <tr><td><code>/compare</code></td><td>[실행 A] [실행 B]</td><td>두 실행 비교 (기본: 이전 실행과 지금 결과)</td></tr>
+                    <tr><td><code>/compare</code></td><td>[실행 A] [실행 B]</td><td>두 실행 비교(기본: 이전 실행과 지금 결과)</td></tr>
                     <tr><td><code>/run</code></td><td>[시나리오] [seed]</td><td>화면의 네트워크를 실행한 뒤 KPI 카드</td></tr>
                     <tr><td><code>/batch</code></td><td>[실행 수] [시나리오 A] [시나리오 B]</td><td>seed 여러 개로 반복해 평균과 95% 구간</td></tr>
                     <tr><td><code>/closure</code></td><td>&lt;링크 id&gt; [차로] [시작 시각] [지속 분]</td><td>차로를 막았을 때의 영향: 지체, 대기 행렬 범위, 우회, 회복. 입력 파일은 그대로</td></tr>
@@ -748,18 +746,13 @@
                     <tr><td><code>/howto</code></td><td>[task]</td><td>Steps to do that task in NextSIM</td></tr>
                 </tbody>
             </table></div>
-            <p class="i18n-ko">실행이 두 번 이상 필요한 요청(<code>/closure</code>, 여러 seed, 바꾸고 돌려서 비교)은 먼저 <strong>Experiment plan</strong>
-                카드를 보여 줍니다. 목표, 비교할 것, 시나리오, seed, 판단 지표, 실행 횟수를 확인하고 <strong>Start</strong>를 누르면
-                그 계획의 실행은 다시 묻지 않고 이어서 돕니다. <strong>Edit</strong>를 누르고 바꿀 내용을 말하면 계획을 다시 냅니다.
-                네트워크 편집은 지금처럼 변경 카드에서 따로 받습니다.</p>
+            <p class="i18n-ko">실행이 두 번 이상 필요한 요청(<code>/closure</code>, 여러 seed, 바꾸고 실행해서 비교)에는 먼저 <strong>Experiment plan</strong> 카드가 나옵니다. 목표, 비교할 것, 시나리오, seed, 판단 지표, 실행 횟수를 확인하고 <strong>Start</strong>를 누르면 그 계획의 실행은 다시 묻지 않고 이어집니다. <strong>Edit</strong>를 누르고 바꿀 내용을 말하면 계획을 다시 냅니다. 네트워크 편집은 지금처럼 변경 카드에서 따로 받습니다.</p>
             <p class="i18n-en">A request that needs two or more runs (<code>/closure</code>, several seeds, edit then run and
                 compare) first shows an <strong>Experiment plan</strong> card. Check the goal, what is compared, the scenario,
                 seeds, deciding metrics and the number of runs, then press <strong>Start</strong>: the runs of that plan follow
                 without asking again. Press <strong>Edit</strong> and say what to change to get a new plan. Edits to the
                 network are still accepted on their own change card.</p>
-            <p class="i18n-ko"><code>/why</code>의 원인은 실행 결과에 규칙을 적용해 읽은 추정입니다. 카드의 근거(대기 행렬이 링크를 채운 정도,
-                포화도 v/c, 녹색시간, 적신호 한 번보다 오래 기다린 차량 비율)를 함께 보세요. <code>/closure</code>는 같은 seed로 이벤트
-                없이 한 번, 있게 한 번을 사본에서 돌립니다. seed 하나의 작은 차이는 무작위 변동일 수 있습니다.</p>
+            <p class="i18n-ko"><code>/why</code>의 원인은 실행 결과에 규칙을 적용해 읽은 추정입니다. 카드의 근거(대기 행렬이 링크를 채운 정도, 포화도 v/c, 녹색시간, 적신호 한 번보다 오래 기다린 차량 비율)를 함께 보세요. <code>/closure</code>는 같은 seed로 이벤트 없이 한 번, 있게 한 번을 사본에서 실행합니다. seed 하나의 작은 차이는 무작위 변동일 수 있습니다.</p>
             <p class="i18n-en">The causes of <code>/why</code> are rule-based readings of the run, not measurements. Read them
                 with the evidence on the card (how full the queue made the link, v/c, green time, the share of vehicles that
                 waited longer than one red). <code>/closure</code> runs once without and once with the event, in copies, with
@@ -773,7 +766,7 @@
             <p class="i18n-en">Ask "run again with seed 2 and compare" to open a <strong>run card</strong>.</p>
             <ol class="steps i18n-ko">
                 <li>대화의 첫 실행은 카드의 <strong>Run</strong>을 눌러 시작합니다. 같은 대화의 다음 실행부터는 바로 시작합니다.</li>
-                <li>실행 카드에서 진행률을 확인합니다. 빠른 시뮬레이션은 <strong>결과 → NextSIM</strong>에서도 확인합니다.</li>
+                <li>실행 카드에서 진행률을 확인합니다. 빠른 시뮬레이션은 <strong>결과 → NextSIM</strong>에서도 볼 수 있습니다.</li>
                 <li>중단하려면 <strong>Stop run</strong>을 누릅니다.</li>
             </ol>
             <ol class="steps i18n-en">
@@ -782,11 +775,9 @@
                 <li>Press <strong>Stop run</strong> to stop it.</li>
             </ol>
             <ul class="i18n-ko">
-                <li>실행은 <em>저장된</em> 파일로 돕니다. 저장하지 않은 편집이 있으면 카드에 <strong>Run saved files</strong>와
-                    <strong>Save all &amp; run</strong>이 나옵니다. 뒤의 것은 모든 탭을 저장한 뒤 실행합니다.</li>
-                <li>새 결과가 지금 결과를 대신하고, 바로 전 결과는 비교용으로 남습니다(최근 두 개). 오래 둘 결과는 "이 결과 baseline으로 남겨줘"처럼 말하면 이름을 붙여 보관합니다.</li>
-                <li><strong>비교 카드</strong>는 두 실행의 KPI와 차이, 지체가 가장 많이 바뀐 링크를 보여 주고, 두 실행의 입력이 어디서 다른지 적습니다.
-                    시드만 다른 두 실행의 차이는 무작위 변동이므로 결론을 내리려면 <a href="#batch">배치 실험</a>을 쓰세요.</li>
+                <li>실행에는 <em>저장된</em> 파일을 씁니다. 저장하지 않은 편집이 있으면 카드에 <strong>Run saved files</strong>와 <strong>Save all &amp; run</strong>이 나옵니다. 뒤의 것은 모든 탭을 저장한 뒤 실행합니다.</li>
+                <li>새 결과가 지금 결과를 대신하고 바로 전 결과는 비교용으로 남습니다(최근 두 개). 오래 둘 결과는 "이 결과 baseline으로 남겨줘"처럼 말하면 이름을 붙여 보관합니다.</li>
+                <li><strong>비교 카드</strong>는 두 실행의 KPI와 차이, 지체가 가장 많이 바뀐 링크를 보여 주고 두 실행의 입력이 어디서 다른지 적습니다. 시드만 다른 두 실행의 차이는 무작위 변동이므로 결론을 내리려면 <a href="#batch">배치 실험</a>을 쓰세요.</li>
             </ul>
             <ul class="i18n-en">
                 <li>Runs use the <em>saved</em> files. With unsaved edits the card offers <strong>Run saved files</strong> and
@@ -802,16 +793,15 @@
         <!-- ================================================== 배치 -->
         <section id="batch">
             <h2><span class="i18n-ko">배치 실험</span><span class="i18n-en">Batch experiments</span></h2>
-            <p class="i18n-ko">같은 입력을 시드만 바꿔 여러 번 돌리고, KPI마다 평균과 95% 신뢰구간, 최솟값–최댓값을 냅니다.
-                "시드 5개로 반복해서 평균 보여줘"나 <code>/batch</code>로 시작합니다.</p>
+            <p class="i18n-ko">같은 입력을 시드만 바꿔 여러 번 실행하고 KPI마다 평균과 95% 신뢰구간, 최솟값–최댓값을 냅니다. "시드 5개로 반복해서 평균 보여줘"나 <code>/batch</code>로 시작합니다.</p>
             <p class="i18n-en">Runs the same inputs several times with different seeds and reports each KPI's mean, 95%
                 confidence interval and range. Start it with "repeat with 5 seeds and show the mean", or <code>/batch</code>.</p>
             <ul class="i18n-ko">
                 <li>배치는 오래 걸리므로 대화에서 실행을 허락했어도 <strong>매번</strong> 실행 카드에서 묻습니다.</li>
-                <li>실행마다 저장된 입력을 따로 복사해 돌리므로 <strong>지금 결과와 이전 결과는 그대로</strong> 남습니다. 배치는 KPI만 남기고 실행 파일은 지웁니다.</li>
-                <li>컴퓨터 코어 수에 따라 최대 4개를 동시에 돌립니다. 배치가 도는 동안에는 다른 실행을 시작할 수 없습니다.</li>
+                <li>실행마다 저장된 입력을 따로 복사해 쓰므로 <strong>지금 결과와 이전 결과는 그대로</strong> 남습니다. 배치는 KPI만 남기고 실행 파일은 지웁니다.</li>
+                <li>컴퓨터 코어 수에 따라 최대 4개를 동시에 실행합니다. 배치가 진행되는 동안에는 다른 실행을 시작할 수 없습니다.</li>
                 <li><strong>두 시나리오 비교</strong>: "시나리오 1과 3을 시드 5개로 비교해줘". 같은 seed끼리 짝지어 B − A를 냅니다.</li>
-                <li><strong>편집 전후 비교</strong>: 편집 전에 배치를 한 번 돌리고, 편집·저장 뒤 "아까 배치와 비교해줘"라고 하면 그 배치를 기준으로 비교합니다.</li>
+                <li><strong>편집 전후 비교</strong>: 편집 전에 배치를 한 번 실행하고 편집·저장 뒤 "아까 배치와 비교해줘"라고 하면 그 배치를 기준으로 비교합니다.</li>
             </ul>
             <ul class="i18n-en">
                 <li>A batch takes a while, so the run card asks <strong>every time</strong>, even after you allowed runs in the conversation.</li>
@@ -822,14 +812,14 @@
                 <li><strong>Before and after an edit</strong>: run a batch before the edit; after editing and saving, "compare
                     with the earlier batch" uses it as the baseline.</li>
             </ul>
-            <div class="tip i18n-ko"><strong>회색은 차이가 확실하지 않다는 뜻입니다.</strong> 비교 카드의 B − A 아래 ±값은 95% 구간입니다. 구간이 0을 포함하면 시드에 따른 변동과 구별할 근거가 부족합니다. 효과가 없다고 확정한 것은 아니며, 반복 수와 입력 조건을 함께 확인합니다.</div>
+            <div class="tip i18n-ko"><strong>회색은 차이가 확실하지 않다는 뜻입니다.</strong> 비교 카드의 B − A 아래 ±값은 95% 구간입니다. 구간이 0을 포함하면 시드에 따른 변동과 구별할 근거가 부족합니다. 효과가 없다고 확정한 것은 아니며 반복 수와 입력 조건을 함께 확인합니다.</div>
             <div class="tip i18n-en"><strong>Grey means the difference is uncertain.</strong> The ± below B − A is the 95% interval. If it includes zero, these samples do not clearly distinguish the difference from seed variation. This does not prove there is no effect; review the repeat count and input conditions.</div>
         </section>
 
         <!-- ================================================== 편집 -->
         <section id="editing">
             <h2><span class="i18n-ko">편집 승인</span><span class="i18n-en">Editing with Accept</span></h2>
-            <p class="i18n-ko">먼저 <strong>네트워크</strong>·<strong>수요</strong>·<strong>시나리오</strong>에서 해당 입력을 열고, 대상 도로·교차로와 원하는 값을 구체적으로 요청합니다. Assistant는 편집을 지도에 미리 적용하고 <strong>변경 카드</strong>를 표시합니다. 결과 재생 중 편집을 요청해 화면 전환 확인이 나타나면 내용을 읽고 선택합니다. 왼쪽 단계 이동 자체는 실행 중단 명령이 아닙니다.</p>
+            <p class="i18n-ko">먼저 <strong>네트워크</strong>·<strong>수요</strong>·<strong>시나리오</strong>에서 해당 입력을 열고 대상 도로·교차로와 원하는 값을 구체적으로 요청합니다. Assistant는 편집을 지도에 미리 적용하고 <strong>변경 카드</strong>를 표시합니다. 결과 재생 중에 편집을 요청해 화면을 전환할지 묻는 확인이 나타나면 내용을 읽고 선택합니다. 왼쪽 단계 이동 자체는 실행 중단 명령이 아닙니다.</p>
             <p class="i18n-en">Open the relevant input under <strong>Network</strong>, <strong>Demand</strong> or <strong>Scenario</strong>, then specify the road/junction and requested value. Assistant applies a preview and displays a <strong>change card</strong>. If a request made during replay produces a screen-transition confirmation, read it before proceeding. Moving between workflow steps is not a command to cancel a running job.</p>
             <div class="tablewrap i18n-ko"><table>
                 <thead><tr><th>대상</th><th>할 수 있는 편집</th></tr></thead>
@@ -837,7 +827,7 @@
                     <tr><td>링크·노드</td><td>차로 수·속도 등 속성 변경, 링크 추가·삭제·방향 뒤집기·나누기, 노드 합치기, 전용차로 운영, micro/meso 지정</td></tr>
                     <tr><td>신호</td><td>현시 시간·주기·옵셋 변경(시간대별 계획 중 하나), 신호 추가</td></tr>
                     <tr><td>대중교통</td><td>정류장 추가·삭제, 정류장을 잇는 버스 노선 만들기·지우기, 노선 배차간격·이름 변경</td></tr>
-                    <tr><td>시나리오·수요</td><td>시나리오 복제, 시작 시각·기간·워밍업·차량 OD 행렬 변경, 행렬별 수요 배율 (예: OD 1 × 1.1), OD 쌍의 수요 변경</td></tr>
+                    <tr><td>시나리오·수요</td><td>시나리오 복제, 시작 시각·기간·워밍업·차량 OD 행렬 변경, 행렬별 수요 배율(예: OD 1 × 1.1), OD 쌍의 수요 변경</td></tr>
                     <tr><td>이벤트</td><td>사고·차로 차단·기상·교통 통제·속도 제한 이벤트 추가</td></tr>
                 </tbody>
             </table></div>
@@ -852,12 +842,9 @@
                 </tbody>
             </table></div>
             <ul class="i18n-ko">
-                <li>변경 카드는 <strong>이 편집</strong>(A)과, 그 때문에 다른 입력 파일에 생기는 <strong>연쇄 변경</strong>(B)을 나눠 보여 줍니다.
-                    예: 링크를 나누면 신호 회전과 버스 노선의 링크 목록이 함께 바뀝니다. 묶음마다 <strong>Accept</strong>·<strong>Discard</strong>가 있고,
-                    한 번에 받으려면 <strong>Accept all</strong>을 누릅니다.</li>
-                <li>꼭 필요한 연쇄 변경을 버리면 원래 편집도 같이 취소됩니다. 반쪽만 바뀐 입력이 남지 않게 하기 위해서입니다.</li>
-                <li>받은 뒤에는 카드의 <strong>Undo</strong>나 편집기의 실행 취소로 되돌립니다. 받은 편집은 저장 전까지 탭에 점(●)으로 표시되며,
-                    <kbd>Ctrl</kbd>+<kbd>S</kbd>·Save all 또는 실행 카드의 <strong>Save all &amp; run</strong>으로 저장합니다.</li>
+                <li>변경 카드는 <strong>이 편집</strong>(A)과 <strong>연쇄 변경</strong>(B)을 나눠 보여 줍니다. B는 A 때문에 다른 입력 파일에 생깁니다. 예: 링크를 나누면 신호 회전과 버스 노선의 링크 목록이 함께 바뀝니다. 묶음마다 <strong>Accept</strong>·<strong>Discard</strong>가 있고 한 번에 받으려면 <strong>Accept all</strong>을 누릅니다.</li>
+                <li>꼭 필요한 연쇄 변경을 버리면 반쪽만 바뀐 입력이 남지 않도록 원래 편집도 같이 취소됩니다.</li>
+                <li>받은 뒤에는 카드의 <strong>Undo</strong>나 편집기의 실행 취소로 되돌립니다. 받은 편집은 저장 전까지 탭에 점(●)으로 표시되며 <kbd>Ctrl</kbd>+<kbd>S</kbd>·Save all 또는 실행 카드의 <strong>Save all &amp; run</strong>으로 저장합니다.</li>
                 <li>카드가 떠 있는 동안 직접 편집해도 됩니다. 이때 <strong>Discard</strong>를 누르면 직접 고친 것도 함께 되돌아가므로
                     한 번 더 묻습니다(<strong>Keep reviewing</strong> / <strong>Discard anyway</strong>).</li>
             </ul>
@@ -877,8 +864,8 @@
         <section id="view">
             <h2><span class="i18n-ko">지도·3D·캡처</span><span class="i18n-en">Map, 3D and capture</span></h2>
             <ul class="i18n-ko">
-                <li><strong>지도</strong>: 순위 표를 낸 뒤에는 같은 순서의 번호 핀을 꽂고 그곳으로 이동합니다. 핀은 잠시 뒤 흐려지고, 표의 행을 누르면 다시 켜집니다.</li>
-                <li><strong>재생 시각</strong>: NextSIM 결과가 재생 화면에 열려 있을 때 “8시 15분으로 옮겨줘”라고 요청하면 해당 시각에 멈춥니다. NextScenario 결과는 자체 재생 화면을 사용합니다.</li>
+                <li><strong>지도</strong>: 순위 표를 낸 뒤에는 같은 순서의 번호 핀을 꽂고 그곳으로 이동합니다. 핀은 잠시 뒤 흐려지고 표의 행을 누르면 다시 켜집니다.</li>
+                <li><strong>재생 시각</strong>: NextSIM 결과가 재생 화면에 열려 있을 때 “8시 15분으로 옮겨줘”라고 요청하면 그 시각에 멈춥니다. NextScenario 결과는 자체 재생 화면을 씁니다.</li>
                 <li><strong>3D</strong>: NextSIM 결과 재생 화면에서 고른 교차로를 “이 교차로 3D로 보여줘”로 엽니다. “낮은 시점으로”, “위에서”, “동쪽을 보게”로 시점을 바꾸고 “2D로 돌아가줘”로 돌아옵니다. <a href="visualizer-guide.html#view-3d">결과 가이드의 3D 화면</a>을 참고하세요.</li>
                 <li><strong>캡처</strong>: "지금 화면 캡처해줘"는 보이는 지도(2D·3D)를 PNG로, "10초 영상으로 떠줘"는 영상(WebM)으로 브라우저 다운로드 폴더에 저장합니다.
                     움직이는 차량을 담으려면 "8시부터 재생하면서 20초 녹화해줘"처럼 재생을 함께 요청합니다.</li>
@@ -900,7 +887,7 @@
             <ul class="i18n-ko">
                 <li><strong>저장 위치</strong>: 작업 폴더의 <code>.assistant/conversations</code>.</li>
                 <li><strong>Past conversation</strong>: 제목·내용으로 검색, 이름 변경, 삭제.</li>
-                <li><strong>화면 이동·닫기</strong>: 홈에서 시작한 대화는 NextSIM으로 이어지고, 패널을 닫아도 남습니다.</li>
+                <li><strong>화면 이동·닫기</strong>: 홈에서 시작한 대화는 NextSIM으로 이어지고 패널을 닫아도 남습니다.</li>
                 <li><strong>답하는 중 페이지 이탈</strong>: 답은 멈추지만 이미 시작한 실행은 서버에서 계속됩니다.</li>
             </ul>
             <ul class="i18n-en">
@@ -918,7 +905,7 @@
                 <li><strong>보내는 것</strong>: 사용자가 쓴 글, 화면 상태(작업 단계와 내부 화면 상태, 네트워크 이름, 선택, 재생 시각), 결과 요약과 조회 결과, NextSim 가이드 문서.</li>
                 <li><strong>보내지 않는 것</strong>: 네트워크 XML 등 입력 파일 원본, API 키.</li>
                 <li>보내는 곳은 설정에서 고른 제공자(Anthropic 또는 OpenAI)뿐입니다. 연구 데이터를 바깥으로 보내면 안 되는 과제라면 쓰기 전에 확인하세요.</li>
-                <li><strong>비용</strong>: API 연결은 제공자가 사용자의 API 계정에 별도 청구합니다. 로컬 도움말은 AI 호출이 없습니다. 대화 토큰 상한과 표시된 추정 비용은 계정의 결제 한도나 추가 과금 차단 장치가 아닙니다. 구독만 사용할 계획인데 해당 빌드가 구독 연결을 지원하지 않으면, API 키로 대신 연결하지 말고 로컬 도움말을 사용합니다.</li>
+                <li><strong>비용</strong>: API 연결은 제공자가 사용자의 API 계정에 별도 청구합니다. 로컬 도움말은 AI 호출이 없습니다. 대화 토큰 상한과 표시된 추정 비용은 계정 결제 한도나 추가 과금 차단 장치가 아닙니다. 구독만 쓸 계획인데 이 빌드가 구독 연결을 지원하지 않으면, API 키로 대신 연결하지 말고 로컬 도움말을 사용합니다.</li>
             </ul>
             <ul class="i18n-en">
                 <li><strong>Sent</strong>: your messages, screen state (workflow and internal view state, network name, selection, playback time), result summaries and query results, and NextSim guide text.</li>
@@ -937,12 +924,12 @@
                 <tbody>
                     <tr><td>보내도 <em>Accept the data notice first</em></td><td>패널의 <strong>AI로 보내는 정보</strong> 카드에서 <strong>계속</strong>을 누르거나 설정의 동의 칸을 켭니다.</td></tr>
                     <tr><td>키 오류, 인증 실패</td><td>설정에서 제공자와 키를 다시 확인합니다. 키 칸 아래에 <em>A key is saved</em> 또는 <em>Not set</em>이 보입니다.</td></tr>
-                    <tr><td><em>Another simulation is running</em></td><td>실행·배치·NextScenario·NextDTA는 한 번에 하나만 돕니다. 지금 실행이 끝난 뒤 다시 요청합니다.</td></tr>
+                    <tr><td><em>Another simulation is running</em></td><td>실행·배치·NextScenario·NextDTA는 한 번에 하나만 실행할 수 있습니다. 지금 실행이 끝난 뒤 다시 요청합니다.</td></tr>
                     <tr><td><em>This conversation reached its token limit</em></td><td>새 대화(<strong>+</strong>)를 시작하거나 설정의 상한을 올립니다.</td></tr>
                     <tr><td>3D가 열리지 않음</td><td>NextSIM 결과 재생 화면인지 확인합니다. WebGL을 쓸 수 없다면 Chrome·Edge 최신판을 사용합니다.</td></tr>
-                    <tr><td>캡처 파일이 어디 있나요?</td><td>브라우저의 다운로드 폴더입니다. 파일 이름은 <code>nextsim-&lt;네트워크&gt;-t&lt;시각&gt;-&lt;날짜&gt;</code> 꼴입니다.</td></tr>
+                    <tr><td>캡처 파일이 어디 있나요?</td><td>브라우저 다운로드 폴더입니다. 파일 이름은 <code>nextsim-&lt;네트워크&gt;-t&lt;시각&gt;-&lt;날짜&gt;</code> 꼴입니다.</td></tr>
                     <tr><td>답이 영어로 나옴</td><td>한국어로 물으면 한국어로 답합니다. / 명령만 쓸 때는 화면의 <strong>EN / 한</strong>에서 고른 언어를 따릅니다.</td></tr>
-                    <tr><td>숫자가 의심스러움</td><td>카드 아래의 실행 정보(네트워크·시나리오·seed)를 확인하고, <strong>Report a wrong answer</strong>로 남겨 주세요.</td></tr>
+                    <tr><td>숫자가 의심스러움</td><td>카드 아래의 실행 정보(네트워크·시나리오·seed)를 확인하고 <strong>Report a wrong answer</strong>로 남겨 주세요.</td></tr>
                 </tbody>
             </table></div>
             <div class="tablewrap i18n-en"><table>

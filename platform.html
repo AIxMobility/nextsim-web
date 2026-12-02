@@ -7,7 +7,7 @@
 <meta name="description" content="How NextSIM computes micro and meso models in one network, and how you edit inputs, run and replay results in the browser.">
 <meta name="theme-color" content="#05060f">
 <meta property="og:title" content="NextSIM — Platform">
-<meta property="og:description" content="하나의 네트워크에서 micro 모형과 meso 모형을 함께 계산하고, 입력 데이터 편집부터 시뮬레이션 실행과 결과 재생까지 브라우저에서 진행합니다.">
+<meta property="og:description" content="한 네트워크에서 micro 모형과 meso 모형을 함께 계산하고 입력 데이터 편집부터 시뮬레이션 실행과 결과 재생까지 브라우저에서 진행합니다.">
 <meta property="og:image" content="assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -67,7 +67,7 @@
 <!-- 제목 띠 -->
 <section class="tb">
 <h1>Platform</h1>
-<p class="i18n-ko">하나의 네트워크에서 micro 모형과 meso 모형을 함께 계산하고, 입력 데이터 편집부터 시뮬레이션 실행과 결과 재생까지 브라우저에서 진행합니다.</p>
+<p class="i18n-ko">한 네트워크에서 micro 모형과 meso 모형을 함께 계산하고 입력 데이터 편집부터 시뮬레이션 실행과 결과 재생까지 브라우저에서 진행합니다.</p>
 <p class="i18n-en">NextSIM computes micro and meso models together in one network, and you edit inputs, run simulations and replay results in the browser.</p>
 </section>
 
@@ -91,7 +91,7 @@
 </div>
 <div class="sec__body">
 <p class="sec__lead"><span class="i18n-ko">필요한 곳만 차량 단위로 계산합니다</span><span class="i18n-en">Vehicle-level detail only where you need it</span></p>
-<p class="t16 i18n-ko">링크와 시간대마다 적용할 모형을 따로 지정할 수 있으며, 두 모형이 만나는 경계에서는 엔진이 차량을 한 모형에서 다른 모형으로 자동으로 옮깁니다. NextCI를 사용하면 시뮬레이션 도중에도 링크의 모형을 바꿀 수 있습니다.</p>
+<p class="t16 i18n-ko">적용할 모형은 링크와 시간대마다 따로 지정할 수 있습니다. 두 모형이 만나는 경계에서는 엔진이 차량을 한 모형에서 다른 모형으로 자동으로 옮깁니다. NextCI를 사용하면 시뮬레이션 도중에도 링크의 모형을 바꿀 수 있습니다.</p>
 <p class="t16 i18n-en">You can set the model for each link and time period, and where the two models meet, the engine moves vehicles from one model to the other automatically. With NextCI you can also change a link's model during a simulation.</p>
 </div>
 </div>
@@ -129,7 +129,7 @@
 </div>
 <div class="col">
 <h3><span class="i18n-ko">신호</span><span class="i18n-en">Signals</span></h3>
-<p class="t16 i18n-ko">교차로마다 신호 현시와 신호 계획을 정의하고, 시간대별 운영 계획(TOD)으로 시간대에 따라 다른 계획을 적용합니다.</p>
+<p class="t16 i18n-ko">교차로마다 신호 현시와 신호 계획을 정의하고 시간대별 운영 계획(TOD)으로 시간대에 따라 다른 계획을 적용합니다.</p>
 <p class="t16 i18n-en">Define signal phases and plans for each intersection, and apply different plans by time of day (TOD).</p>
 <p class="t15 i18n-ko">결과를 재생할 때는 실행에 사용한 시나리오를 기준으로 신호 상태를 표시합니다.</p>
 <p class="t15 i18n-en">When you replay results, signal states follow the scenario used for the run.</p>
@@ -154,7 +154,7 @@
 <h3><span class="i18n-ko">도로망 불러오기</span><span class="i18n-en">Import a road network</span></h3>
 <p class="t16 i18n-ko">국가표준 노드링크나 OpenStreetMap 데이터를 불러오면 차로와 회전, 신호 계획이 만들어집니다. 그 뒤 차로 단위로 다듬을 수 있습니다.</p>
 <p class="t16 i18n-en">Import Korea's standard node-link data or OpenStreetMap data, and lanes, turns and signal plans are generated. You can then refine them lane by lane.</p>
-<p class="t15 i18n-ko">테스트용 무작위 네트워크를 생성할 수도 있고, 네트워크를 ZIP 패키지로 내보내 다른 사람과 공유할 수도 있습니다.</p>
+<p class="t15 i18n-ko">테스트용 무작위 네트워크를 생성할 수도 있고 네트워크를 ZIP 패키지로 내보내 다른 사람과 공유할 수도 있습니다.</p>
 <p class="t15 i18n-en">You can also generate a random network for testing, or export a network as a ZIP package to share with others.</p>
 </div>
 <figure><img class="shot" src="assets/img/workflow/step-1.webp" width="1600" height="900" loading="lazy" alt="OpenStreetMap에서 불러온 토론토 도심 도로망"></figure>
@@ -225,15 +225,15 @@
 </div>
 <div class="sec__body">
 <p class="sec__lead"><span class="i18n-ko">Python으로 시뮬레이션을 제어합니다</span><span class="i18n-en">Control the simulation from Python</span></p>
-<p class="t16 i18n-ko">NextCI는 TCP 통신으로 시뮬레이션을 외부에서 제어하는 인터페이스입니다. Python 클라이언트로 시뮬레이션을 한 스텝씩 진행하면서 링크·차로·셀·검지기 상태를 조회하고, 링크의 계산 단계를 micro와 meso 사이에서 바꿀 수 있습니다.</p>
+<p class="t16 i18n-ko">NextCI는 시뮬레이션을 외부에서 제어하는 인터페이스이며 TCP로 통신합니다. Python 클라이언트로 시뮬레이션을 한 스텝씩 진행하면서 링크·차로·셀·검지기 상태를 조회하고 링크 계산 단계를 micro와 meso 사이에서 바꿀 수 있습니다.</p>
 <p class="t16 i18n-en">NextCI is an interface for controlling the simulation from outside over TCP. With the Python client you advance the simulation step by step, query link, lane, cell and detector states, and switch a link's simulation level between micro and meso.</p>
-<p class="t15 i18n-ko">강화학습 환경을 구성하거나 다른 시뮬레이터와 연동하는 실험에 사용할 수 있습니다. 함수 88개를 레퍼런스로 정리했고, 따라 해 볼 수 있는 튜토리얼 4편을 제공합니다.</p>
+<p class="t15 i18n-ko">강화학습 환경을 구성하거나 다른 시뮬레이터와 연동하는 실험에 사용할 수 있습니다. 레퍼런스에는 함수 88개가 정리되어 있고 따라 해 보는 튜토리얼도 4편 있습니다.</p>
 <p class="t15 i18n-en">Use it to build reinforcement learning environments or to couple NextSIM with other simulators. The reference documents 88 functions, and four tutorials walk you through the basics.</p>
 <div class="ckpt">
 <h3><span class="i18n-ko">체크포인트</span><span class="i18n-en">Checkpoints</span></h3>
-<p class="t16 i18n-ko">원하는 시점의 시뮬레이션 상태를 저장해 두고 언제든 그 시점으로 되돌아갈 수 있습니다. 같은 시점에서 여러 제어안을 각각 실행하여 결과를 비교할 수 있습니다.</p>
+<p class="t16 i18n-ko">원하는 시점의 시뮬레이션 상태를 저장해 두면 언제든 그 시점으로 되돌아갈 수 있습니다. 같은 시점에서 여러 제어안을 각각 실행하여 결과를 비교할 수 있습니다.</p>
 <p class="t16 i18n-en">Save the simulation state at any point and return to it whenever you like. From the same point you can run several control strategies and compare the results.</p>
-<p class="t14 i18n-ko">체크포인트는 난수 상태를 저장하지 않으므로, 되돌아간 뒤의 결과는 실행할 때마다 조금씩 다를 수 있습니다.</p>
+<p class="t14 i18n-ko">체크포인트는 난수 상태를 저장하지 않으므로 되돌아간 뒤에 나오는 결과는 실행할 때마다 조금씩 다를 수 있습니다.</p>
 <p class="t14 i18n-en">Checkpoints do not store the random number state, so results after restoring may differ slightly from run to run.</p>
 </div>
 <div class="links">
@@ -275,7 +275,7 @@
 <div class="sf__top">
 <div class="sf__about">
 <img src="assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="93" height="26">
-<p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab에서 개발하고 있습니다. 공동 연구나 사용 방법에 관해 문의할 사항이 있다면 연구실 홈페이지를 통해 연락해 주세요.</p>
+<p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab에서 개발하고 있습니다. 공동 연구나 사용 방법에 관해 묻고 싶은 점이 있으면 연구실 홈페이지로 연락해 주세요.</p>
 <p class="i18n-en">NextSIM is developed at the KAIST AIxMobility Lab. For research collaboration or questions about using it, please contact us through the lab website.</p>
 <a href="http://aimobility.kaist.ac.kr">aimobility.kaist.ac.kr ↗</a>
 </div>

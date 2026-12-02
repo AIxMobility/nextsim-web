@@ -29,25 +29,19 @@ python3 -m pip install -e NextCI
 <span class="c"># 3</span>
 export NEXTSIM_UNIT_TESTS_API="$PWD/build/captain/release/bin/UnitTestsAPI"</pre>
 <h3><span class="i18n-ko">실행되는 네트워크</span><span class="i18n-en">Which network runs</span></h3>
-<p class="i18n-ko">서버는 작업 폴더에서 상위 폴더로 올라가며 <span class="mono">SimulationInput/config.txt</span>를 찾고,
-                그 파일에 적힌 <span class="mono">network</span>(<span class="mono">SimulationInput/networks/&lt;network&gt;/</span>)를 실행합니다. 경로 파일
-                (<span class="mono">Route.json</span> 등)이 있어야 하므로, 처음 쓰는 네트워크는 Simulation 화면에서 한 번
-                실행하거나 RouteGenerator를 먼저 실행해 두세요. 다른 데이터 폴더를 쓰려면 <span class="mono">NEXTSIM_SERVER_CWD</span>에
-                그 폴더를 지정합니다.</p>
+<p class="i18n-ko">서버는 작업 폴더에서 상위 폴더로 올라가며 <span class="mono">SimulationInput/config.txt</span>를 찾고 그 파일에 적힌 <span class="mono">network</span>(<span class="mono">SimulationInput/networks/&lt;network&gt;/</span>)를 실행합니다. 경로 파일(<span class="mono">Route.json</span> 등)이 있어야 하므로 처음 쓰는 네트워크는 Simulation 화면에서 한 번 실행하거나 RouteGenerator를 먼저 실행해 두세요. 다른 데이터 폴더를 쓰려면 <span class="mono">NEXTSIM_SERVER_CWD</span>에 그 폴더를 지정합니다.</p>
 <p class="i18n-en">The server walks up from its working directory looking for
                 <span class="mono">SimulationInput/config.txt</span> and runs the <span class="mono">network</span> it names
                 (<span class="mono">SimulationInput/networks/&lt;network&gt;/</span>). Route files (<span class="mono">Route.json</span> and so on) must
                 exist, so for a new network run it once from the Simulation page or run RouteGenerator first. To use another
                 data folder, point <span class="mono">NEXTSIM_SERVER_CWD</span> at it.</p>
-<div class="warn i18n-ko"><strong>서버도 결과 DB를 덮어씁니다.</strong> <span class="mono">SimulationOutput/simulation_output.db</span>가
-                NextCI 세션의 기록으로 바뀝니다. 보관할 결과는 먼저 다른 곳으로 옮기거나, 별도 데이터 폴더(<span class="mono">NEXTSIM_SERVER_CWD</span>)를 사용하세요.</div>
+<div class="warn i18n-ko"><strong>서버도 결과 DB를 덮어씁니다.</strong> <span class="mono">SimulationOutput/simulation_output.db</span>가 NextCI 세션 기록으로 바뀝니다. 보관할 결과는 먼저 다른 곳으로 옮기거나 별도 데이터 폴더(<span class="mono">NEXTSIM_SERVER_CWD</span>)를 사용하세요.</div>
 <div class="warn i18n-en"><strong>The server rewrites the result database too.</strong>
 <span class="mono">SimulationOutput/simulation_output.db</span> becomes the NextCI session's record. Move any result you
                 want to keep first, or use a separate data folder (<span class="mono">NEXTSIM_SERVER_CWD</span>).</div>
 </section><section id="quickstart">
 <h2><span class="i18n-ko">첫 연결</span><span class="i18n-en">First connection</span></h2>
-<p class="i18n-ko"><span class="mono">launch_and_connect()</span>는 서버를 실행하고, 서버가 준비될 때까지 기다린 뒤 연결합니다.
-                <span class="mono">with</span> 블록을 벗어나면 연결을 닫고 서버도 종료합니다.</p>
+<p class="i18n-ko"><span class="mono">launch_and_connect()</span>는 서버를 실행하고 서버가 준비될 때까지 기다린 뒤 연결합니다. <span class="mono">with</span> 블록을 벗어나면 연결을 닫고 서버도 종료합니다.</p>
 <p class="i18n-en"><span class="mono">launch_and_connect()</span> starts the server, waits until it is ready, and
                 connects. Leaving the <span class="mono">with</span> block closes the connection and stops the server.</p>
 <pre class="cmd">from nextci import NextCIClient

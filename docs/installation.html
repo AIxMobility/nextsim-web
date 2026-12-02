@@ -653,7 +653,7 @@
     <main class="content" id="main-content" tabindex="-1">
         <div class="masthead">
             <h1><span class="i18n-ko">설치</span><span class="i18n-en">Installation</span></h1>
-            <p class="i18n-ko">NextSIM을 설치하면 시뮬레이션 엔진과 브라우저 도구가 함께 설치됩니다. 설치 방법 네 가지 중 환경에 맞는 <strong>하나</strong>를 고르세요. 브라우저에서는 같은 다섯 단계 화면을 사용합니다.</p>
+            <p class="i18n-ko">NextSIM을 설치하면 시뮬레이션 엔진과 브라우저 도구가 함께 들어갑니다. 설치 방법 네 가지 중 환경에 맞는 <strong>하나</strong>를 고르세요. 브라우저에서는 같은 다섯 단계 화면을 씁니다.</p>
             <p class="i18n-en">Installing NextSIM provides the simulation engine and browser tools. Choose <strong>one</strong> of the four methods below. Each opens the same five-stage workspace.</p>
             <div class="meta">
                 <span class="chip">v1.4</span>
@@ -713,8 +713,7 @@
             <ol class="steps i18n-ko">
                 <li><a class="download-link" href="https://github.com/AIxMobility/nextsim-web/releases/latest">릴리스 페이지</a>에서
                     <span class="mono">NextSim-Setup-v1.4.exe</span>를 내려받습니다.</li>
-                <li>설치 파일을 실행하고 안내에 따라 설치합니다. Python과 시뮬레이터가 모두 들어 있으므로
-                    따로 설치할 것이 없습니다.</li>
+                <li>설치 파일을 실행하고 안내대로 진행합니다. Python과 시뮬레이터가 모두 들어 있어서 따로 설치할 것이 없습니다.</li>
                 <li>시작 메뉴나 바탕 화면의 <strong>NextSim</strong>을 실행합니다. 검은 콘솔 창이 열리고 몇 초 뒤
                     NextSim 창(브라우저)이 뜹니다.</li>
                 <li><a href="#first-run">첫 시뮬레이션</a>으로 넘어갑니다.</li>
@@ -728,9 +727,7 @@
                     and a few seconds later the NextSim window (your browser) appears.</li>
                 <li>Continue with <a href="#first-run">your first simulation</a>.</li>
             </ol>
-            <div class="warn i18n-ko"><strong>콘솔 창이 곧 서버입니다.</strong> 이 창을 닫으면 NextSim이 종료됩니다.
-                서버는 이 PC 안에서만 접속할 수 있고(<span class="mono">http://127.0.0.1:8000/</span>, 이 포트가 사용 중이면
-                다음 빈 포트), 실제 주소는 콘솔 창 상단에 표시됩니다.</div>
+            <div class="warn i18n-ko"><strong>콘솔 창이 곧 서버입니다.</strong> 이 창을 닫으면 NextSim이 종료됩니다. 서버에는 이 PC 안에서만 접속할 수 있습니다(<span class="mono">http://127.0.0.1:8000/</span>, 이 포트가 사용 중이면 다음 빈 포트). 실제 주소는 콘솔 창 상단에 나옵니다.</div>
             <div class="warn i18n-en"><strong>The console window is the server.</strong> Closing it quits NextSim.
                 The server only accepts connections from this PC
                 (<span class="mono">http://127.0.0.1:8000/</span>, or the next free port), and the address it
@@ -766,16 +763,11 @@
             <h2>Docker</h2>
             <p class="section-files"><span class="file-chip">Dockerfile</span><span class="file-chip">docker-compose.yml</span>
                 <span class="i18n-ko">Windows · macOS(Intel) · Linux</span><span class="i18n-en">Windows · macOS (Intel) · Linux</span></p>
-            <p class="i18n-ko"><a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">Docker Desktop</a>
-                만 있으면 컴파일러 없이 저장소에서 바로 실행할 수 있습니다. 처음 실행할 때는 엔진을 컨테이너 안에서
-                빌드하므로 몇 분 걸립니다.</p>
+            <p class="i18n-ko"><a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">Docker Desktop</a>만 있으면 컴파일러 없이 저장소에서 바로 실행할 수 있습니다. 처음 실행할 때는 엔진을 컨테이너 안에서 빌드해서 몇 분 걸립니다.</p>
             <p class="i18n-en">With <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">Docker Desktop</a>
                 you can start straight from the repository without a local compiler. The first start builds the
                 engine inside the container, so it takes a few minutes.</p>
-            <div class="warn i18n-ko"><strong>소스 저장소 접근 권한이 필요합니다.</strong> NextSIM 소스 저장소는 현재 비공개이므로,
-                아래 <span class="mono">git clone</span>은 권한을 받은 계정에서만 실행할 수 있습니다. 권한이 없다면
-                <a href="#windows">Windows 설치 파일</a>이나 <a href="#zip">Linux · WSL 배포판</a>을 사용하거나,
-                <a href="http://aimobility.kaist.ac.kr" target="_blank" rel="noopener">연구실</a>로 문의해 주세요.</div>
+            <div class="warn i18n-ko"><strong>소스 저장소 접근 권한이 필요합니다.</strong> NextSIM 소스 저장소는 현재 비공개이므로 아래 <span class="mono">git clone</span>은 권한을 받은 계정에서만 실행할 수 있습니다. 권한이 없다면 <a href="#windows">Windows 설치 파일</a>이나 <a href="#zip">Linux · WSL 배포판</a>을 쓰거나 <a href="http://aimobility.kaist.ac.kr" target="_blank" rel="noopener">연구실</a>로 문의해 주세요.</div>
             <div class="warn i18n-en"><strong>Requires access to the source repository.</strong> The NextSIM source repository is
                 private for now, so the <span class="mono">git clone</span> below only works for accounts that have been granted
                 access. Without it, use the <a href="#windows">Windows installer</a> or the
@@ -808,17 +800,13 @@ WEB_PORT=8100 docker compose up  <span class="c"># on another port</span></pre>
             <h2><span class="i18n-ko">Linux · WSL 배포판</span><span class="i18n-en">Linux · WSL package</span></h2>
             <p class="section-files"><span class="file-chip">nextsim-linux-x64-v1.4.zip</span>
                 <span class="i18n-ko">Linux x86-64 또는 Windows + WSL2 · Python 3.9+</span><span class="i18n-en">Linux x86-64 or Windows + WSL2 · Python 3.9+</span></p>
-            <p class="i18n-ko">미리 빌드된 실행 파일과 예제 네트워크를 묶은 ZIP 파일입니다. 실행 파일이 완전히 정적으로 링크되어 있어
-                리눅스 배포판의 종류나 버전에 관계없이 동작하며, git·cmake·컴파일러·Docker가 필요 없습니다.</p>
+            <p class="i18n-ko">미리 빌드된 실행 파일과 예제 네트워크를 묶은 ZIP 파일입니다. 실행 파일이 완전히 정적으로 링크되어 있어 리눅스 배포판 종류나 버전에 관계없이 동작합니다. git·cmake·컴파일러·Docker가 필요 없습니다.</p>
             <p class="i18n-en">A ZIP of prebuilt binaries and example networks. The binaries are fully statically
                 linked, so any Linux distribution works, and you need no git, cmake, compiler, or Docker.</p>
             <ol class="steps i18n-ko">
-                <li><a class="download-link" href="https://github.com/AIxMobility/nextsim-web/releases/latest">릴리스 페이지</a>에서
-                    <span class="mono">nextsim-linux-x64-v1.4.zip</span>을 내려받아 압축을 풉니다. WSL을 사용한다면 Windows 폴더
-                    (<span class="mono">/mnt/c/...</span>)보다 <strong>WSL 홈(<span class="mono">~/</span>) 안</strong>에 압축을 푸는 것이 몇 배 빠릅니다.</li>
-                <li>Python이 없다면 설치합니다 (Ubuntu/WSL: <span class="mono">sudo apt install python3 python3-venv</span>).</li>
-                <li>실행 권한을 부여하고 시작 스크립트를 실행합니다. 처음 실행할 때는 Flask를 내려받느라 1~2분 걸리고,
-                    그다음부터는 바로 시작됩니다. 브라우저는 자동으로 열립니다.</li>
+                <li><a class="download-link" href="https://github.com/AIxMobility/nextsim-web/releases/latest">릴리스 페이지</a>에서 <span class="mono">nextsim-linux-x64-v1.4.zip</span>을 내려받아 압축을 풉니다. WSL에서는 Windows 폴더(<span class="mono">/mnt/c/...</span>)보다 <strong>WSL 홈(<span class="mono">~/</span>) 안</strong>에 압축을 푸는 편이 몇 배 빠릅니다.</li>
+                <li>Python이 없다면 설치합니다(Ubuntu/WSL: <span class="mono">sudo apt install python3 python3-venv</span>).</li>
+                <li>실행 권한을 주고 시작 스크립트를 실행합니다. 처음에는 Flask를 내려받느라 1~2분 걸리고 그다음부터는 바로 시작됩니다. 브라우저는 자동으로 열립니다.</li>
             </ol>
             <ol class="steps i18n-en">
                 <li>Download <span class="mono">nextsim-linux-x64-v1.4.zip</span> from the
@@ -847,7 +835,7 @@ chmod +x start_web.sh scripts/*.sh Captain/build/bin/*
             </ol>
 
             <h3><span class="i18n-ko">데이터를 배포판 밖에 두기</span><span class="i18n-en">Keeping data outside the package</span></h3>
-            <p class="i18n-ko">데이터 폴더를 따로 두면 새 버전 ZIP으로 업그레이드해도 네트워크와 결과가 그대로 유지됩니다.</p>
+            <p class="i18n-ko">데이터 폴더를 따로 두면 새 버전 ZIP으로 업그레이드해도 네트워크와 결과가 그대로 남습니다.</p>
             <p class="i18n-en">With a separate data folder, your networks and results survive an upgrade to a newer ZIP.</p>
 <pre class="cmd i18n-ko">mkdir -p ~/nextsim-data
 cp -r SimulationInput ~/nextsim-data/          <span class="c"># 예제로 시작하려면</span>
@@ -863,8 +851,7 @@ NEXTSIM_WORKSPACE=~/nextsim-data ./start_web.sh</pre>
 <pre class="cmd i18n-en">./scripts/generate_routes.sh            <span class="c"># Route.json, PTRoute.json (for a new network)</span>
 ./scripts/generate_routes.sh --with-pax <span class="c"># PaxRoute.json as well</span>
 ./scripts/run_sim.sh                    <span class="c"># offline simulation</span></pre>
-            <p class="i18n-ko">어떤 네트워크를 실행할지는 <span class="mono">SimulationInput/config.txt</span>의
-                <span class="mono">network</span> 한 줄로 정합니다 (<span class="mono">SimulationInput/networks/&lt;network&gt;/</span>).</p>
+            <p class="i18n-ko">어떤 네트워크를 실행할지는 <span class="mono">SimulationInput/config.txt</span>의 <span class="mono">network</span> 한 줄로 정합니다(<span class="mono">SimulationInput/networks/&lt;network&gt;/</span>).</p>
             <p class="i18n-en">Which network runs is set by the single <span class="mono">network</span> line in
                 <span class="mono">SimulationInput/config.txt</span> (<span class="mono">SimulationInput/networks/&lt;network&gt;/</span>).</p>
         </section>
@@ -872,10 +859,7 @@ NEXTSIM_WORKSPACE=~/nextsim-data ./start_web.sh</pre>
         <!-- ================================================== 소스 빌드 -->
         <section id="source">
             <h2><span class="i18n-ko">소스에서 빌드</span><span class="i18n-en">Building from source</span></h2>
-            <div class="warn i18n-ko"><strong>소스 저장소 접근 권한이 필요합니다.</strong> NextSIM 소스 저장소는 현재 비공개이므로,
-                아래 <span class="mono">git clone</span>은 권한을 받은 계정에서만 실행할 수 있습니다. 권한이 없다면
-                <a href="#windows">Windows 설치 파일</a>이나 <a href="#zip">Linux · WSL 배포판</a>을 사용하거나,
-                <a href="http://aimobility.kaist.ac.kr" target="_blank" rel="noopener">연구실</a>로 문의해 주세요.</div>
+            <div class="warn i18n-ko"><strong>소스 저장소 접근 권한이 필요합니다.</strong> NextSIM 소스 저장소는 현재 비공개이므로 아래 <span class="mono">git clone</span>은 권한을 받은 계정에서만 실행할 수 있습니다. 권한이 없다면 <a href="#windows">Windows 설치 파일</a>이나 <a href="#zip">Linux · WSL 배포판</a>을 쓰거나 <a href="http://aimobility.kaist.ac.kr" target="_blank" rel="noopener">연구실</a>로 문의해 주세요.</div>
             <div class="warn i18n-en"><strong>Requires access to the source repository.</strong> The NextSIM source repository is
                 private for now, so the <span class="mono">git clone</span> below only works for accounts that have been granted
                 access. Without it, use the <a href="#windows">Windows installer</a> or the
@@ -884,7 +868,7 @@ NEXTSIM_WORKSPACE=~/nextsim-data ./start_web.sh</pre>
             <h3><span class="i18n-ko">요구 사항</span><span class="i18n-en">Requirements</span></h3>
             <div class="tablewrap i18n-ko"><table>
                 <tr><th>항목</th><th>요구</th><th>비고</th></tr>
-                <tr><td>OS</td><td>Linux 또는 WSL</td><td>개발·검증이 이 환경에서 이뤄집니다.</td></tr>
+                <tr><td>OS</td><td>Linux 또는 WSL</td><td>이 환경에서 개발·검증합니다.</td></tr>
                 <tr><td>CPU</td><td><strong>x86-64</strong></td>
                     <td>AVX2는 필요 없습니다. ARM에서는 빌드를 확인하지 않았습니다.</td></tr>
                 <tr><td>컴파일러</td><td>C++17 + OpenMP (g++ / clang++)</td>
@@ -892,7 +876,7 @@ NEXTSIM_WORKSPACE=~/nextsim-data ./start_web.sh</pre>
                 <tr><td>CMake</td><td><strong>3.21 이상</strong></td><td>아래 프리셋(<span class="mono">--preset</span>)을 쓰려면 필요합니다.</td></tr>
                 <tr><td>Git</td><td>서브모듈 포함</td><td>서브모듈 4개가 실제로 빌드에 필요합니다.</td></tr>
                 <tr><td>Python</td><td>3.10 이상 권장</td>
-                    <td>웹 서버만 쓴다면 3.8 이상에서도 동작하지만, <span class="mono">nextci</span> 클라이언트는 3.10 이상이 필요합니다.</td></tr>
+                    <td>웹 서버만 쓴다면 3.8 이상에서도 동작하지만 <span class="mono">nextci</span> 클라이언트는 3.10 이상이 필요합니다.</td></tr>
             </table></div>
             <div class="tablewrap i18n-en"><table>
                 <tr><th>Item</th><th>Requirement</th><th>Notes</th></tr>
@@ -906,9 +890,7 @@ NEXTSIM_WORKSPACE=~/nextsim-data ./start_web.sh</pre>
                 <tr><td>Python</td><td>3.10+ recommended</td>
                     <td>The web server alone works on 3.8+, but the <span class="mono">nextci</span> client needs 3.10+.</td></tr>
             </table></div>
-            <p class="i18n-ko">Python 의존성은 <strong>Flask 하나뿐</strong>입니다
-                (<span class="mono">Visualizer/WebVisualization/requirements.txt</span>). Flask가 없으면 시작 스크립트가
-                자동으로 설치합니다.</p>
+            <p class="i18n-ko">Python 의존성은 <strong>Flask 하나뿐</strong>입니다(<span class="mono">Visualizer/WebVisualization/requirements.txt</span>). Flask가 없으면 시작 스크립트가 자동으로 설치합니다.</p>
             <p class="i18n-en">The only Python dependency is <strong>Flask</strong>
                 (<span class="mono">Visualizer/WebVisualization/requirements.txt</span>); the startup script installs
                 it if it is missing.</p>
@@ -936,9 +918,7 @@ git submodule update --init --recursive
 <span class="c"># 2. Build, from the repository root</span>
 cmake --preset release --fresh -S Captain
 cmake --build build/captain/release -j</pre>
-            <p class="i18n-ko">결과 바이너리는 <span class="mono">build/captain/release/bin/</span>에 생성됩니다.
-                <strong>웹 서버가 기본으로 찾는 위치가 바로 여기</strong>이므로, 이 경로로 빌드하면 별도 설정 없이
-                브라우저의 시뮬레이션 실행이 동작합니다.</p>
+            <p class="i18n-ko">결과 바이너리는 <span class="mono">build/captain/release/bin/</span>에 생깁니다. <strong>웹 서버가 기본으로 찾는 위치가 바로 여기</strong>이므로 이 경로로 빌드하면 별도 설정 없이 브라우저에서 시뮬레이션을 실행합니다.</p>
             <p class="i18n-en">The binaries land in <span class="mono">build/captain/release/bin/</span>.
                 <strong>That is exactly where the web server looks by default</strong>, so building this way makes
                 simulation execution work with no further configuration.</p>
@@ -951,18 +931,11 @@ cmake --build build/captain/release -j</pre>
                 <li><strong>Build one binary</strong>: name its target as below.</li>
             </ul>
 <pre class="cmd">cmake --build build/captain/release --target UnitTestsSimulation -j</pre>
-            <div class="warn i18n-ko"><strong>README의 빌드 방법은 최신 내용이 아닙니다.</strong>
-                <span class="mono">cd Captain &amp;&amp; cmake . &amp;&amp; make</span>는 소스 트리 안에 빌드
-                산출물을 만들고(<span class="mono">Captain/bin/</span>), 웹 서버는 그 경로를 확인하지 않습니다.
-                위의 프리셋 방식을 사용하세요.</div>
+            <div class="warn i18n-ko"><strong>README의 빌드 방법은 최신 내용이 아닙니다.</strong> <span class="mono">cd Captain &amp;&amp; cmake . &amp;&amp; make</span>는 소스 트리 안에 빌드 산출물을 만들고(<span class="mono">Captain/bin/</span>) 웹 서버는 그 경로를 찾아보지 않습니다. 위 프리셋 방식을 쓰세요.</div>
             <div class="warn i18n-en"><strong>The README's build recipe is out of date.</strong>
                 <span class="mono">cd Captain &amp;&amp; cmake . &amp;&amp; make</span> builds in-source into
                 <span class="mono">Captain/bin/</span>, which the web server never reads. Use the preset workflow above.</div>
-            <div class="tip i18n-ko"><strong>서브모듈 주의.</strong> <span class="mono">NextSim_io</span>는
-                <span class="mono">.gitmodules</span>에 <span class="mono">main</span>으로 적혀 있지만 실제로 고정된
-                커밋은 <span class="mono">publictransit</span> 브랜치에 있습니다. 따라서
-                <span class="mono">git submodule update --remote</span>는 쓰지 마세요. 이 명령은 잘못된 브랜치를 가져옵니다.
-                <span class="mono">--init --recursive</span>로 고정된 커밋을 그대로 받으면 됩니다.</div>
+            <div class="tip i18n-ko"><strong>서브모듈 주의.</strong> <span class="mono">NextSim_io</span>는 <span class="mono">.gitmodules</span>에 <span class="mono">main</span>으로 적혀 있지만 실제로 고정된 커밋은 <span class="mono">publictransit</span> 브랜치에 있습니다. 그래서 <span class="mono">git submodule update --remote</span>는 쓰지 마세요. 이 명령은 잘못된 브랜치를 가져옵니다. <span class="mono">--init --recursive</span>로 고정된 커밋을 그대로 받으면 됩니다.</div>
             <div class="tip i18n-en"><strong>A submodule caveat.</strong> <span class="mono">.gitmodules</span> lists
                 <span class="mono">main</span> for <span class="mono">NextSim_io</span>, but the pinned commit lives
                 on <span class="mono">publictransit</span>. Avoid
@@ -972,8 +945,7 @@ cmake --build build/captain/release -j</pre>
             <h3><span class="i18n-ko">웹 서버 실행</span><span class="i18n-en">Running the web server</span></h3>
 <pre class="cmd">cd NextSim
 ./start_visualizer.sh</pre>
-            <p class="i18n-ko">Flask가 없으면 스크립트가 설치하고, 포트가 사용 중이면 비어 있는 포트를 찾아 서버를 실행합니다.
-                <span class="mono">python3 web_server.py</span>로 직접 실행할 수도 있습니다.</p>
+            <p class="i18n-ko">Flask가 없으면 스크립트가 설치하고 포트가 사용 중이면 비어 있는 포트를 찾아 서버를 실행합니다. <span class="mono">python3 web_server.py</span>로 직접 실행할 수도 있습니다.</p>
             <p class="i18n-en">The script installs Flask if it is missing and, if the port is busy, scans upward for a
                 free one. You can also run <span class="mono">python3 web_server.py</span> directly.</p>
             <div class="warn i18n-ko"><strong>웹 UI는 기본적으로 엔진을 빌드하지 않습니다.</strong> 실행은 기존 바이너리를 사용하며 없으면 안내하고 멈춥니다. 소스를 바꿨다면 다시 빌드하거나 <span class="mono">NEXTSIM_WEB_BUILD=1</span>을 지정하세요.</div>
@@ -1001,8 +973,8 @@ cmake --build build/captain/release -j</pre>
             </table></div>
             <ol class="steps i18n-ko">
                 <li>홈에서 작은 네트워크(예: <span class="mono">yuseong</span>)를 고르고 NextSIM을 엽니다.</li>
-                <li>왼쪽의 <strong>네트워크 → 수요 → 시나리오</strong>에서 입력과 시간 범위를 확인합니다. 필요한 변경은 각 편집기에서 저장합니다.</li>
-                <li>선택한 시나리오의 <strong>빠른 시뮬레이션</strong>을 열어 실행 전 점검을 확인한 뒤 실행합니다. 반복·설정 비교가 필요하면 <strong>실험</strong>에서 실험과 설정·시드를 구성합니다.</li>
+                <li>왼쪽 <strong>네트워크 → 수요 → 시나리오</strong>에서 입력과 시간 범위를 살펴봅니다. 바꿀 내용은 각 편집기에서 저장합니다.</li>
+                <li>선택한 시나리오의 <strong>빠른 시뮬레이션</strong>을 엽니다. 실행 전 점검을 확인한 뒤 실행합니다. 여러 번 반복하거나 설정별로 비교하려면 <strong>실험</strong>에서 실험과 설정·시드를 구성합니다.</li>
                 <li>완료 후 <strong>결과</strong>에서 실행을 선택합니다. 재생 결과를 불러온 뒤 <kbd>Space</kbd>와 시간 슬라이더로 확인합니다.</li>
             </ol>
             <ol class="steps i18n-en">
@@ -1011,7 +983,7 @@ cmake --build build/captain/release -j</pre>
                 <li>Open the scenario’s <strong>Quick simulation</strong>, review the run check and start. For repeated or multi-setting tests, configure an experiment, settings and seeds in <strong>Experiment</strong>.</li>
                 <li>After completion, select the run in <strong>Results</strong>. Load playback, then use <kbd>Space</kbd> and the time slider.</li>
             </ol>
-            <div class="tip i18n-ko">이전 실행은 결과 목록에서 다시 엽니다. 보관·내보내기와 실행 상세는 <a href="visualizer-guide.html#flow-results">결과 가이드</a>를 참고하세요. 단계를 이동해도 진행 중인 실행은 취소되지 않습니다.</div>
+            <div class="tip i18n-ko">이전 실행은 결과 목록에서 다시 엽니다. 보관하거나 내보내는 방법과 실행 상세는 <a href="visualizer-guide.html#flow-results">결과 가이드</a>를 참고하세요. 단계를 이동해도 진행 중인 실행은 취소되지 않습니다.</div>
             <div class="tip i18n-en">Reopen previous runs from the results list. See the <a href="visualizer-guide.html#flow-results">results guide</a> for keeping, exporting and inspecting runs. Changing stages does not cancel a running job.</div>
 
             <div class="toolgrid">
@@ -1033,13 +1005,12 @@ cmake --build build/captain/release -j</pre>
         <!-- ================================================== 옵션 -->
         <section id="options">
             <h2><span class="i18n-ko">포트와 환경 변수</span><span class="i18n-en">Ports and environment variables</span></h2>
-            <p class="i18n-ko">시작 스크립트(<span class="mono">start_web.sh</span>, <span class="mono">start_visualizer.sh</span>)가 읽는 변수입니다.
-                Windows 설치판은 포트와 workspace를 스스로 정하므로 <span class="mono">WEB_PORT</span>, <span class="mono">NEXTSIM_WORKSPACE</span>, <span class="mono">NEXTSIM_KEEP_EVENT_DBS</span> 정도만 효과가 있습니다.</p>
+            <p class="i18n-ko">시작 스크립트(<span class="mono">start_web.sh</span>, <span class="mono">start_visualizer.sh</span>)가 읽는 변수입니다. Windows 설치판은 포트와 workspace를 스스로 정해서 <span class="mono">WEB_PORT</span>, <span class="mono">NEXTSIM_WORKSPACE</span>, <span class="mono">NEXTSIM_KEEP_EVENT_DBS</span> 정도만 효과가 있습니다.</p>
             <p class="i18n-en">These are read by the start scripts (<span class="mono">start_web.sh</span>, <span class="mono">start_visualizer.sh</span>).
                 The Windows build picks its own port and workspace, so only <span class="mono">WEB_PORT</span>, <span class="mono">NEXTSIM_WORKSPACE</span>, and <span class="mono">NEXTSIM_KEEP_EVENT_DBS</span> matter there.</p>
             <div class="tablewrap i18n-ko"><table>
                 <tr><th>변수</th><th>기본값</th><th>의미</th></tr>
-                <tr><td class="mono">WEB_PORT</td><td>8000</td><td>서버 포트. <span class="mono">PORT</span>로도 지정할 수 있으며, 두 값이 모두 있으면 PORT 값이 우선합니다.</td></tr>
+                <tr><td class="mono">WEB_PORT</td><td>8000</td><td>서버 포트. <span class="mono">PORT</span>로도 지정할 수 있으며 두 값이 모두 있으면 PORT 값이 우선합니다.</td></tr>
                 <tr><td class="mono">AUTO_PORT</td><td>1</td><td>포트가 사용 중이면 다음 빈 포트를 찾습니다. <span class="mono">0</span>이면 오류를 내고 종료합니다.</td></tr>
                 <tr><td class="mono">PORT_SCAN_RANGE</td><td>100</td><td>빈 포트를 찾을 때 검사할 포트 수.</td></tr>
                 <tr><td class="mono">NEXTSIM_WORKSPACE</td><td>설치 폴더</td><td><span class="mono">SimulationInput/</span>, <span class="mono">SimulationOutput/</span>을 둘 폴더.</td></tr>
@@ -1082,7 +1053,7 @@ cmake --build build/captain/release -j</pre>
             <h3><span class="i18n-ko">Run이 "실행 파일이 없습니다" 오류로 실패합니다</span><span class="i18n-en">Run fails with "executable not found"</span></h3>
             <div class="tablewrap i18n-ko"><table>
                 <tr><th>설치 방법</th><th>확인할 것</th></tr>
-                <tr><td>Windows</td><td>설치 폴더의 <span class="mono">engine\</span>에 exe 3개가 있는지, 백신이 격리하지 않았는지 확인합니다.</td></tr>
+                <tr><td>Windows</td><td>설치 폴더의 <span class="mono">engine\</span>에 exe 3개가 있는지, 백신이 격리하지 않았는지 봅니다.</td></tr>
                 <tr><td>ZIP</td><td><span class="mono">Captain/build/bin/</span>의 실행 파일 3개와 실행 권한을 확인합니다.</td></tr>
                 <tr><td>소스 빌드</td><td>웹 UI는 엔진을 빌드하지 않습니다. <span class="mono">build/captain/release/bin/</span>의 빌드 결과를 확인하거나 <span class="mono">NEXTSIM_BIN_DIR</span>로 다른 빌드 위치를 지정합니다.</td></tr>
             </table></div>
@@ -1120,15 +1091,12 @@ cmake --build build/captain/release -j</pre>
                 folder under <span class="mono">~/</span>.</p>
 
             <h3><span class="i18n-ko">포트 8000이 이미 사용 중입니다</span><span class="i18n-en">Port 8000 is already in use</span></h3>
-            <p class="i18n-ko">기본 설정에서는 서버가 빈 포트를 자동으로 찾아 실행되고, 실제 주소는 시작 로그에 표시됩니다.
-                포트를 직접 정하려면 <span class="mono">WEB_PORT=8100 ./start_web.sh</span>처럼 실행합니다.</p>
+            <p class="i18n-ko">기본 설정에서는 서버가 빈 포트를 자동으로 찾아 실행되고 실제 주소는 시작 로그에 나옵니다. 포트를 직접 정하려면 <span class="mono">WEB_PORT=8100 ./start_web.sh</span>처럼 실행합니다.</p>
             <p class="i18n-en">By default it scans for a free port and prints the address it settled on. To choose
                 one yourself: <span class="mono">WEB_PORT=8100 ./start_web.sh</span>.</p>
 
             <h3><span class="i18n-ko">경고 때문에 빌드가 멈춥니다 (소스 빌드)</span><span class="i18n-en">A warning stops the build (source build)</span></h3>
-            <p class="i18n-ko"><span class="mono">-Werror</span>가 기본으로 켜져 있어 경고도 오류로 처리됩니다. 컴파일러 버전이
-                달라서 새 경고가 발생한다면 CMake 옵션
-                <span class="mono">CUBBYFLOW_WARNINGS_AS_ERRORS=OFF</span>로 이 설정을 끌 수 있습니다.</p>
+            <p class="i18n-ko"><span class="mono">-Werror</span>가 기본으로 켜져 있어 경고도 오류가 됩니다. 컴파일러 버전이 달라서 새 경고가 발생한다면 CMake 옵션 <span class="mono">CUBBYFLOW_WARNINGS_AS_ERRORS=OFF</span>로 이 설정을 끌 수 있습니다.</p>
             <p class="i18n-en">Warnings are errors by default. If a different compiler version raises new ones, turn
                 it off with the CMake option
                 <span class="mono">CUBBYFLOW_WARNINGS_AS_ERRORS=OFF</span>.</p>
@@ -1141,8 +1109,7 @@ cmake --build build/captain/release -j</pre>
                 <span class="mono">git submodule update --init --recursive</span>. Do not add
                 <span class="mono">--remote</span>; it would fetch a different branch instead of the pinned commit.</p>
 
-            <p class="i18n-ko">차량이 나타나지 않거나 결과가 사라지는 등 시뮬레이션 자체의 문제는
-                <a href="index.html#troubleshooting">개요의 문제 해결</a>을 참고하세요.</p>
+            <p class="i18n-ko">차량이 나타나지 않거나 결과가 사라지는 등 시뮬레이션 자체 문제는 <a href="index.html#troubleshooting">개요의 문제 해결</a>을 참고하세요.</p>
             <p class="i18n-en">For problems with the simulation itself — no vehicles, a vanished result — see
                 <a href="index.html#troubleshooting">troubleshooting in the overview</a>.</p>
         </section>

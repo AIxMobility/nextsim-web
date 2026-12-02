@@ -629,12 +629,11 @@
     <main class="content" id="main-content" tabindex="-1">
         <div class="masthead">
             <h1><span class="i18n-ko">NextSIM 문서</span><span class="i18n-en">NextSIM Documentation</span></h1>
-            <p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab의 <strong>하이브리드 교통 시뮬레이터</strong>입니다.
-                링크마다 micro·meso 모형을 골라 관심 구간은 차량 단위로 정밀하게, 나머지는 빠르게 계산합니다.</p>
+            <p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab의 <strong>하이브리드 교통 시뮬레이터</strong>입니다. 링크마다 micro·meso 모형을 골라 관심 구간은 차량 단위로 정밀하게 계산하고 나머지 구간에서는 계산 시간을 줄입니다.</p>
             <p class="i18n-en">NextSIM is a <strong>hybrid traffic simulator</strong> from the KAIST AIxMobility Lab.
                 Choose micro or meso per link to study selected stretches vehicle by vehicle and compute the rest quickly.</p>
             <ul class="i18n-ko">
-                <li><strong>이 문서</strong>: NextSIM 구조와 구성 요소. 시작하려면 <a href="installation.html">설치 가이드</a>와 아래 도구별 가이드를 보세요.</li>
+                <li><strong>이 문서</strong>: NextSIM 구조와 구성 요소를 설명합니다. 시작하려면 <a href="installation.html">설치 가이드</a>와 아래 도구별 가이드를 보세요.</li>
                 <li><strong>네트워크·수요·시나리오</strong>: 입력을 편집하고 저장합니다.</li>
                 <li><strong>실험·결과</strong>: 실행할 설정을 정하고 완료한 결과를 비교합니다.</li>
             </ul>
@@ -674,21 +673,21 @@
             <a class="toolcard" href="visualizer-guide.html" style="--tc: var(--ws-signal)">
                 <h3><span class="i18n-ko">실험 · 결과</span><span class="i18n-en">Experiment · Results</span></h3>
                 <code>/nextsim/</code>
-                <p class="i18n-ko">NextScenario에서 설정과 반복 시드로 실험을 구성하고 결과를 비교합니다. NextSIM의 기본 실행 결과도 재생·분석합니다.</p>
+                <p class="i18n-ko">NextScenario에서 설정과 반복 시드로 실험을 구성하고 결과를 비교합니다. NextSIM 기본 실행 결과도 재생·분석합니다.</p>
                 <p class="i18n-en">Configure settings and repeat seeds in NextScenario, then compare results. Replay and analyse native NextSIM runs too.</p>
                 <span class="go"><span class="i18n-ko">실험·결과 가이드 →</span><span class="i18n-en">Experiments and results guide →</span></span>
             </a>
             <a class="toolcard" href="nextci/index.html" style="--tc: var(--ws-scenario)">
                 <h3>NextCI</h3>
                 <code>UnitTestsAPI · Python nextci</code>
-                <p class="i18n-ko">Python에서 TCP로 시뮬레이션을 스텝 단위로 진행하고, 상태를 읽고, 체크포인트 시점으로 되돌립니다. 소스에서 빌드해야 사용할 수 있습니다.</p>
+                <p class="i18n-ko">Python에서 TCP로 시뮬레이션을 스텝 단위로 진행하고 상태를 읽고 체크포인트 시점으로 되돌립니다. 소스에서 빌드해야 사용할 수 있습니다.</p>
                 <p class="i18n-en">Step the simulation over TCP from Python, read its state, and rewind with checkpoints. Needs a source build.</p>
                 <span class="go"><span class="i18n-ko">NextCI 가이드 →</span><span class="i18n-en">NextCI guide →</span></span>
             </a>
             <a class="toolcard" href="assistant-guide.html" style="--tc: var(--ws-infra)">
                 <h3>Assistant</h3>
                 <code>Ctrl+J · Anthropic · OpenAI</code>
-                <p class="i18n-ko">홈과 NextSIM 화면의 패널에 말로 묻고 시킵니다. 결과 분석, 실행·비교, 배치 실험, Accept를 받는 편집까지 합니다.</p>
+                <p class="i18n-ko">홈과 NextSIM 화면 패널에 말로 묻고 시킵니다. 결과 분석, 실행·비교, 배치 실험, Accept를 받는 편집까지 합니다.</p>
                 <p class="i18n-en">Ask the panel on the home and NextSIM pages in plain words: result analysis, runs and comparisons, batch experiments, and edits you accept.</p>
                 <span class="go"><span class="i18n-ko">Assistant 가이드 →</span><span class="i18n-en">Assistant guide →</span></span>
             </a>
@@ -710,10 +709,9 @@
             <ul class="i18n-ko">
                 <li><strong>하이브리드 해상도</strong>: 링크별·시간대별로 micro/meso를 지정합니다.</li>
                 <li><strong>대중교통 통합</strong>: 버스·TRT·트램·철도 노선과 승객 수요를 함께 시뮬레이션합니다.</li>
-                <li><strong>신호 제어</strong>: 현시·신호계획·시간대(TOD) 기반 신호를 지원하고, 실시간 제어와 연동할 수 있습니다.</li>
+                <li><strong>신호 제어</strong>: 현시·신호계획·시간대(TOD) 기준으로 신호를 운영하며 실시간 제어와 연동할 수도 있습니다.</li>
                 <li><strong>검지기</strong>: E1(단면)·E2(구간)·E3(영역) 가상 검지기로 관측값을 수집합니다.</li>
-                <li><strong>외부 제어 (NextCI)</strong>: TCP로 스텝 단위 제어, 상태 조회, 체크포인트 기능을 제공하므로
-                    강화학습이나 공동 시뮬레이션에 활용할 수 있습니다.</li>
+                <li><strong>외부 제어 (NextCI)</strong>: 강화학습이나 공동 시뮬레이션에 TCP로 스텝 단위 제어, 상태 조회, 체크포인트 기능을 쓸 수 있습니다.</li>
             </ul>
             <ul class="i18n-en">
                 <li><strong>Hybrid resolution</strong> — micro/meso is chosen per link and per time period.</li>
@@ -728,9 +726,7 @@
         <!-- ================================================== 하이브리드 -->
         <section id="hybrid">
             <h2><span class="i18n-ko">하이브리드 시뮬레이션</span><span class="i18n-en">Hybrid simulation</span></h2>
-            <p class="i18n-ko">두 모형은 <strong>상태를 표현하는 방식</strong>과 <strong>갱신 주기</strong>가 다릅니다.
-                각 링크를 어느 모형으로 계산할지는 <span class="mono">mode.xml</span>에서 기간별로 정합니다
-                (<strong>네트워크 → 시뮬레이션 모드</strong>에서 설정합니다).</p>
+            <p class="i18n-ko">두 모형은 <strong>상태를 표현하는 방식</strong>과 <strong>갱신 주기</strong>가 다릅니다. 각 링크를 어느 모형으로 계산할지는 <span class="mono">mode.xml</span>에서 기간별로 정합니다. 설정은 <strong>네트워크 → 시뮬레이션 모드</strong>에서 합니다.</p>
             <p class="i18n-en">The two models differ in <strong>how they represent state</strong> and
                 <strong>how often they update</strong>. Which link runs under which model is set per period in
                 <span class="mono">mode.xml</span> (<strong>Network → Simulation mode</strong>).</p>
@@ -774,11 +770,11 @@
                     <td>대중교통 승객의 역 쌍별 경로(<span class="mono">PaxRoute.json</span>)를 만듭니다. PTRoute.json을 입력으로 쓰므로
                         RouteGenerator 다음에 실행해야 합니다.</td></tr>
                 <tr><td class="mono">DTAExperiment</td><td>실행 파일</td>
-                    <td>동적 통행배정(DTA)을 수행합니다. 시뮬레이션을 반복해 경로 선택 비율을 수렴시킵니다.</td></tr>
+                    <td>동적 통행배정(DTA)을 계산합니다. 시뮬레이션을 반복해 경로 선택 비율을 수렴시킵니다.</td></tr>
                 <tr><td class="mono">UnitTestsAPI</td><td>실행 파일</td>
                     <td>NextCI TCP 제어 서버입니다. Python <span class="mono">nextci</span> 클라이언트가 이 바이너리에 접속합니다. 자세한 내용은 <a href="nextci/index.html">NextCI 가이드</a>를 참고하세요.</td></tr>
                 <tr><td class="mono">web_server.py</td><td>Flask 서버</td>
-                    <td>NextSIM의 다섯 단계 화면과 입력 편집 API, 시뮬레이션 실행을 제공합니다.</td></tr>
+                    <td>NextSIM 다섯 단계 화면과 입력 편집 API를 제공하고 시뮬레이션 실행도 맡습니다.</td></tr>
             </table></div>
             <div class="tablewrap i18n-en"><table>
                 <tr><th>Component</th><th>What it is</th><th>Role</th></tr>
@@ -831,16 +827,16 @@
             <div class="tablewrap i18n-ko"><table>
                 <tr><th>경로</th><th>내용</th></tr>
                 <tr><td class="mono">Captain/</td><td>C++17 시뮬레이션 엔진입니다. <span class="mono">Sources/</span>·<span class="mono">Includes/</span>는 엔진 본체, <span class="mono">Tests/</span>는 실행 파일 6개, <span class="mono">Libraries/</span>는 서브모듈 4개입니다.</td></tr>
-                <tr><td class="mono">SimulationInput/</td><td>모든 입력 파일. <span class="mono">config.txt</span>(활성 네트워크 지정), <span class="mono">networks/</span>(네트워크 폴더), <span class="mono">nodelink/</span>·<span class="mono">osm/</span>(가져오기 원본).</td></tr>
-                <tr><td class="mono">SimulationOutput/</td><td>실행 결과. 결과 DB와 궤적 청크 DB, <span class="mono">SimulationInfo.xml</span>, 그리고 웹 재생용 <span class="mono">visualization_data/</span>.</td></tr>
-                <tr><td class="mono">Visualizer/WebVisualization/</td><td>브라우저 도구 전체: <span class="mono">nextsim/</span>(통합 화면), <span class="mono">editor/</span>(입력 편집), <span class="mono">visualizer/</span>(기본 실행·재생), <span class="mono">js/</span>, 이 문서(<span class="mono">docs/</span>).</td></tr>
-                <tr><td class="mono">web_server.py</td><td>통합 Flask 서버의 진입점(설정·보안, 모듈 등록).</td></tr>
+                <tr><td class="mono">SimulationInput/</td><td>모든 입력 파일이 들어 있습니다: <span class="mono">config.txt</span>(활성 네트워크 지정), <span class="mono">networks/</span>(네트워크 폴더), <span class="mono">nodelink/</span>·<span class="mono">osm/</span>(가져오기 원본).</td></tr>
+                <tr><td class="mono">SimulationOutput/</td><td>실행 결과입니다: 결과 DB와 궤적 청크 DB, <span class="mono">SimulationInfo.xml</span>, 웹 재생용 <span class="mono">visualization_data/</span>.</td></tr>
+                <tr><td class="mono">Visualizer/WebVisualization/</td><td>브라우저 도구 전체입니다: <span class="mono">nextsim/</span>(통합 화면), <span class="mono">editor/</span>(입력 편집), <span class="mono">visualizer/</span>(기본 실행·재생), <span class="mono">js/</span>, 이 문서(<span class="mono">docs/</span>).</td></tr>
+                <tr><td class="mono">web_server.py</td><td>통합 Flask 서버 진입점(설정·보안, 모듈 등록)입니다.</td></tr>
                 <tr><td class="mono">server/</td><td>웹 서버 모듈입니다. 기능별 패키지: <span class="mono">core/</span>(파일 쓰기·엔진 프로세스·라우트·결과 DB), <span class="mono">network/</span>, <span class="mono">editor/</span>, <span class="mono">runs/</span>, <span class="mono">results/</span>, <span class="mono">dta/</span>, <span class="mono">impact/</span>, <span class="mono">assistant/</span>, <span class="mono">scenariolab/</span>, <span class="mono">observed_speed/</span>.</td></tr>
-                <tr><td class="mono">NextCI/</td><td>외부 제어용 Python 클라이언트 패키지입니다. 스텝 단위 제어, 상태 조회, 체크포인트를 지원합니다.</td></tr>
+                <tr><td class="mono">NextCI/</td><td>외부 제어용 Python 클라이언트 패키지입니다. 스텝 단위 제어와 상태 조회, 체크포인트 기능이 들어 있습니다.</td></tr>
                 <tr><td class="mono">ImpactAnalysis/, ScenarioLab/</td><td>영향 분석 패키지와 시나리오 실험 패키지입니다.</td></tr>
                 <tr><td class="mono">tools/</td><td>서버가 쓰지 않는 단독 실행 도구입니다. <span class="mono">background_traffic/</span>(네트워크가 빈 상태로 시작하지 않도록 <span class="mono">backgroundTraffic.xml</span> 생성), <span class="mono">its_observed.py</span>(ITS 관측 속도 매칭), 링크 유형 분류 등.</td></tr>
                 <tr><td class="mono">experiments/</td><td>제품에 들어가지 않는 연구·데모 작업입니다: 고려대 DAS 연동, SPH-Graph 신호 학습, KAIST 영상, Assistant 평가.</td></tr>
-                <tr><td class="mono">docs/</td><td>내부 설계 노트와 작업 계획(개발자용이며 사용자 문서가 아닙니다).</td></tr>
+                <tr><td class="mono">docs/</td><td>내부 설계 노트와 작업 계획입니다. 개발자용이며 사용자 문서가 아닙니다.</td></tr>
                 <tr><td class="mono">legacy/</td><td>더 이상 관리하지 않는 옛 분석·그림 스크립트입니다. 지금 구조에서는 그대로 실행되지 않을 수 있습니다.</td></tr>
             </table></div>
             <div class="tablewrap i18n-en"><table>
@@ -863,13 +859,11 @@
         <!-- ================================================== 입력 모델 -->
         <section id="inputs">
             <h2><span class="i18n-ko">입력 데이터 모델</span><span class="i18n-en">Input data model</span></h2>
-            <p class="i18n-ko">엔진은 실행 인자로 경로를 받지 않습니다. 대신
-                <span class="mono">SimulationInput/config.txt</span>에 적힌 한 줄이 <strong>어느 네트워크를 실행할지</strong>를
-                정합니다.</p>
+            <p class="i18n-ko">엔진은 실행 인자로 경로를 받지 않습니다. <span class="mono">SimulationInput/config.txt</span>에 적힌 한 줄이 <strong>어느 네트워크를 실행할지</strong>를 정합니다.</p>
             <p class="i18n-en">The binaries take no path arguments. Instead, one line in
                 <span class="mono">SimulationInput/config.txt</span> decides <strong>which network runs</strong>.</p>
 <pre class="cmd">network=bucheon</pre>
-            <p class="i18n-ko">이 값이 곧 경로가 됩니다. 네트워크 하나가 폴더 하나이고, 파라미터도 그 안에 둡니다:</p>
+            <p class="i18n-ko">엔진은 이 값을 경로로 씁니다. 네트워크 하나가 폴더 하나이고 파라미터도 그 안에 둡니다:</p>
             <p class="i18n-en">That value becomes the path directly. One network is one folder, parameters included:</p>
 <pre class="cmd i18n-ko">SimulationInput/networks/&lt;network&gt;/                  <span class="c"># 네트워크 입력</span>
 SimulationInput/networks/&lt;network&gt;/parameter_xml/    <span class="c"># 이 네트워크의 파라미터</span></pre>
@@ -896,7 +890,7 @@ SimulationInput/networks/&lt;network&gt;/parameter_xml/    <span class="c"># thi
             <div class="tablewrap i18n-ko"><table>
                 <tr><th>파일</th><th>내용</th></tr>
                 <tr><td class="mono">param.xml</td><td>meso 모형 파라미터(용량·차량길이·후방파속도)와 시뮬레이션 파라미터(micro/meso 시간 간격, 황색시간 등).</td></tr>
-                <tr><td class="mono">vehicletypes.xml</td><td>차종 정의(길이·가속·감속·자유속도·동력원 비율 등). OD 행렬에 지정된 차종은 이 파일의 정의를 참조합니다.</td></tr>
+                <tr><td class="mono">vehicletypes.xml</td><td>차종별 길이·가속·감속·자유속도·동력원 비율 등을 정의합니다. OD 행렬에 지정된 차종은 이 파일에 적힌 정의를 참조합니다.</td></tr>
                 <tr><td class="mono">recordMode.xml</td><td>결과 DB에 기록할 테이블과 항목.</td></tr>
             </table></div>
             <div class="tablewrap i18n-en"><table>
@@ -956,13 +950,12 @@ SimulationInput/networks/&lt;network&gt;/parameter_xml/    <span class="c"># thi
                 <b>config.txt</b><i>→</i><b>RouteGenerator</b><i>→</i><b>PaxRouteGenerator</b><i>→</i><b>UnitTestsSimulation</b><i>→</i><b>DB load</b>
             </div>
             <ol class="steps i18n-ko">
-                <li><strong>config.txt 갱신</strong>: 선택한 네트워크를 config.txt에 기록합니다. 바이너리에 경로를 전달하는 방법은 이것뿐입니다.</li>
+                <li><strong>config.txt 갱신</strong>: 선택한 네트워크를 config.txt에 기록합니다. 바이너리는 이 파일로만 경로를 받습니다.</li>
                 <li><strong>RouteGenerator</strong> (기본 켜짐): <span class="mono">Route.json</span> 등 경로 파일을 만듭니다.
                     입력을 바꾸지 않았다면 이 단계를 꺼서 시간을 아낄 수 있습니다.</li>
-                <li><strong>PaxRouteGenerator</strong> (기본 꺼짐): 대중교통 승객 경로를 만듭니다. PTRoute.json을 입력으로 쓰므로 앞 단계 다음에 실행됩니다.</li>
+                <li><strong>PaxRouteGenerator</strong> (기본 꺼짐): 대중교통 승객 경로를 만듭니다. PTRoute.json을 입력으로 쓰기 때문에 앞 단계 다음에 실행됩니다.</li>
                 <li><strong>UnitTestsSimulation</strong>: 시뮬레이션 본체입니다. 진행률은 표준 출력에 나오는 사이클 수로 표시됩니다.</li>
-                <li><strong>DB load</strong>: 위 단계와 <em>동시에</em> 실행되면서, 엔진이 기록을 마친 결과 조각을
-                    재생용으로 색인합니다. 그래서 시뮬레이션이 끝나면 곧바로 재생할 수 있습니다.</li>
+                <li><strong>DB load</strong>: 위 단계와 <em>동시에</em> 실행되면서 엔진이 기록을 마친 결과 조각을 재생용으로 색인합니다. 그래서 시뮬레이션이 끝나면 곧바로 재생할 수 있습니다.</li>
             </ol>
             <ol class="steps i18n-en">
                 <li><strong>Write config.txt</strong> with the chosen network — this is the only way a path
@@ -976,17 +969,17 @@ SimulationInput/networks/&lt;network&gt;/parameter_xml/    <span class="c"># thi
                 <li><strong>DB load</strong> — runs <em>concurrently</em> with the step above, indexing each result
                     chunk as the engine finalizes it, so replay is ready almost as soon as the run ends.</li>
             </ol>
-            <p class="i18n-ko">한 번에 하나의 실행만 진행되며, 실행 이력은 서버에 남아 페이지를 새로 열어도 확인할 수 있습니다.</p>
+            <p class="i18n-ko">실행은 한 번에 하나씩만 진행됩니다. 실행 이력은 서버에 남아 페이지를 새로 열어도 확인할 수 있습니다.</p>
             <p class="i18n-en">Only one run proceeds at a time, and the job history is persisted on the server so it
                 survives reopening the page.</p>
 
             <h3><span class="i18n-ko">결과물</span><span class="i18n-en">What a run produces</span></h3>
             <div class="tablewrap i18n-ko"><table>
                 <tr><th>파일</th><th>내용</th></tr>
-                <tr><td class="mono">simulation_output.db</td><td>주 결과 DB: 셀·유출·정류장·신호·검지기 이벤트와 차량 통계.</td></tr>
+                <tr><td class="mono">simulation_output.db</td><td>주 결과 DB입니다: 셀·유출·정류장·신호·검지기 이벤트와 차량 통계.</td></tr>
                 <tr><td class="mono">vehicle_events_&lt;시작&gt;_&lt;끝&gt;.db</td><td>차량 궤적 청크입니다. 파일이 정해진 크기에 이르면 새 파일에 이어서 기록하므로 여러 개가 생깁니다.</td></tr>
-                <tr><td class="mono">SimulationInfo.xml</td><td>실행 요약: 총 소요 시간, 사이클 수, 실제로 쓰인 micro/meso 링크 집합.</td></tr>
-                <tr><td class="mono">visualization_data/</td><td>웹 재생용 색인 (메타데이터 + 시간·공간 타일).</td></tr>
+                <tr><td class="mono">SimulationInfo.xml</td><td>실행 요약입니다: 총 소요 시간, 사이클 수, 실제로 쓰인 micro/meso 링크 집합.</td></tr>
+                <tr><td class="mono">visualization_data/</td><td>웹 재생용 색인(메타데이터 + 시간·공간 타일)입니다.</td></tr>
             </table></div>
             <div class="tablewrap i18n-en"><table>
                 <tr><th>File</th><th>Contents</th></tr>
@@ -1011,7 +1004,7 @@ SimulationInput/networks/&lt;network&gt;/parameter_xml/    <span class="c"># thi
             <h3><span class="i18n-ko">이전 실행 결과가 사라졌습니다</span><span class="i18n-en">My previous result disappeared</span></h3>
             <ul class="i18n-ko">
                 <li><strong>완료된 실행</strong>: <strong>결과</strong> 목록에서 이전 실행을 선택합니다. 보관할 기본 실행 결과는 <strong>Keep</strong>으로 이름을 붙입니다.</li>
-                <li><strong>취소·실패한 실행</strong>: 이전 결과가 복원되면 결과 목록에서 다시 불러옵니다. 실패 이유는 실행 상세를 확인하세요.</li>
+                <li><strong>취소·실패한 실행</strong>: 이전 결과가 복원되면 결과 목록에서 다시 불러옵니다. 실패 이유는 실행 상세에서 확인하세요.</li>
             </ul>
             <ul class="i18n-en">
                 <li><strong>Completed runs</strong>: select a previous run in <strong>Results</strong>. Use <strong>Keep</strong> to name and retain a native result.</li>

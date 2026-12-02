@@ -7,7 +7,7 @@
 <meta name="description" content="NextAssess, the impact assessment module of NextSIM: transit, road LoS and safety.">
 <meta name="theme-color" content="#05060f">
 <meta property="og:title" content="NextAssess — NextSIM">
-<meta property="og:description" content="NextAssess는 NextSIM 시뮬레이션 결과로 대중교통, 도로 서비스 수준, 도로 안전성을 평가하는 영향평가 모듈입니다.">
+<meta property="og:description" content="영향평가 모듈 NextAssess는 NextSIM 시뮬레이션 결과로 대중교통, 도로 서비스 수준, 도로 안전성을 평가합니다.">
 <meta property="og:image" content="assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -67,7 +67,7 @@
 <!-- 제목 띠 -->
 <section class="tb">
 <h1>NextAssess</h1>
-<p class="i18n-ko">NextSIM 시뮬레이션 결과로 대중교통 서비스, 도로 서비스 수준(LoS), 도로 안전성을 함께 평가하고, 지도와 차트, 표로 보여 주는 모듈입니다.</p>
+<p class="i18n-ko">NextSIM 시뮬레이션 결과로 대중교통 서비스, 도로 서비스 수준(LoS), 도로 안전성을 평가합니다. 평가 결과는 지도와 차트, 표에 나타납니다.</p>
 <p class="i18n-en">NextAssess evaluates transit service, road level of service (LoS) and road safety from the same NextSIM simulation and shows them on the map, in charts and in tables.</p>
 </section>
 
@@ -125,9 +125,9 @@
 <div class="step">
 <div class="step__copy">
 <h3><span class="i18n-ko">도로 안전성</span><span class="i18n-en">Road safety</span></h3>
-<p class="t16 i18n-ko">차량 사이의 간격과 속도 차이를 분석해 충돌 위험이 높은 상황이 얼마나 자주 일어나는지 계산합니다.</p>
+<p class="t16 i18n-ko">차량 사이 간격과 속도 차이를 분석해 충돌 위험이 높은 상황이 얼마나 자주 일어나는지 계산합니다.</p>
 <p class="t16 i18n-en">Gaps and speed differences between vehicles show how often risky situations occur.</p>
-<p class="t15 i18n-ko">위험이 높은 링크와 교차로 주변을 지도에서 찾아 주므로, 개선이 필요한 지점을 빠르게 확인할 수 있습니다.</p>
+<p class="t15 i18n-ko">위험이 높은 링크와 교차로 주변을 지도에서 찾아 주므로 개선이 필요한 지점을 빠르게 확인할 수 있습니다.</p>
 <p class="t15 i18n-en">The map points out the links and junction areas with the highest risk, so the places that need attention stand out.</p>
 </div>
 <figure><img class="shot" src="assets/img/modules/impact-safety.webp" width="1600" height="1000" loading="lazy" alt="NextAssess: 링크별 위험 점수 지도"></figure>
@@ -153,9 +153,9 @@
 </div>
 <div class="step">
 <div class="step__copy">
-<p class="t16 i18n-ko">분석 실행 화면이 위 순서대로 안내하므로, 처음 쓰는 사람도 따라가면 됩니다. 실행하기 전에 서버가 설정 전체를 확인하기 때문에 잘못된 설정으로 분석이 중간에 실패하는 일을 줄일 수 있습니다.</p>
+<p class="t16 i18n-ko">분석 실행 화면이 위 순서대로 안내하므로 처음 쓰는 사람도 따라가면 됩니다. 실행하기 전에 서버가 설정 전체를 확인하기 때문에 잘못된 설정으로 분석이 중간에 실패하는 일을 줄일 수 있습니다.</p>
 <p class="t16 i18n-en">The wizard walks you through these steps, and the server checks the whole setup before running, so an analysis is less likely to fail halfway.</p>
-<p class="t15 i18n-ko">고른 시나리오에 쓸 수 있는 시뮬레이션 결과가 없으면, NextAssess가 시뮬레이션부터 실행한 뒤 이어서 평가합니다.</p>
+<p class="t15 i18n-ko">고른 시나리오에 쓸 수 있는 시뮬레이션 결과가 없으면 NextAssess가 시뮬레이션부터 실행한 뒤 이어서 평가합니다.</p>
 <p class="t15 i18n-en">If the chosen scenario has no usable simulation result yet, NextAssess runs the simulation first and then the assessment.</p>
 </div>
 <figure><img class="shot" src="assets/img/modules/impact-wizard.webp" width="1600" height="1000" loading="lazy" alt="NextAssess 분석 실행 화면: 시나리오마다 쓸 수 있는 시뮬레이션 결과 표시"></figure>
@@ -169,10 +169,10 @@
 <h2 class="sec__h2"><span class="i18n-ko">알아 두면 좋은 점</span><span class="i18n-en">Good to know</span></h2>
 </div>
 <ul class="notes">
-<li><span class="i18n-ko">도로 서비스 수준과 안전성 결과는 5분처럼 집계 구간마다 지도에서 재생할 수 있어, 언제 어디서 상황이 나빠지는지 한눈에 확인할 수 있습니다.</span><span class="i18n-en">LoS and safety results replay on the map interval by interval, so you can see when and where conditions get worse.</span></li>
-<li><span class="i18n-ko">왼쪽의 시간대별 그래프를 누르면 그 시각의 지도로 바로 이동합니다.</span><span class="i18n-en">Click a chart over time to jump the map to that moment.</span></li>
-<li><span class="i18n-ko">결과 표는 CSV 파일로 내려받을 수 있고, 분석 결과는 저장되어 언제든 다시 열어 볼 수 있습니다.</span><span class="i18n-en">Result tables download as CSV, and saved analyses can be reopened at any time.</span></li>
-<li><span class="i18n-ko">화면은 영어로 표시되며, Display 메뉴에서 한국어로 바꿀 수 있습니다.</span><span class="i18n-en">The screen is in English, with Korean available from the Display menu.</span></li>
+<li><span class="i18n-ko">도로 서비스 수준과 안전성 결과는 5분처럼 집계 구간마다 지도에서 재생할 수 있습니다. 언제 어디서 상황이 나빠지는지가 한눈에 보입니다.</span><span class="i18n-en">LoS and safety results replay on the map interval by interval, so you can see when and where conditions get worse.</span></li>
+<li><span class="i18n-ko">왼쪽 시간대별 그래프를 누르면 지도가 그 시각으로 바뀝니다.</span><span class="i18n-en">Click a chart over time to jump the map to that moment.</span></li>
+<li><span class="i18n-ko">결과 표는 CSV 파일로 내려받을 수 있습니다. 분석 결과는 저장되므로 언제든 다시 열면 됩니다.</span><span class="i18n-en">Result tables download as CSV, and saved analyses can be reopened at any time.</span></li>
+<li><span class="i18n-ko">화면은 영어로 표시되며 Display 메뉴에서 한국어로 바꿀 수 있습니다.</span><span class="i18n-en">The screen is in English, with Korean available from the Display menu.</span></li>
 <li><span class="i18n-ko">NextAssess는 소스 저장소에서 NextSIM을 실행할 때 사용할 수 있습니다. Windows 설치 파일과 ZIP 배포판에는 포함되어 있지 않습니다.</span><span class="i18n-en">NextAssess is available when NextSIM runs from the source repository; it is not in the Windows installer or the ZIP package.</span></li>
 </ul>
 </div>
@@ -193,7 +193,7 @@
 <div class="sf__top">
 <div class="sf__about">
 <img src="assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="93" height="26">
-<p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab에서 개발하고 있습니다. 공동 연구나 사용 방법에 관해 문의할 사항이 있다면 연구실 홈페이지를 통해 연락해 주세요.</p>
+<p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab에서 개발하고 있습니다. 공동 연구나 사용 방법에 관해 묻고 싶은 점이 있으면 연구실 홈페이지로 연락해 주세요.</p>
 <p class="i18n-en">NextSIM is developed at the KAIST AIxMobility Lab. For research collaboration or questions about using it, please contact us through the lab website.</p>
 <a href="http://aimobility.kaist.ac.kr">aimobility.kaist.ac.kr ↗</a>
 </div>

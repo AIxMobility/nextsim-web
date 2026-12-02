@@ -7,7 +7,7 @@
 <meta name="description" content="NextSIM is built on research into dynamic multi-level (micro–meso) traffic simulation for urban networks, published in IEEE T-ITS.">
 <meta name="theme-color" content="#05060f">
 <meta property="og:title" content="NextSIM — Research">
-<meta property="og:description" content="NextSIM은 도시 네트워크를 위한 동적 다단계 교통 시뮬레이션 연구를 바탕으로 개발되었습니다.">
+<meta property="og:description" content="NextSIM은 도시 네트워크용 동적 다단계 교통 시뮬레이션 연구를 바탕으로 개발되었습니다.">
 <meta property="og:image" content="assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -67,7 +67,7 @@
 <!-- 제목 띠 -->
 <section class="tb">
 <h1>Research</h1>
-<p class="i18n-ko">NextSIM은 도시 네트워크를 위한 동적 다단계 교통 시뮬레이션 연구를 바탕으로 개발되었습니다.</p>
+<p class="i18n-ko">NextSIM은 도시 네트워크용 동적 다단계 교통 시뮬레이션 연구를 바탕으로 개발되었습니다.</p>
 <p class="i18n-en">NextSIM is built on research into dynamic multi-level traffic simulation for urban networks.</p>
 </section>
 
@@ -102,10 +102,10 @@
 <h2 class="sec__h2"><span class="i18n-ko">연구 배경</span><span class="i18n-en">Background</span></h2>
 </div>
 <div class="sec__body">
-<p class="sec__lead2"><span class="i18n-ko">교통 시뮬레이션의 대상이 대규모 도시 지역으로 넓어지면서, 높은 정확도와 계산 효율을 함께 얻기가 점점 어려워지고 있습니다.</span><span class="i18n-en">As traffic simulation extends to large urban areas, it is becoming harder to achieve high accuracy and computational efficiency at the same time.</span></p>
-<p class="t16 i18n-ko">미시(micro) 시뮬레이션은 교통 흐름을 가장 자세하고 정확하게 표현하지만, 계산 비용이 커서 대규모 도시 네트워크에 적용하기 어렵습니다. 그래서 여러 시뮬레이션 단계를 하나의 프레임워크에 결합하는 다단계(multi-level) 교통 시뮬레이션이 대안으로 연구되어 왔습니다.</p>
+<p class="sec__lead2"><span class="i18n-ko">교통 시뮬레이션 대상이 대규모 도시 지역으로 넓어지면서 높은 정확도와 계산 효율을 동시에 얻기가 점점 어려워지고 있습니다.</span><span class="i18n-en">As traffic simulation extends to large urban areas, it is becoming harder to achieve high accuracy and computational efficiency at the same time.</span></p>
+<p class="t16 i18n-ko">미시(micro) 시뮬레이션은 교통 흐름을 가장 자세하고 정확하게 표현하지만 계산 비용이 커서 대규모 도시 네트워크에 적용하기 어렵습니다. 그래서 여러 시뮬레이션 단계를 한 프레임워크에 결합하는 다단계(multi-level) 교통 시뮬레이션이 대안으로 연구되어 왔습니다.</p>
 <p class="t16 i18n-en">Microscopic simulation represents traffic flow in the most detail and with the highest accuracy, but its computational cost makes it hard to apply to large urban networks. Multi-level traffic simulation, which combines several simulation levels in one framework, has therefore been studied as an alternative.</p>
-<p class="t16 i18n-ko">도시 네트워크에는 micro와 meso를 결합하는 방식이 적합하며, 최근 연구에서는 시간에 따라 변하는 교통 상황에 맞추어 도로 구간의 시뮬레이션 단계를 조정하는 동적 특성이 중요하다고 보고 있습니다.</p>
+<p class="t16 i18n-ko">도시 네트워크에는 micro와 meso를 결합하는 방식이 적합합니다. 최근 연구에서는 시간에 따라 변하는 교통 상황에 맞추어 도로 구간별 시뮬레이션 단계를 조정하는 동적 특성이 중요하다고 봅니다.</p>
 <p class="t16 i18n-en">Combining micro and meso suits urban networks, and recent studies stress the importance of the dynamic aspect: adjusting the simulation level of road segments as traffic conditions change over time.</p>
 </div>
 </div>
@@ -118,10 +118,10 @@
 <h2 class="sec__h2"><span class="i18n-ko">방법</span><span class="i18n-en">Method</span></h2>
 </div>
 <div class="sec__body">
-<p class="sec__lead2"><span class="i18n-ko">미시 시뮬레이션과 중시 시뮬레이션을 결합한 도시 네트워크용 동적 다단계 교통 시뮬레이션을 제안합니다.</span><span class="i18n-en">The paper proposes a dynamic multi-level traffic simulation for urban networks that combines microscopic and mesoscopic simulation.</span></p>
-<p class="t16 i18n-ko">서로 다른 시뮬레이션 단계 사이의 호환성과 일관성을 보장하기 위해 통합 시뮬레이션 프레임워크와 데이터 구조를 설계했습니다. 또한 시간적·공간적 인터페이스를 설계하여, 단계가 바뀌어도 차량 정보가 보존되고 교통 흐름이 일관되게 이어지는지 검증했습니다.</p>
+<p class="sec__lead2"><span class="i18n-ko">도시 네트워크용 동적 다단계 교통 시뮬레이션을 제안합니다. 미시 시뮬레이션과 중시 시뮬레이션을 결합한 방식입니다.</span><span class="i18n-en">The paper proposes a dynamic multi-level traffic simulation for urban networks that combines microscopic and mesoscopic simulation.</span></p>
+<p class="t16 i18n-ko">서로 다른 시뮬레이션 단계 사이에 호환성과 일관성이 유지되도록 통합 시뮬레이션 프레임워크와 데이터 구조를 설계했습니다. 또한 시간적·공간적 인터페이스를 설계하여 단계가 바뀌어도 차량 정보가 보존되고 교통 흐름이 일관되게 이어지는지 검증했습니다.</p>
 <p class="t16 i18n-en">An integrated simulation framework and data structure were designed to keep the different simulation levels compatible and consistent. Temporal and spatial interfaces were also designed, and the study verified that vehicle information is preserved and traffic flow continues consistently when the level changes.</p>
-<p class="t16 i18n-ko">평가에서는 micro와 meso 단계를 동적으로 결정하는 여러 방법을 다양한 수요 시나리오에서 계산 비용과 정확도 측면으로 비교했습니다.</p>
+<p class="t16 i18n-ko">평가에서는 다양한 수요 시나리오에서 micro와 meso 단계를 동적으로 결정하는 여러 방법의 계산 비용과 정확도를 비교했습니다.</p>
 <p class="t16 i18n-en">The evaluation compared several methods for dynamically choosing between the micro and meso levels across a range of demand scenarios, in terms of computational cost and accuracy.</p>
 </div>
 </div>
@@ -135,9 +135,9 @@
 </div>
 <div class="sec__body" style="gap: 16px">
 <ol class="findings">
-<li><span><span class="i18n-ko">모든 수요 시나리오에서 동적 다단계 시뮬레이션은 중시 모형보다 정확했고, 미시 모형보다 계산 비용이 적었습니다.</span><span class="i18n-en">In every demand scenario, dynamic multi-level simulation was more accurate than the mesoscopic model and cheaper to compute than the microscopic model.</span></span></li>
-<li><span><span class="i18n-ko">단계를 고정한 다단계 시뮬레이션보다 신뢰도가 높았으며, 특히 수요가 관심 구역에 집중되지 않은 경우에 신뢰도가 더 높게 나타났습니다.</span><span class="i18n-en">It was more reliable than multi-level simulation with fixed levels, especially when demand was not concentrated in the area of interest.</span></span></li>
-<li><span><span class="i18n-ko">이러한 결과는 크기가 서로 다른 여러 네트워크에서 일관되게 나타났습니다.</span><span class="i18n-en">These results held consistently across networks of different sizes.</span></span></li>
+<li><span><span class="i18n-ko">모든 수요 시나리오에서 동적 다단계 시뮬레이션은 중시 모형보다 정확했고 미시 모형보다 계산 비용이 적었습니다.</span><span class="i18n-en">In every demand scenario, dynamic multi-level simulation was more accurate than the mesoscopic model and cheaper to compute than the microscopic model.</span></span></li>
+<li><span><span class="i18n-ko">단계를 고정한 다단계 시뮬레이션보다 신뢰도가 높았으며 특히 수요가 관심 구역에 집중되지 않은 경우에 신뢰도가 더 높게 나타났습니다.</span><span class="i18n-en">It was more reliable than multi-level simulation with fixed levels, especially when demand was not concentrated in the area of interest.</span></span></li>
+<li><span><span class="i18n-ko">이러한 결과는 크기가 서로 다른 여러 네트워크에서 일관되게 확인되었습니다.</span><span class="i18n-en">These results held consistently across networks of different sizes.</span></span></li>
 </ol>
 <p class="t14 i18n-ko">위 내용은 논문 초록을 요약한 것입니다. 실험 조건과 수치는 논문 본문에서 확인해 주세요.</p>
 <p class="t14 i18n-en">This summarizes the paper's abstract. See the paper for the experimental conditions and figures.</p>
@@ -152,26 +152,26 @@
 <h2 class="sec__h2"><span class="i18n-ko">할 수 있는 연구</span><span class="i18n-en">Research uses</span></h2>
 </div>
 <div class="sec__body" style="gap: 32px">
-<p class="t16 i18n-ko">NextSIM은 논문에서 제안한 계산 방식을 실험할 수 있을 뿐 아니라, 다음과 같은 교통 연구에도 활용할 수 있습니다.</p>
+<p class="t16 i18n-ko">NextSIM은 논문에서 제안한 계산 방식을 실험하는 것 외에 아래 교통 연구에도 활용할 수 있습니다.</p>
 <p class="t16 i18n-en">Besides experimenting with the method proposed in the paper, you can use NextSIM for traffic research such as the following.</p>
 <div class="cols">
 <div class="col col--sm">
 <h3><span class="i18n-ko">계산 단계 배정 전략</span><span class="i18n-en">Level assignment strategies</span><span class="tag"><span class="i18n-ko">소스 빌드</span><span class="i18n-en">Source build</span></span></h3>
-<p class="t15 i18n-ko" style="color: var(--v2-mist); line-height: 1.75">NextCI로 링크 상태를 읽고 링크의 계산 단계를 바꿀 수 있으므로, 어떤 구간을 언제 micro로 계산할지 정하는 규칙을 Python으로 직접 구현하여 시험할 수 있습니다.</p>
+<p class="t15 i18n-ko" style="color: var(--v2-mist); line-height: 1.75">NextCI로 링크 상태를 읽고 계산 단계를 바꾸면서 어떤 구간을 언제 micro로 계산할지 정하는 규칙을 Python으로 직접 구현하여 시험할 수 있습니다.</p>
 <p class="t15 i18n-en" style="color: var(--v2-mist); line-height: 1.75">Because NextCI can read link states and change a link's simulation level, you can implement your own rules in Python for which segments run as micro and when, and test them.</p>
-<p class="t14 i18n-ko">튜토리얼에서는 가장 붐비는 링크 5개만 micro로 두고 나머지 링크를 meso로 바꾼 뒤, 모든 링크를 micro로 계산할 때와 계산 시간과 차량 수를 비교합니다.</p>
+<p class="t14 i18n-ko">튜토리얼에서는 가장 붐비는 링크 5개만 micro로 두고 나머지 링크를 meso로 바꾼 뒤, 모든 링크를 micro로 계산한 경우와 계산 시간·차량 수를 비교합니다.</p>
 <p class="t14 i18n-en">The tutorial keeps only the five busiest links as micro, switches the rest to meso, and compares computation time and vehicle counts with an all-micro run.</p>
 </div>
 <div class="col col--sm">
 <h3><span class="i18n-ko">교통 운영 대안 비교</span><span class="i18n-en">Comparing traffic operation alternatives</span></h3>
-<p class="t15 i18n-ko" style="color: var(--v2-mist); line-height: 1.75">신호 계획이나 수요 시나리오를 바꿔 가며 시뮬레이션하고, 가상 검지기로 교통량·점유율·통행시간을 같은 형식으로 수집하여 비교할 수 있습니다.</p>
+<p class="t15 i18n-ko" style="color: var(--v2-mist); line-height: 1.75">신호 계획이나 수요 시나리오를 바꿔 가며 시뮬레이션하고 가상 검지기로 교통량·점유율·통행시간을 같은 형식으로 수집하여 비교할 수 있습니다.</p>
 <p class="t15 i18n-en" style="color: var(--v2-mist); line-height: 1.75">Simulate different signal plans or demand scenarios, and compare them by collecting volume, occupancy and travel time in the same format with virtual detectors.</p>
 <p class="t14 i18n-ko">소스 빌드 환경에서는 체크포인트로 같은 시점부터 여러 대안을 반복 실행할 수 있습니다.</p>
 <p class="t14 i18n-en">With a source build, checkpoints let you rerun several alternatives from the same point in time.</p>
 </div>
 <div class="col col--sm">
 <h3><span class="i18n-ko">대중교통 운영 분석</span><span class="i18n-en">Transit operations analysis</span></h3>
-<p class="t15 i18n-ko" style="color: var(--v2-mist); line-height: 1.75">버스·TRT·트램·철도 노선과 승객 수요를 도로 교통과 함께 계산하므로, 도로 혼잡이 대중교통 운행과 정류장 대기에 주는 영향을 함께 분석할 수 있습니다.</p>
+<p class="t15 i18n-ko" style="color: var(--v2-mist); line-height: 1.75">버스·TRT·트램·철도 노선, 승객 수요, 도로 교통을 함께 계산합니다. 그래서 도로 혼잡이 대중교통 운행과 정류장 대기에 주는 영향까지 분석할 수 있습니다.</p>
 <p class="t15 i18n-en" style="color: var(--v2-mist); line-height: 1.75">Bus, TRT, tram and rail lines and passenger demand are computed together with road traffic, so you can analyse how road congestion affects transit operations and waiting at stops.</p>
 </div>
 <div class="col col--sm">
@@ -191,7 +191,7 @@
 <h2 class="sec__h2"><span class="i18n-ko">인용</span><span class="i18n-en">Citation</span></h2>
 </div>
 <div class="sec__body" style="gap: 24px">
-<p class="t16 i18n-ko">NextSIM을 연구에 활용하셨다면 아래 논문을 인용해 주세요. 공동 연구에 관한 문의는 <a href="http://aimobility.kaist.ac.kr">연구실 홈페이지</a>를 통해 연락해 주세요.</p>
+<p class="t16 i18n-ko">NextSIM을 연구에 활용하셨다면 아래 논문을 인용해 주세요. 공동 연구는 <a href="http://aimobility.kaist.ac.kr">연구실 홈페이지</a>로 문의해 주세요.</p>
 <p class="t16 i18n-en">If you use NextSIM in your research, please cite the paper below. For research collaboration, please contact us through the <a href="http://aimobility.kaist.ac.kr">lab website</a>.</p>
 <p class="cite-text" lang="en">Y. Kim, S. Choi, S. Jeon, and H. Yeo, “NextSim: Multi-Level Traffic Simulation for Urban Networks Using Dynamic Level Assignment,” <i>IEEE Transactions on Intelligent Transportation Systems</i>, vol. 27, no. 7, pp. 8564–8578, 2026, doi: 10.1109/TITS.2026.3671220.</p>
 <div class="bib">
@@ -229,7 +229,7 @@
 <div class="sf__top">
 <div class="sf__about">
 <img src="assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="93" height="26">
-<p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab에서 개발하고 있습니다. 공동 연구나 사용 방법에 관해 문의할 사항이 있다면 연구실 홈페이지를 통해 연락해 주세요.</p>
+<p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab에서 개발하고 있습니다. 공동 연구나 사용 방법에 관해 묻고 싶은 점이 있으면 연구실 홈페이지로 연락해 주세요.</p>
 <p class="i18n-en">NextSIM is developed at the KAIST AIxMobility Lab. For research collaboration or questions about using it, please contact us through the lab website.</p>
 <a href="http://aimobility.kaist.ac.kr">aimobility.kaist.ac.kr ↗</a>
 </div>

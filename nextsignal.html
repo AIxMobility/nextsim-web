@@ -7,7 +7,7 @@
 <meta name="description" content="NextSignal, the signal module of NextSIM: new signal plans (genetic algorithm, Webster) or real-time control (MaxPressure, reinforcement learning), compared with the current plans at every intersection.">
 <meta name="theme-color" content="#05060f">
 <meta property="og:title" content="NextSignal — NextSIM">
-<meta property="og:description" content="NextSignal은 새 신호 계획을 만들거나 실시간 신호 제어를 시험하고, 지금 계획과 교차로마다 비교하는 NextSIM 모듈입니다.">
+<meta property="og:description" content="NextSIM 모듈인 NextSignal에서는 새 신호 계획을 만들거나 실시간 신호 제어를 시험하고 그 결과를 지금 계획과 교차로마다 비교합니다.">
 <meta property="og:image" content="assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -67,7 +67,7 @@
 <!-- 제목 띠 -->
 <section class="tb">
 <h1>NextSignal</h1>
-<p class="i18n-ko">신호 교차로에 맞는 새 신호 계획을 만들거나 실시간 신호 제어를 시험하고, 그 결과를 지금 계획과 교차로마다 비교하는 모듈입니다.</p>
+<p class="i18n-ko">신호 교차로에 맞는 새 신호 계획을 만들거나 실시간 신호 제어를 시험하는 모듈입니다. 그 결과를 교차로마다 지금 계획과 비교합니다.</p>
 <p class="i18n-en">NextSignal builds new signal plans or tests real-time signal control, then compares the result with the current plans at every intersection.</p>
 </section>
 
@@ -105,7 +105,7 @@
 <div class="feats">
 <div class="col">
 <h3><span class="i18n-ko">신호 계획</span><span class="i18n-en">Signal plan</span></h3>
-<p class="t16 i18n-ko">주기, 녹색 시간, 오프셋을 새로 정한 고정식 신호 계획을 만듭니다. 결과가 좋으면 네트워크의 신호 계획에 바로 적용할 수 있습니다.</p>
+<p class="t16 i18n-ko">주기, 녹색 시간, 오프셋을 새로 정한 고정식 신호 계획을 만듭니다. 결과가 좋으면 네트워크 신호 계획에 바로 적용할 수 있습니다.</p>
 <p class="t16 i18n-en">Builds a new fixed-time plan with its own cycles, green splits and offsets. If the result is good, you can apply it to the network’s signal plans straight away.</p>
 <ul class="mlist">
 <li><b><span class="i18n-ko">유전 알고리즘</span><span class="i18n-en">Genetic algorithm</span></b><span><span class="i18n-ko">모든 신호의 주기, 녹색 시간, 오프셋, 현시 순서를 한꺼번에 탐색합니다.</span><span class="i18n-en">Searches the cycle, green splits, offsets and phase order of every signal at once.</span></span></li>
@@ -115,15 +115,15 @@
 </div>
 <div class="col">
 <h3><span class="i18n-ko">실시간 제어</span><span class="i18n-en">Real-time control</span></h3>
-<p class="t16 i18n-ko">시뮬레이션 중에 교통 상황을 보고 현시를 유지하거나 다음 현시로 넘기는 제어기를 실행합니다.</p>
+<p class="t16 i18n-ko">시뮬레이션 중에 제어기를 실행합니다. 제어기는 교통 상황을 보고 현시를 유지하거나 다음 현시로 넘깁니다.</p>
 <p class="t16 i18n-en">Runs a controller that watches traffic during the simulation and holds the current phase or moves to the next one.</p>
 <ul class="mlist">
 <li><b>MaxPressure</b><span><span class="i18n-ko">학습 없이, 대기열 압력이 가장 큰 이동류에 녹색을 줍니다.</span><span class="i18n-en">Gives green to the movements with the greatest queue pressure, with no training.</span></span></li>
-<li><b>SPH-Graph</b><span><span class="i18n-ko">그래프 기반 강화학습 제어기입니다. 10초마다 신호마다 현시를 유지할지 바꿀지 정하며, 지금은 부천 예제 네트워크에서 쓸 수 있습니다.</span><span class="i18n-en">A graph-based reinforcement learning controller. Every 10 seconds each signal holds its green or switches; it is currently trained for the Bucheon example network.</span></span></li>
+<li><b>SPH-Graph</b><span><span class="i18n-ko">그래프 기반 강화학습 제어기입니다. 10초마다 신호별로 현시를 유지할지 바꿀지 정합니다. 지금은 부천 예제 네트워크에서 쓸 수 있습니다.</span><span class="i18n-en">A graph-based reinforcement learning controller. Every 10 seconds each signal holds its green or switches; it is currently trained for the Bucheon example network.</span></span></li>
 </ul>
 </div>
 </div>
-<p class="t15 mnote i18n-ko">다른 알고리즘도 추가할 수 있습니다. NextSignal/algorithms 폴더에 설정 파일(algorithm.json)과 실행 코드를 넣으면 Setup의 방법 목록에 나타나고, 설정 화면도 그 파일을 읽어 만들어집니다.</p>
+<p class="t15 mnote i18n-ko">다른 알고리즘도 추가할 수 있습니다. NextSignal/algorithms 폴더에 설정 파일(algorithm.json)과 실행 코드를 넣으면 Setup의 방법 목록에 나타납니다. 설정 화면도 그 파일을 읽어 만들어집니다.</p>
 <p class="t15 mnote i18n-en">You can add your own algorithm. Put a settings file (algorithm.json) and your code in a folder under NextSignal/algorithms, and it appears in Setup with a settings form built from that file.</p>
 </section>
 
@@ -134,7 +134,7 @@
 <h2 class="sec__h2"><span class="i18n-ko">결과 비교</span><span class="i18n-en">Comparing the results</span></h2>
 </div>
 <div class="sec__body">
-<p class="t16 i18n-ko">실행이 끝나면 네트워크 전체에서 차량당 지체가 얼마나 달라졌는지, 몇 개 교차로가 좋아지고 몇 개가 나빠졌는지 먼저 보여 줍니다. 그다음 교차로 하나하나를 지도와 표, 재생 화면으로 살펴볼 수 있습니다.</p>
+<p class="t16 i18n-ko">실행이 끝나면 먼저 네트워크 전체에서 차량당 지체가 얼마나 달라졌는지, 몇 개 교차로가 좋아지고 몇 개가 나빠졌는지가 나옵니다. 그다음 교차로 하나하나를 지도와 표, 재생 화면으로 살펴볼 수 있습니다.</p>
 <p class="t16 i18n-en">When a run finishes, you first see how delay per vehicle changed across the network and how many intersections got better or worse. Then you can look at each intersection on the map, in tables and in the replay.</p>
 <p class="t15 i18n-ko">아래 화면은 부천 예제 네트워크에 Webster 방법을 적용한 결과입니다.</p>
 <p class="t15 i18n-en">The screens below show the Webster method on the Bucheon example network.</p>
@@ -143,7 +143,7 @@
 <div class="step">
 <div class="step__copy">
 <h3><span class="i18n-ko">지도와 요약</span><span class="i18n-en">Map and summary</span></h3>
-<p class="t16 i18n-ko">지도 색은 지금 계획보다 지체가 줄었는지 늘었는지를 보여 주며, 지체, 서비스 수준(LOS), 대기열로 바꿔 볼 수 있습니다.</p>
+<p class="t16 i18n-ko">지도 색은 지금 계획보다 지체가 줄었는지 늘었는지를 나타내며 지체, 서비스 수준(LOS), 대기열로 바꿔 볼 수 있습니다.</p>
 <p class="t16 i18n-en">Map colours show where delay went down or up against the current plans, and can switch to delay, level of service (LOS) or queues.</p>
 <p class="t15 i18n-ko">아래 그래프는 두 계획의 지체, 대기열, 처리량을 5분 단위로 비교합니다.</p>
 <p class="t15 i18n-en">The chart below compares the two plans’ delay, queues and throughput in 5-minute windows.</p>
@@ -153,7 +153,7 @@
 <div class="step">
 <div class="step__copy">
 <h3><span class="i18n-ko">교차로</span><span class="i18n-en">Intersections</span></h3>
-<p class="t16 i18n-ko">교차로를 고르면 두 계획의 주기와 오프셋, 접근로별 지체와 서비스 수준, 대기열이 나옵니다. 현시를 누르면 그 현시에 녹색인 이동류가 지도에 표시됩니다.</p>
+<p class="t16 i18n-ko">교차로를 고르면 두 계획의 주기·오프셋, 접근로별 지체·서비스 수준, 대기열이 나옵니다. 현시를 누르면 그 현시에 녹색인 이동류가 지도에 표시됩니다.</p>
 <p class="t16 i18n-en">Pick an intersection to see both plans’ cycle and offset, and the delay, level of service and queue on each approach. Click a phase to light up its green movements on the map.</p>
 <p class="t15 i18n-ko">서비스 수준은 도로용량편람(KHCM 2013)의 신호교차로 제어지체 기준으로 나눕니다.</p>
 <p class="t15 i18n-en">Levels of service follow the signalised-intersection control delay bands of the Korea Highway Capacity Manual (KHCM 2013).</p>
@@ -163,7 +163,7 @@
 <div class="step">
 <div class="step__copy">
 <h3><span class="i18n-ko">나란히 재생</span><span class="i18n-en">Side by side</span></h3>
-<p class="t16 i18n-ko">Split을 누르면 지금 계획과 새 계획을 같은 시각에 나란히 재생합니다. 한쪽을 움직이면 다른 쪽 지도도 함께 움직입니다.</p>
+<p class="t16 i18n-ko">Split을 누르면 지금 계획과 새 계획을 같은 시각에 나란히 재생합니다. 한쪽을 움직이면 다른 쪽 지도도 따라 움직입니다.</p>
 <p class="t16 i18n-en">Split plays the current and the new plan side by side on one clock, and both maps move together.</p>
 </div>
 <figure><img class="shot" src="assets/img/modules/signal-split.webp" width="1600" height="1000" loading="lazy" alt="지금 계획과 새 계획을 나란히 재생하는 화면"></figure>
@@ -195,9 +195,9 @@
 <h2 class="sec__h2"><span class="i18n-ko">알아 두면 좋은 점</span><span class="i18n-en">Good to know</span></h2>
 </div>
 <ul class="notes">
-<li><span class="i18n-ko">새 계획은 Apply to network를 눌러야 네트워크에 적용됩니다. 그 전까지 네트워크의 신호 파일은 바뀌지 않습니다.</span><span class="i18n-en">A new plan reaches the network only when you press Apply to network; until then the network’s signal file is untouched.</span></li>
-<li><span class="i18n-ko">실행할 때마다 결과가 저장되므로, 이전 실행을 다시 열거나 여러 실행을 나란히 놓고 비교할 수 있습니다.</span><span class="i18n-en">Every run is saved, so you can reopen an earlier run or compare several runs side by side.</span></li>
-<li><span class="i18n-ko">실행 중에도 진행 단계와 지금까지 찾은 가장 좋은 결과를 확인할 수 있고, 필요하면 중간에 멈출 수 있습니다.</span><span class="i18n-en">While it runs you can follow the stage and the best result so far, and stop it at any time.</span></li>
+<li><span class="i18n-ko">새 계획은 Apply to network를 눌러야 네트워크에 적용됩니다. 그 전까지 네트워크 신호 파일은 바뀌지 않습니다.</span><span class="i18n-en">A new plan reaches the network only when you press Apply to network; until then the network’s signal file is untouched.</span></li>
+<li><span class="i18n-ko">실행할 때마다 결과가 저장되어 이전 실행을 다시 열거나 여러 실행을 나란히 놓고 비교할 수 있습니다.</span><span class="i18n-en">Every run is saved, so you can reopen an earlier run or compare several runs side by side.</span></li>
+<li><span class="i18n-ko">실행 중에도 진행 단계와 지금까지 찾은 가장 좋은 결과를 확인할 수 있고 필요하면 중간에 멈출 수도 있습니다.</span><span class="i18n-en">While it runs you can follow the stage and the best result so far, and stop it at any time.</span></li>
 <li><span class="i18n-ko">신호 계획 파일(signal.xml)이 있는 네트워크에서 사용할 수 있습니다.</span><span class="i18n-en">It works on networks that have a signal plan file (signal.xml).</span></li>
 <li><span class="i18n-ko">NextSignal은 소스 저장소에서 NextSIM을 실행할 때 사용할 수 있습니다. v1.4 설치 파일과 ZIP 배포판에는 포함되어 있지 않습니다.</span><span class="i18n-en">NextSignal is available when NextSIM runs from the source repository; it is not in the v1.4 installer or ZIP package.</span></li>
 </ul>
@@ -219,7 +219,7 @@
 <div class="sf__top">
 <div class="sf__about">
 <img src="assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="93" height="26">
-<p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab에서 개발하고 있습니다. 공동 연구나 사용 방법에 관해 문의할 사항이 있다면 연구실 홈페이지를 통해 연락해 주세요.</p>
+<p class="i18n-ko">NextSIM은 KAIST AIxMobility Lab에서 개발하고 있습니다. 공동 연구나 사용 방법에 관해 묻고 싶은 점이 있으면 연구실 홈페이지로 연락해 주세요.</p>
 <p class="i18n-en">NextSIM is developed at the KAIST AIxMobility Lab. For research collaboration or questions about using it, please contact us through the lab website.</p>
 <a href="http://aimobility.kaist.ac.kr">aimobility.kaist.ac.kr ↗</a>
 </div>
