@@ -74,6 +74,7 @@
 <!-- 구간 이동 -->
 <nav class="subnav" aria-label="On this page">
 <div class="subnav__in">
+<a href="#video"><span class="i18n-ko">소개 영상</span><span class="i18n-en">Video</span></a>
 <a href="#hybrid"><span class="i18n-ko">하이브리드 계산</span><span class="i18n-en">Hybrid computation</span></a>
 <a href="#transit"><span class="i18n-ko">대중교통과 신호</span><span class="i18n-en">Transit and signals</span></a>
 <a href="#edit">Edit</a>
@@ -83,8 +84,18 @@
 </div>
 </nav>
 
+<!-- 소개 영상: OpenStreetMap 가져오기부터 결과 재생까지 (site.js 가 플레이어로 바꾼다. data-src-en / data-poster-en 은 영어 화면용) -->
+<section id="video" class="sec sec--first">
+<div class="video" data-youtube="" data-src="assets/video/nextsim-guide.mp4" data-src-en="assets/video/nextsim-guide-en.mp4" data-poster="assets/video/nextsim-guide.webp">
+<div class="video__placeholder">
+<img src="assets/logo/favicon.svg" alt="" width="56" height="56">
+<p><span class="i18n-ko">영상을 불러오고 있습니다.</span><span class="i18n-en">Loading the video.</span></p>
+</div>
+</div>
+</section>
+
 <!-- 01 하이브리드 계산 -->
-<section id="hybrid" class="sec sec--first">
+<section id="hybrid" class="sec">
 <div class="sec__row">
 <div class="sec__head">
 <h2 class="sec__h2"><span class="i18n-ko">하이브리드 계산</span><span class="i18n-en">Hybrid computation</span></h2>
