@@ -109,7 +109,7 @@
 <!-- 소개 영상 전체 (site.js 가 data-src 를 플레이어로 바꾸고, [data-open-video] 가 연다) -->
 <dialog class="video-dialog" id="introVideo" aria-label="NextSIM">
 <button class="video-dialog__close" type="button" data-close-video><span class="i18n-ko">닫기</span><span class="i18n-en">Close</span> <span aria-hidden="true">✕</span></button>
-<div class="video" data-youtube="" data-src="assets/video/NextSIM_brand-3d2.mp4" data-poster="assets/video/NextSIM_brand-poster.webp">
+<div class="video" data-youtube="" data-src="assets/video/NextSIM_brand-3d3.mp4" data-poster="assets/video/NextSIM_brand-poster2.webp">
 <div class="video__placeholder">
 <img src="assets/logo/favicon.svg" alt="" width="56" height="56">
 <p><span class="i18n-ko">NextSIM 소개 영상</span><span class="i18n-en">NextSIM introduction video</span></p>
@@ -139,6 +139,10 @@
 <p class="story__statement"><span class="i18n-ko">교통 시뮬레이션은 도로를 바꾸기 전에 그 결과를 컴퓨터 안에서 먼저 확인하는 방법입니다.</span><span class="i18n-en">Traffic simulation lets you see the outcome of a road change on a computer before you build it.</span></p>
 <p class="story__p i18n-ko" style="margin-top: 32px; max-width: 36em">도로를 넓히거나 신호 체계를 바꾸는 일에는 큰 비용과 오랜 시간이 들고, 한 번 바꾼 도로는 되돌리기 어렵습니다. 여러 대안을 미리 실행해 보고 결과를 비교하면, 실제 도로에는 그중 가장 나은 안을 적용할 수 있습니다.</p>
 <p class="story__p i18n-en" style="margin-top: 32px; max-width: 36em">Widening a road or changing a signal plan costs a lot of money and time, and a road is hard to change back once it is rebuilt. Running several alternatives in advance and comparing the results lets you apply the best one to the real road.</p>
+<figure class="story__fig">
+<img src="assets/img/story-run.webp" width="2400" height="1350" loading="lazy" alt="NextSIM 결과 화면. 부천 도로망에서 실행한 결과를 오전 8시 15분 시점으로 재생하고 있고, 도로마다 혼잡 정도가 색으로 표시되어 있다.">
+<figcaption><span class="i18n-ko">NextSIM에서 실행 결과를 재생하는 화면입니다. 도로마다 혼잡 정도를 색으로 보여 주고, 실행한 결과는 기록에 남아 다른 실행과 비교할 수 있습니다.</span><span class="i18n-en">NextSIM replaying a run. Each road is coloured by how congested it is, and every run is kept in the result history so you can compare it with other runs.</span></figcaption>
+</figure>
 </div>
 </section>
 
@@ -227,25 +231,6 @@
 <p><span class="i18n-ko">시뮬레이션 결과로 도로 서비스 수준과 대중교통 서비스, 도로 안전성을 평가합니다.</span><span class="i18n-en">The simulation results are used to assess road level of service, transit service and road safety.</span></p>
 </li>
 </ul>
-</div>
-</section>
-
-<!-- ============================================================ 6. 기관과 개인 사용자 -->
-<section class="story">
-<div class="wrap2">
-<h2 class="story__h2" style="max-width: 18em"><span class="i18n-ko">기관도, 개인도 같은 도구로 시작합니다</span><span class="i18n-en">Agencies and individuals start with the same tool</span></h2>
-<div class="pair">
-<div>
-<h3><span class="i18n-ko">기관</span><span class="i18n-en">Agencies</span></h3>
-<p class="i18n-ko">지자체와 공공기관, 교통 컨설팅 회사는 교통 계획과 영향평가에서 여러 대안을 실제 도로에 적용하기 전에 비교할 수 있습니다. 도로망은 OpenStreetMap에서 불러오고, 편집과 실행, 결과 분석까지 브라우저 화면 하나에서 진행합니다.</p>
-<p class="i18n-en">Local governments, public agencies and traffic consultancies can compare alternatives in traffic plans and impact assessments before applying them to real roads. Road networks are imported from OpenStreetMap, and editing, running and analysing results all happen in one browser window.</p>
-</div>
-<div>
-<h3><span class="i18n-ko">개인 사용자</span><span class="i18n-en">Individuals</span></h3>
-<p class="i18n-ko">연구자와 학생, 엔지니어는 자신의 컴퓨터에 설치해 바로 써 볼 수 있습니다. 소스를 받아 빌드하면 Python에서 시뮬레이션을 한 단계씩 제어하며 자신의 모델을 연결할 수도 있습니다.</p>
-<p class="i18n-en">Researchers, students and engineers can install it on their own computer and try it right away. If you build from source, you can also control the simulation step by step from Python and connect your own models.</p>
-</div>
-</div>
 </div>
 </section>
 
