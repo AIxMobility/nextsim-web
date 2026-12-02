@@ -1,6 +1,6 @@
-/* NextSIM 사이트 (2026-12 개편): 홈 · Platform · Modules · Research · Download 와 공통 머리글 · 바닥글.
+/* NextSIM 사이트 (2026-12 개편): 홈 · Platform · Modules · 모듈 상세 · Research · Download 와 공통 머리글 · 바닥글.
    값은 디자인 캔버스 시안(FT7U7Fpxt34g8ZjNyY8Bbh)의 인라인 스타일을 그대로 옮겼다.
-   모듈 상세 페이지(nextdta 등)는 예전 site.css 위에 이 파일을 얹어 머리글 · 바닥글만 새 것으로 쓴다. */
+   모듈 상세 페이지(nextdta 등)도 2026-12-02 부터 이 파일만 쓴다 (예전 site.css 는 더 이상 읽지 않는다). */
 
 :root {
     --v2-bg: #05060f;
@@ -234,7 +234,9 @@ body.v2 a.next-page__link, body.v2 .next-page__big { color: #ffffff; }
 }
 .mod--rev { flex-direction: row-reverse; }
 .mod__copy { flex: 1 1 380px; display: flex; flex-direction: column; gap: 18px; }
-.mod__kind { margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; color: var(--v2-fog); }
+/* 모듈 이름 뒤에 분야를 붙인다 (제목 위 작은 표지는 쓰지 않는다) */
+.mod__name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.mod__name span { font-size: 15px; font-weight: 500; color: var(--v2-fog); }
 .mod__copy h2 { margin: 0; font-size: clamp(48px, 6.4vw, 88px); line-height: 1; font-weight: 650; letter-spacing: -0.045em; }
 .mod__line { margin: 0; max-width: 24em; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.5; font-weight: 500; }
 .mod__desc { margin: 0; max-width: 30em; font-size: 16px; line-height: 1.7; color: var(--v2-fog); }
@@ -252,6 +254,29 @@ body.v2 a.devrow { display: flex; flex-direction: column; gap: 10px; padding: 32
 .devrow__line { font-size: 18px; font-weight: 500; }
 .devrow__desc { max-width: 38em; font-size: 15px; line-height: 1.7; color: var(--v2-fog); }
 .devrow__more { font-size: 15px; font-weight: 500; color: var(--v2-frost); }
+
+/* ---------- 모듈 상세 (nextdta · nextassess · nextsignal · scenariolab · nextdrt) ---------- */
+.sec__row + .step { margin-top: 40px; }
+.feats { margin-top: clamp(40px, 4vw, 56px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 48px 56px; }
+.feats .col { gap: 12px; }
+.mnote { margin-top: 40px; }
+.mfig { margin: 0; }
+
+/* 방법 목록: 이름 | 한 줄 설명 */
+.mlist { margin: 10px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--v2-line); }
+.mlist li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 4px 20px; padding: 16px 0; border-top: 1px solid var(--v2-line); }
+.mlist b { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; color: #ffffff; }
+.mlist li > span { font-size: 15px; line-height: 1.7; color: var(--v2-mist); }
+@media (max-width: 520px) { .mlist li { grid-template-columns: 1fr; } }
+
+/* 알아 두면 좋은 점: 가는 선으로 나눈 줄 */
+.notes { flex: 999 1 600px; min-width: 0; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--v2-line); }
+.notes li { padding: 20px 0; border-top: 1px solid var(--v2-line); font-size: 16px; line-height: 1.75; color: var(--v2-mist); }
+
+/* 순서: 번호 없이 짧은 선으로 잇는다 */
+.chain { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; row-gap: 12px; font-size: 16px; font-weight: 500; color: #ffffff; }
+.chain li { display: inline-flex; align-items: center; white-space: nowrap; }
+.chain li + li::before { content: ""; flex: none; width: 24px; height: 1px; margin: 0 14px; background: var(--v2-line-strong); }
 
 /* ---------- Research ---------- */
 .paper { max-width: 1200px; margin: 0 auto; padding: 0 var(--v2-gutter) clamp(64px, 7vw, 96px); }

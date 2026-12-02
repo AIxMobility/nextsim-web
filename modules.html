@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NextSIM — Modules</title>
-<meta name="description" content="NextSIM modules: NextDTA for dynamic traffic assignment and NextAssess for impact assessment, with more in development.">
+<meta name="description" content="NextSIM modules: NextDTA for dynamic traffic assignment, NextAssess for impact assessment, NextSignal for signal plans and control, and ScenarioLab for feature scenarios.">
 <meta name="theme-color" content="#05060f">
 <meta property="og:title" content="NextSIM — Modules">
 <meta property="og:description" content="시뮬레이션 결과를 더 깊이 활용할 수 있도록, 목적에 맞는 모듈을 함께 제공합니다.">
@@ -76,15 +76,16 @@
 <div class="subnav__in">
 <a href="#dta">NextDTA</a>
 <a href="#assess">NextAssess</a>
-<a href="#dev"><span class="i18n-ko">개발 중인 모듈</span><span class="i18n-en">In development</span></a>
+<a href="#signal">NextSignal</a>
+<a href="#scenariolab">ScenarioLab</a>
+<a href="#planned"><span class="i18n-ko">준비 중인 모듈</span><span class="i18n-en">Planned</span></a>
 </div>
 </nav>
 
 <!-- 공개된 모듈 -->
 <section id="dta" class="mod">
 <div class="mod__copy">
-<p class="mod__kind"><span class="i18n-ko">동적 통행 배정</span><span class="i18n-en">Dynamic traffic assignment</span></p>
-<h2>NextDTA</h2>
+<div class="mod__name"><h2>NextDTA</h2><span><span class="i18n-ko">동적 통행 배정</span><span class="i18n-en">Dynamic traffic assignment</span></span></div>
 <p class="mod__line"><span class="i18n-ko">차량이 어떤 길을 고를지, 시뮬레이션으로 찾아냅니다.</span><span class="i18n-en">Finds the routes vehicles will choose, through simulation.</span></p>
 <p class="mod__desc i18n-ko">기점과 종점 사이의 경로 선택 비율을 시뮬레이션을 반복하며 구하는 동적 통행 배정 모듈입니다. 반복할 때마다 수렴 지표가 어떻게 변하는지, 링크별·경로별 결과가 어떻게 달라지는지 웹 화면에서 확인할 수 있습니다.</p>
 <p class="mod__desc i18n-en">A dynamic traffic assignment module that finds route choice shares between origins and destinations by repeating the simulation. In the web interface you can follow how the convergence measure changes with each iteration and how link and route results differ.</p>
@@ -97,8 +98,7 @@
 
 <section id="assess" class="mod mod--rev">
 <div class="mod__copy">
-<p class="mod__kind"><span class="i18n-ko">영향평가</span><span class="i18n-en">Impact assessment</span></p>
-<h2>NextAssess</h2>
+<div class="mod__name"><h2>NextAssess</h2><span><span class="i18n-ko">영향평가</span><span class="i18n-en">Impact assessment</span></span></div>
 <p class="mod__line"><span class="i18n-ko">시뮬레이션 결과를 영향평가 지표로 바꿔 보여 줍니다.</span><span class="i18n-en">Turns simulation results into impact assessment indicators.</span></p>
 <p class="mod__desc i18n-ko">대중교통 서비스, 도로 서비스 수준(LoS), 도로 안전성을 시뮬레이션 결과로 평가하고 지도와 표로 보여 줍니다.</p>
 <p class="mod__desc i18n-en">Evaluates transit service, road level of service (LoS) and road safety from simulation results, and presents them on maps and in tables.</p>
@@ -107,24 +107,39 @@
 <figure><img class="shot" src="assets/img/modules/impact-los.webp" width="1600" height="1000" loading="lazy" alt="NextAssess 도로 서비스 수준 화면"></figure>
 </section>
 
-<!-- 개발 중인 모듈 -->
-<section id="dev" class="sec">
+<div class="mod-rule"><div></div></div>
+
+<section id="signal" class="mod">
+<div class="mod__copy">
+<div class="mod__name"><h2>NextSignal</h2><span><span class="i18n-ko">교차로 신호</span><span class="i18n-en">Intersection signals</span></span></div>
+<p class="mod__line"><span class="i18n-ko">새 신호 계획이나 실시간 제어를 지금 계획과 비교합니다.</span><span class="i18n-en">Compares new signal plans or live control with the current plans.</span></p>
+<p class="mod__desc i18n-ko">유전 알고리즘이나 Webster 방법으로 주기, 녹색 시간, 오프셋을 새로 정하거나, MaxPressure와 강화학습 제어기로 실시간 제어를 시험합니다. 두 결과의 지체와 대기열을 교차로마다 비교하고, 나란히 재생하거나 시공도로 확인한 뒤 네트워크에 적용합니다.</p>
+<p class="mod__desc i18n-en">Sets new cycles, green splits and offsets with a genetic algorithm or Webster’s method, or tests real-time control with MaxPressure and a reinforcement learning controller. Compare delay and queues at every intersection, replay both side by side or on a time-space diagram, then apply the plan to the network.</p>
+<a class="mod__more" href="nextsignal.html"><span class="i18n-ko">자세히 보기 →</span><span class="i18n-en">Learn more →</span></a>
+</div>
+<figure><img class="shot" src="assets/img/modules/signal-results.webp" width="1600" height="1000" loading="lazy" alt="NextSignal 결과 화면: 교차로별 지체 변화 지도와 두 계획의 비교 표"></figure>
+</section>
+
+<div class="mod-rule"><div></div></div>
+
+<section id="scenariolab" class="mod mod--rev">
+<div class="mod__copy">
+<div class="mod__name"><h2>ScenarioLab</h2><span><span class="i18n-ko">기능 시나리오 실험</span><span class="i18n-en">Feature scenarios</span></span></div>
+<p class="mod__line"><span class="i18n-ko">V2X, 돌발상황 같은 기능을 시나리오로 실행하고 비교합니다.</span><span class="i18n-en">Runs features such as V2X and incidents as scenarios and compares them.</span></p>
+<p class="mod__desc i18n-ko">V2X, 주행 안내(Guidance), 제어권 전환(TOR), 돌발상황을 기준 시나리오와 변형으로 설정하고 NextSIM 엔진으로 실행합니다. 지도에서 기능 이벤트를 재생하고, 대시보드에서 교통 지표와 기능 지표를 비교합니다.</p>
+<p class="mod__desc i18n-en">Set up V2X, guidance, take-over requests (TOR) and incidents as a baseline and its variants, and run them through the NextSIM engine. Replay feature events on the map and compare traffic and feature measures on the dashboard.</p>
+<a class="mod__more" href="scenariolab.html"><span class="i18n-ko">자세히 보기 →</span><span class="i18n-en">Learn more →</span></a>
+</div>
+<figure><img class="shot" src="assets/img/modules/scenariolab-playback.webp" width="1600" height="1000" loading="lazy" alt="ScenarioLab 재생 화면: RSU 통신 범위와 돌발상황 위치, 기능 이벤트 기록"></figure>
+</section>
+
+<!-- 준비 중인 모듈 -->
+<section id="planned" class="sec">
 <div class="sec__row">
 <div class="sec__head">
-<h2 class="sec__h2"><span class="i18n-ko">개발 중인 모듈</span><span class="i18n-en">Modules in development</span></h2>
+<h2 class="sec__h2"><span class="i18n-ko">준비 중인 모듈</span><span class="i18n-en">Planned modules</span></h2>
 </div>
 <div class="rows">
-<a class="devrow" href="scenariolab.html">
-<span class="devrow__name"><b>ScenarioLab</b><span><span class="i18n-ko">시나리오 실험 · 개발 중</span><span class="i18n-en">Scenario experiments · In development</span></span></span>
-<span class="devrow__line"><span class="i18n-ko">새 교통 기능을 코딩 없이 설정하고 실험합니다.</span><span class="i18n-en">Set up and test new traffic features without coding.</span></span>
-<span class="devrow__desc"><span class="i18n-ko">V2X, 주행 안내(Guidance), 제어권 전환(TOR) 같은 기능을 파라미터만 바꿔 가며 실험하고 비교하는 시나리오 실험 환경입니다.</span><span class="i18n-en">A scenario lab for testing and comparing features such as V2X, guidance and take-over requests (TOR) by changing only their parameters.</span></span>
-<span class="devrow__more"><span class="i18n-ko">자세히 보기 →</span><span class="i18n-en">Learn more →</span></span>
-</a>
-<a class="devrow" href="nextsignal.html">
-<span class="devrow__name"><b>NextSignal</b><span><span class="i18n-ko">교차로 신호 · 준비 중</span><span class="i18n-en">Intersection signals · Planned</span></span></span>
-<span class="devrow__line"><span class="i18n-ko">교차로 신호를 평가하고 최적화합니다.</span><span class="i18n-en">Evaluates and optimizes intersection signals.</span></span>
-<span class="devrow__more"><span class="i18n-ko">자세히 보기 →</span><span class="i18n-en">Learn more →</span></span>
-</a>
 <a class="devrow" href="nextdrt.html">
 <span class="devrow__name"><b>NextDRT</b><span><span class="i18n-ko">수요응답형 교통 · 준비 중</span><span class="i18n-en">Demand-responsive transport · Planned</span></span></span>
 <span class="devrow__line"><span class="i18n-ko">수요응답형 교통(DRT) 운영을 설계하고 평가합니다.</span><span class="i18n-en">Designs and evaluates demand-responsive transport (DRT) operations.</span></span>

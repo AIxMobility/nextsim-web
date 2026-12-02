@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NextDRT — NextSIM</title>
-<meta name="description" content="NextDRT, the demand-responsive transit module of NextSIM.">
+<meta name="description" content="NextDRT, the demand-responsive transport module of NextSIM (in preparation).">
 <meta name="theme-color" content="#05060f">
 <meta property="og:title" content="NextDRT — NextSIM">
-<meta property="og:description" content="NextDRT: 수요응답형 교통(DRT) 운영을 설계하고 평가합니다.">
+<meta property="og:description" content="NextDRT: 수요응답형 교통(DRT) 운영을 설계하고 평가하는 모듈을 준비하고 있습니다.">
 <meta property="og:image" content="assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,16 +35,10 @@
         root.setAttribute('lang', lang);
     })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/v2.css">
 </head>
-<body>
-<div class="page-bg" aria-hidden="true"></div>
-
+<body class="v2">
 <a class="skip-link" href="#main"><span class="i18n-ko">본문으로 건너뛰기</span><span class="i18n-en">Skip to content</span></a>
 
 <!-- ============================================================ 공통 머리글 (모든 페이지에 같은 내용, aria-current 만 다르다) -->
@@ -70,34 +64,34 @@
 </header>
 
 <main id="main">
-<header class="page-head module-head">
-    <div class="wrap module-head__grid">
-        <div class="module-head__copy">
-            <p class="crumb"><a href="modules.html"><span class="i18n-ko">모듈</span><span class="i18n-en">Modules</span></a></p>
-            <h1 class="display display--xl">NextDRT</h1>
-            <p class="module-tagline"><span class="i18n-ko">수요응답형 교통(DRT) 운영을 설계하고 평가합니다.</span><span class="i18n-en">Design and evaluate demand-responsive transit.</span></p>
-            <p class="i18n-ko">NextDRT 모듈 소개를 준비하고 있습니다.</p>
-    <p class="i18n-en">An introduction to NextDRT is on its way.</p>
-        </div>
-        <div class="module-head__media">
-            <!-- 기능 설명 영상 자리. 영상이 준비되면 아래 div 에 둘 중 하나만 넣는다 (site.js 가 플레이어로 바꾼다):
-                   data-youtube="영상 ID"  또는  data-src="assets/video/파일.mp4" (data-poster 로 첫 화면 이미지) -->
-            <div class="video" data-youtube="" data-src="" data-poster="">
-                <div class="video__placeholder">
-                    <img src="assets/logo/favicon.svg" alt="" width="56" height="56">
-                    <p><span class="i18n-ko">기능 설명 영상을 준비하고 있습니다.</span><span class="i18n-en">A walkthrough video is coming soon.</span></p>
-                </div>
-            </div>
-        </div>
-    </div>
-</header>
-<section class="section section--first section--last">
-    <div class="wrap">
-<p class="more"><a class="textlink" href="nextdta.html">NextDTA →</a>
-    <a class="textlink" href="nextassess.html">NextAssess →</a>
-    <a class="textlink" href="nextsignal.html">NextSignal →</a>
-    <a class="textlink" href="scenariolab.html">ScenarioLab →</a></p>
-    </div>
+<!-- 제목 띠 -->
+<section class="tb">
+<h1>NextDRT</h1>
+<p class="i18n-ko">수요응답형 교통(DRT)의 차량 운영을 설계하고, 서비스 지표를 비교하는 모듈입니다.</p>
+<p class="i18n-en">NextDRT is for designing demand-responsive transport (DRT) fleet operations and comparing their service indicators.</p>
+</section>
+
+<section class="sec sec--first">
+<div class="sec__row">
+<div class="sec__head">
+<h2 class="sec__h2"><span class="i18n-ko">준비하고 있습니다</span><span class="i18n-en">On its way</span></h2>
+</div>
+<div class="sec__body">
+<p class="t16 i18n-ko">NextDRT는 아직 공개되지 않은 모듈입니다. 공개되면 이 페이지에서 기능과 화면을 소개합니다.</p>
+<p class="t16 i18n-en">NextDRT has not been released yet. Once it is, this page will introduce what it does and how it looks.</p>
+<p class="t15 i18n-ko">지금 사용할 수 있는 모듈은 NextDTA, NextAssess, NextSignal, ScenarioLab입니다.</p>
+<p class="t15 i18n-en">The modules available now are NextDTA, NextAssess, NextSignal and ScenarioLab.</p>
+<p class="go"><a class="text-link" href="modules.html"><span class="i18n-ko">모듈 목록 보기 →</span><span class="i18n-en">See all modules →</span></a></p>
+</div>
+</div>
+</section>
+
+<!-- 다음 페이지 -->
+<section class="next-page">
+<a class="next-page__link" href="modules.html">
+<span class="next-page__label"><span class="i18n-ko">모듈 목록</span><span class="i18n-en">All modules</span></span>
+<span class="next-page__big">Modules →</span>
+</a>
 </section>
 </main>
 
@@ -133,5 +127,6 @@
 </footer>
 
 <script src="assets/site.js"></script>
+<script src="assets/v2.js"></script>
 </body>
 </html>

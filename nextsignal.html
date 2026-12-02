@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NextSignal — NextSIM</title>
-<meta name="description" content="NextSignal, the signal evaluation and optimisation module of NextSIM.">
+<meta name="description" content="NextSignal, the signal module of NextSIM: new signal plans (genetic algorithm, Webster) or real-time control (MaxPressure, reinforcement learning), compared with the current plans at every intersection.">
 <meta name="theme-color" content="#05060f">
 <meta property="og:title" content="NextSignal — NextSIM">
-<meta property="og:description" content="NextSignal: 교차로 신호를 평가하고 최적화합니다.">
+<meta property="og:description" content="NextSignal은 새 신호 계획을 만들거나 실시간 신호 제어를 시험하고, 지금 계획과 교차로마다 비교하는 NextSIM 모듈입니다.">
 <meta property="og:image" content="assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,16 +35,10 @@
         root.setAttribute('lang', lang);
     })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/v2.css">
 </head>
-<body>
-<div class="page-bg" aria-hidden="true"></div>
-
+<body class="v2">
 <a class="skip-link" href="#main"><span class="i18n-ko">본문으로 건너뛰기</span><span class="i18n-en">Skip to content</span></a>
 
 <!-- ============================================================ 공통 머리글 (모든 페이지에 같은 내용, aria-current 만 다르다) -->
@@ -70,35 +64,152 @@
 </header>
 
 <main id="main">
-<header class="page-head module-head">
-    <div class="wrap module-head__grid">
-        <div class="module-head__copy">
-            <p class="crumb"><a href="modules.html"><span class="i18n-ko">모듈</span><span class="i18n-en">Modules</span></a></p>
-            <h1 class="display display--xl">NextSignal</h1>
-            <p class="module-tagline"><span class="i18n-ko">교차로 신호를 평가하고 최적화합니다.</span><span class="i18n-en">Evaluate and optimise junction signals.</span></p>
-            <p class="i18n-ko">NextSignal은 NextSIM 네트워크의 신호 교차로를 대상으로 새 신호 계획을 만들고 지금 계획과 비교하는 모듈입니다. 유전 알고리즘이나 Webster 방법으로 주기, 녹색 시간, 오프셋을 정하거나, 교통 상황에 따라 현시를 바꾸는 실시간 제어를 시험합니다. 두 계획의 지체와 대기열을 교차로마다 비교하고, 나란히 재생하거나 시공도로 확인한 뒤 네트워크에 적용합니다.</p>
-    <p class="i18n-en">NextSignal builds new signal plans for the signalised intersections of a NextSIM network and compares them with the current plans. It sets cycles, green splits and offsets with a genetic algorithm or Webster’s method, or tests real-time controllers that switch phases from traffic. Compare delay and queues at every intersection, play both plans side by side or on a time-space diagram, then apply the plan to the network.</p>
-        </div>
-        <div class="module-head__media">
-            <!-- 기능 설명 영상 자리. 영상이 준비되면 아래 div 에 둘 중 하나만 넣는다 (site.js 가 플레이어로 바꾼다):
-                   data-youtube="영상 ID"  또는  data-src="assets/video/파일.mp4" (data-poster 로 첫 화면 이미지;
-                   data-src-en / data-poster-en 은 영어 화면용) -->
-            <div class="video" data-youtube="" data-src="assets/video/nextsignal-guide.mp4" data-src-en="assets/video/nextsignal-guide-en.mp4" data-poster="assets/video/nextsignal-guide.webp">
-                <div class="video__placeholder">
-                    <img src="assets/logo/favicon.svg" alt="" width="56" height="56">
-                    <p><span class="i18n-ko">기능 설명 영상을 준비하고 있습니다.</span><span class="i18n-en">A walkthrough video is coming soon.</span></p>
-                </div>
-            </div>
-        </div>
-    </div>
-</header>
-<section class="section section--first section--last">
-    <div class="wrap">
-<p class="more"><a class="textlink" href="nextdta.html">NextDTA →</a>
-    <a class="textlink" href="nextassess.html">NextAssess →</a>
-    <a class="textlink" href="nextdrt.html">NextDRT →</a>
-    <a class="textlink" href="scenariolab.html">ScenarioLab →</a></p>
-    </div>
+<!-- 제목 띠 -->
+<section class="tb">
+<h1>NextSignal</h1>
+<p class="i18n-ko">신호 교차로에 맞는 새 신호 계획을 만들거나 실시간 신호 제어를 시험하고, 그 결과를 지금 계획과 교차로마다 비교하는 모듈입니다.</p>
+<p class="i18n-en">NextSignal builds new signal plans or tests real-time signal control, then compares the result with the current plans at every intersection.</p>
+</section>
+
+<!-- 구간 이동 -->
+<nav class="subnav" aria-label="On this page">
+<div class="subnav__in">
+<a href="#video"><span class="i18n-ko">소개 영상</span><span class="i18n-en">Video</span></a>
+<a href="#methods"><span class="i18n-ko">최적화 방법</span><span class="i18n-en">Methods</span></a>
+<a href="#results"><span class="i18n-ko">결과 비교</span><span class="i18n-en">Results</span></a>
+<a href="#notes"><span class="i18n-ko">알아 두면 좋은 점</span><span class="i18n-en">Good to know</span></a>
+</div>
+</nav>
+
+<!-- 소개 영상 (site.js 가 플레이어로 바꾼다. data-src-en / data-poster-en 은 영어 화면용) -->
+<section id="video" class="sec sec--first">
+<div class="video" data-youtube="" data-src="assets/video/nextsignal-guide.mp4" data-src-en="assets/video/nextsignal-guide-en.mp4" data-poster="assets/video/nextsignal-guide.webp">
+<div class="video__placeholder">
+<img src="assets/logo/favicon.svg" alt="" width="56" height="56">
+<p><span class="i18n-ko">영상을 불러오고 있습니다.</span><span class="i18n-en">Loading the video.</span></p>
+</div>
+</div>
+</section>
+
+<!-- 최적화 방법 -->
+<section id="methods" class="sec">
+<div class="sec__row">
+<div class="sec__head">
+<h2 class="sec__h2"><span class="i18n-ko">신호 계획과 실시간 제어</span><span class="i18n-en">Plans and live control</span></h2>
+</div>
+<div class="sec__body">
+<p class="t16 i18n-ko">Setup에서 시뮬레이션할 시나리오와 방법을 고릅니다. 어느 방법을 고르든 같은 수요와 같은 난수 시드로 지금 계획과 새 결과를 함께 시뮬레이션하므로, 두 결과의 차이는 신호 운영에서 생긴 차이입니다.</p>
+<p class="t16 i18n-en">Setup picks the scenario and the method. Whichever method you choose, the current plans and the new result are simulated with the same demand and the same random seeds, so the difference between them comes from how the signals are run.</p>
+</div>
+</div>
+<div class="feats">
+<div class="col">
+<h3><span class="i18n-ko">신호 계획</span><span class="i18n-en">Signal plan</span></h3>
+<p class="t16 i18n-ko">주기, 녹색 시간, 오프셋을 새로 정한 고정식 신호 계획을 만듭니다. 결과가 좋으면 네트워크의 신호 계획에 바로 적용할 수 있습니다.</p>
+<p class="t16 i18n-en">Builds a new fixed-time plan with its own cycles, green splits and offsets. If the result is good, you can apply it to the network’s signal plans straight away.</p>
+<ul class="mlist">
+<li><b><span class="i18n-ko">유전 알고리즘</span><span class="i18n-en">Genetic algorithm</span></b><span><span class="i18n-ko">모든 신호의 주기, 녹색 시간, 오프셋, 현시 순서를 한꺼번에 탐색합니다.</span><span class="i18n-en">Searches the cycle, green splits, offsets and phase order of every signal at once.</span></span></li>
+<li><b>Webster</b><span><span class="i18n-ko">지금 계획으로 측정한 회전 교통량에서 주기와 녹색 시간을 계산합니다.</span><span class="i18n-en">Computes cycles and green splits from turning flows measured on the current plans.</span></span></li>
+<li><b><span class="i18n-ko">오프셋 직접 수정</span><span class="i18n-en">Manual offsets</span></b><span><span class="i18n-ko">시공도에서 직접 고친 오프셋을 시뮬레이션으로 평가합니다.</span><span class="i18n-en">Evaluates offsets you edit by hand on the time-space diagram.</span></span></li>
+</ul>
+</div>
+<div class="col">
+<h3><span class="i18n-ko">실시간 제어</span><span class="i18n-en">Real-time control</span></h3>
+<p class="t16 i18n-ko">시뮬레이션 중에 교통 상황을 보고 현시를 유지하거나 다음 현시로 넘기는 제어기를 실행합니다.</p>
+<p class="t16 i18n-en">Runs a controller that watches traffic during the simulation and holds the current phase or moves to the next one.</p>
+<ul class="mlist">
+<li><b>MaxPressure</b><span><span class="i18n-ko">학습 없이, 대기열 압력이 가장 큰 이동류에 녹색을 줍니다.</span><span class="i18n-en">Gives green to the movements with the greatest queue pressure, with no training.</span></span></li>
+<li><b>SPH-Graph</b><span><span class="i18n-ko">그래프 기반 강화학습 제어기입니다. 10초마다 신호마다 현시를 유지할지 바꿀지 정하며, 지금은 부천 예제 네트워크에서 쓸 수 있습니다.</span><span class="i18n-en">A graph-based reinforcement learning controller. Every 10 seconds each signal holds its green or switches; it is currently trained for the Bucheon example network.</span></span></li>
+</ul>
+</div>
+</div>
+<p class="t15 mnote i18n-ko">다른 알고리즘도 추가할 수 있습니다. NextSignal/algorithms 폴더에 설정 파일(algorithm.json)과 실행 코드를 넣으면 Setup의 방법 목록에 나타나고, 설정 화면도 그 파일을 읽어 만들어집니다.</p>
+<p class="t15 mnote i18n-en">You can add your own algorithm. Put a settings file (algorithm.json) and your code in a folder under NextSignal/algorithms, and it appears in Setup with a settings form built from that file.</p>
+</section>
+
+<!-- 결과 비교 -->
+<section id="results" class="sec">
+<div class="sec__row">
+<div class="sec__head">
+<h2 class="sec__h2"><span class="i18n-ko">결과 비교</span><span class="i18n-en">Comparing the results</span></h2>
+</div>
+<div class="sec__body">
+<p class="t16 i18n-ko">실행이 끝나면 네트워크 전체에서 차량당 지체가 얼마나 달라졌는지, 몇 개 교차로가 좋아지고 몇 개가 나빠졌는지 먼저 보여 줍니다. 그다음 교차로 하나하나를 지도와 표, 재생 화면으로 살펴볼 수 있습니다.</p>
+<p class="t16 i18n-en">When a run finishes, you first see how delay per vehicle changed across the network and how many intersections got better or worse. Then you can look at each intersection on the map, in tables and in the replay.</p>
+<p class="t15 i18n-ko">아래 화면은 부천 예제 네트워크에 Webster 방법을 적용한 결과입니다.</p>
+<p class="t15 i18n-en">The screens below show the Webster method on the Bucheon example network.</p>
+</div>
+</div>
+<div class="step">
+<div class="step__copy">
+<h3><span class="i18n-ko">지도와 요약</span><span class="i18n-en">Map and summary</span></h3>
+<p class="t16 i18n-ko">지도 색은 지금 계획보다 지체가 줄었는지 늘었는지를 보여 주며, 지체, 서비스 수준(LOS), 대기열로 바꿔 볼 수 있습니다.</p>
+<p class="t16 i18n-en">Map colours show where delay went down or up against the current plans, and can switch to delay, level of service (LOS) or queues.</p>
+<p class="t15 i18n-ko">아래 그래프는 두 계획의 지체, 대기열, 처리량을 5분 단위로 비교합니다.</p>
+<p class="t15 i18n-en">The chart below compares the two plans’ delay, queues and throughput in 5-minute windows.</p>
+</div>
+<figure><img class="shot" src="assets/img/modules/signal-results.webp" width="1600" height="1000" loading="lazy" alt="NextSignal 결과 화면: 교차로별 지체 변화 지도와 두 계획의 비교 표"></figure>
+</div>
+<div class="step">
+<div class="step__copy">
+<h3><span class="i18n-ko">교차로</span><span class="i18n-en">Intersections</span></h3>
+<p class="t16 i18n-ko">교차로를 고르면 두 계획의 주기와 오프셋, 접근로별 지체와 서비스 수준, 대기열이 나옵니다. 현시를 누르면 그 현시에 녹색인 이동류가 지도에 표시됩니다.</p>
+<p class="t16 i18n-en">Pick an intersection to see both plans’ cycle and offset, and the delay, level of service and queue on each approach. Click a phase to light up its green movements on the map.</p>
+<p class="t15 i18n-ko">서비스 수준은 도로용량편람(KHCM 2013)의 신호교차로 제어지체 기준으로 나눕니다.</p>
+<p class="t15 i18n-en">Levels of service follow the signalised-intersection control delay bands of the Korea Highway Capacity Manual (KHCM 2013).</p>
+</div>
+<figure><img class="shot" src="assets/img/modules/signal-intersection.webp" width="1600" height="1000" loading="lazy" alt="교차로를 고른 화면: 접근로별 지체와 두 계획의 현시 막대"></figure>
+</div>
+<div class="step">
+<div class="step__copy">
+<h3><span class="i18n-ko">나란히 재생</span><span class="i18n-en">Side by side</span></h3>
+<p class="t16 i18n-ko">Split을 누르면 지금 계획과 새 계획을 같은 시각에 나란히 재생합니다. 한쪽을 움직이면 다른 쪽 지도도 함께 움직입니다.</p>
+<p class="t16 i18n-en">Split plays the current and the new plan side by side on one clock, and both maps move together.</p>
+</div>
+<figure><img class="shot" src="assets/img/modules/signal-split.webp" width="1600" height="1000" loading="lazy" alt="지금 계획과 새 계획을 나란히 재생하는 화면"></figure>
+</div>
+<div class="step">
+<div class="step__copy">
+<h3><span class="i18n-ko">시공도</span><span class="i18n-en">Time-space diagram</span></h3>
+<p class="t16 i18n-ko">도로 축을 고르면 그 축을 따라 차량 궤적과 녹색 띠를 그립니다. Compare를 누르면 두 계획의 시공도를 위아래로 놓고 비교합니다.</p>
+<p class="t16 i18n-en">Choose a corridor to draw vehicle tracks and green bands along it. Compare puts the two plans’ diagrams one above the other.</p>
+<p class="t15 i18n-ko">시공도에서 오프셋을 고친 뒤 그 계획을 바로 다시 평가할 수도 있습니다.</p>
+<p class="t15 i18n-en">You can also edit offsets on the diagram and evaluate the edited plan right away.</p>
+</div>
+<figure><img class="shot" src="assets/img/modules/signal-timespace.webp" width="1600" height="1000" loading="lazy" alt="두 계획의 시공도를 위아래로 비교하는 화면"></figure>
+</div>
+<div class="step">
+<div class="step__copy">
+<h3><span class="i18n-ko">3D 보기</span><span class="i18n-en">3D view</span></h3>
+<p class="t16 i18n-ko">같은 결과를 건물과 차량이 있는 3D 화면으로 재생할 수 있습니다.</p>
+<p class="t16 i18n-en">The same result also replays in 3D, with buildings and vehicles.</p>
+</div>
+<figure><img class="shot" src="assets/img/modules/signal-3d.webp" width="1600" height="1000" loading="lazy" alt="NextSignal 결과를 3D로 재생하는 화면"></figure>
+</div>
+</section>
+
+<!-- 알아 두면 좋은 점 -->
+<section id="notes" class="sec">
+<div class="sec__row">
+<div class="sec__head">
+<h2 class="sec__h2"><span class="i18n-ko">알아 두면 좋은 점</span><span class="i18n-en">Good to know</span></h2>
+</div>
+<ul class="notes">
+<li><span class="i18n-ko">새 계획은 Apply to network를 눌러야 네트워크에 적용됩니다. 그 전까지 네트워크의 신호 파일은 바뀌지 않습니다.</span><span class="i18n-en">A new plan reaches the network only when you press Apply to network; until then the network’s signal file is untouched.</span></li>
+<li><span class="i18n-ko">실행할 때마다 결과가 저장되므로, 이전 실행을 다시 열거나 여러 실행을 나란히 놓고 비교할 수 있습니다.</span><span class="i18n-en">Every run is saved, so you can reopen an earlier run or compare several runs side by side.</span></li>
+<li><span class="i18n-ko">실행 중에도 진행 단계와 지금까지 찾은 가장 좋은 결과를 확인할 수 있고, 필요하면 중간에 멈출 수 있습니다.</span><span class="i18n-en">While it runs you can follow the stage and the best result so far, and stop it at any time.</span></li>
+<li><span class="i18n-ko">신호 계획 파일(signal.xml)이 있는 네트워크에서 사용할 수 있습니다.</span><span class="i18n-en">It works on networks that have a signal plan file (signal.xml).</span></li>
+<li><span class="i18n-ko">NextSignal은 소스 저장소에서 NextSIM을 실행할 때 사용할 수 있습니다. v1.4 설치 파일과 ZIP 배포판에는 포함되어 있지 않습니다.</span><span class="i18n-en">NextSignal is available when NextSIM runs from the source repository; it is not in the v1.4 installer or ZIP package.</span></li>
+</ul>
+</div>
+</section>
+
+<!-- 다음 페이지 -->
+<section class="next-page">
+<a class="next-page__link" href="scenariolab.html">
+<span class="next-page__label"><span class="i18n-ko">다음 모듈</span><span class="i18n-en">Next module</span></span>
+<span class="next-page__big">ScenarioLab →</span>
+</a>
 </section>
 </main>
 
@@ -134,5 +245,6 @@
 </footer>
 
 <script src="assets/site.js"></script>
+<script src="assets/v2.js"></script>
 </body>
 </html>
