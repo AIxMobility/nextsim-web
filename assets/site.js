@@ -2,6 +2,7 @@
 
 // ---------------------------------------------------------------- 한/영 전환
 // 사용자 가이드(docs/)와 같은 저장 키를 써서, 사이트와 가이드를 오가도 언어가 유지된다.
+// 사이트는 'nextsim-doc-lang' 을 읽고, 가이드는 2026-12 부터 NextSIM 화면과 같은 'nextsim.lang' 을 읽는다(없으면 영어). 둘 다 쓴다.
 (function () {
     const root = document.documentElement;
     const buttons = Array.from(document.querySelectorAll('.lang-switch button[data-lang]'));
@@ -10,7 +11,10 @@
         root.setAttribute('lang', lang);
         buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
         if (persist) {
-            try { window.localStorage.setItem('nextsim-doc-lang', lang); } catch (e) { /* 무시 */ }
+            try {
+                window.localStorage.setItem('nextsim-doc-lang', lang);
+                window.localStorage.setItem('nextsim.lang', lang);
+            } catch (e) { /* 무시 */ }
         }
     };
     // 브라우저 언어로 정해진 경우에도 저장해 둔다. 그래야 사용자 가이드가 같은 언어로 열린다.
