@@ -456,14 +456,18 @@ body.v2 .guide-list a { display: flex; flex-direction: column; gap: 6px; padding
 .band__btns .btn-gold { padding: 0 26px; }
 .band__btns .btn-line { padding: 0 22px; font-weight: 500; }
 
-/* ---------- 홈: 블록 단위 스크롤 (스크롤 스냅, <html data-snap>) ----------
-   넓고 충분히 높은 화면에서는 블록 하나가 한 화면을 채우고, 스크롤하면 다음 블록 머리에 붙어 멈춘다.
-   좁거나 낮은 화면에서는 블록이 한 화면보다 길어서 평소처럼 자유롭게 스크롤한다.
-   story--side: 그림이 있는 블록은 글과 그림을 나란히 둔다 (그림 폭이 화면을 다 채우지 않아도 된다).
+/* ---------- 블록 단위 스크롤 (스크롤 스냅, <html data-snap>: 홈, 모듈) ----------
+   넓고 충분히 높은 화면에서만 켠다. 좁거나 낮은 화면에서는 평소처럼 자유롭게 스크롤한다.
+   블록 하나가 한 화면을 채우고, 스크롤하면 다음 블록 머리에 붙어 멈춘다. 블록이 한 화면보다 긴 페이지
+   (플랫폼, Assistant, 모듈별 소개)에는 쓰지 않는다: 약한 스냅(proximity)도 Page Down 을 블록 경계로 끌어당겨
+   한 화면 넘게 건너뛰게 만든다 (플랫폼 첫 Page Down 에서 영상 아래 약 200px 이 한 번도 보이지 않았다).
+   블록 머리는 위에 고정된 하위 메뉴(.subnav, 56px) 아래에 온다 (.sec, .mod 의 scroll-margin-top).
+   홈 story--side: 그림이 있는 블록은 글과 그림을 나란히 둔다 (그림 폭이 화면을 다 채우지 않아도 된다).
      위아래로 쌓으면 낮은 화면에서 그림이 너무 작아진다. story--flip 은 그림을 왼쪽에 둔다. */
 @media (min-width: 900px) and (min-height: 640px) {
-    html[data-snap] { scroll-snap-type: y mandatory; }
-    html[data-snap] :is(.hero2, .story, .band) { scroll-snap-align: start; }
+    html[data-snap]:not([data-snap="tall"]) { scroll-snap-type: y mandatory; }
+    html[data-snap] :is(.sh, .hero2, .story, .band, .mod, .sec, .next-page) { scroll-snap-align: start; }
+    html[data-snap] .next-page { scroll-margin-top: 56px; }
     html[data-snap] .sf { scroll-snap-align: end; }
     html[data-snap] .hero2 { min-height: 100svh; }
 
@@ -491,15 +495,27 @@ body.v2 .guide-list a { display: flex; flex-direction: column; gap: 6px; padding
     html[data-snap] .band { padding-block: clamp(72px, 12svh, 160px) clamp(48px, 7svh, 96px); }
 }
 
-/* 블록이 넘어오면 제목 → 본문 → 그림 순서로 아래에서 떠오른다. v2.js 가 스냅이 켜진 화면에서만
-   <html> 에 .reveal, 움직일 요소에 [data-rv] 와 순서 --rv, 화면에 들어온 블록에 .is-in 을 붙인다.
-   스크립트가 없거나 동작 줄이기 설정이면 처음부터 다 보인다. 한 번 나타난 블록은 그대로 둔다. */
+/* 모듈 (<html data-snap="tall">): 모듈 하나가 하위 메뉴 아래 한 화면을 채우고 가운데에 놓인다.
+   첫 모듈은 머리글 · 제목 · 하위 메뉴와 함께 첫 화면에 다 들어오게 남은 높이만 채운다 (--first-top 은 v2.js).
+   따로 멈추는 자리를 두면 맨 위에서 Page Down 이 더 가까운 둘째 모듈로 가서 첫 모듈을 건너뛴다.
+   첫 화면에 첫 모듈이 다 들어오려면 화면 높이가 780px 은 되어야 해서 (1440 폭에서 내용 아래 끝 770px), 그보다 낮으면 켜지 않는다. */
+@media (min-width: 900px) and (min-height: 780px) {
+    html[data-snap="tall"] { scroll-snap-type: y mandatory; }
+    html[data-snap="tall"] .mod { min-height: calc(100svh - 56px); }
+    html[data-snap="tall"] .subnav + .mod {
+        min-height: calc(100svh - var(--first-top, 300px)); padding-block: clamp(24px, 4svh, 64px); scroll-snap-align: none;
+    }
+}
+
+/* 화면에 들어오는 제목 · 문단 · 그림이 아래에서 떠오른다. 함께 들어온 것끼리는 위에서부터 차례로 (--rv).
+   <html data-reveal> 페이지(홈, 모듈, 플랫폼, Assistant, 모듈별 소개)의 넓고 충분히 높은 화면에서만 한다.
+   v2.js 가 <html> 에 .reveal, 움직일 요소에 [data-rv], 화면에 들어오면 .is-in 을 붙이고,
+   다 떠오르면 표시를 지워 원래 모습으로 돌려놓는다. 스크립트가 없거나 동작 줄이기 설정이면 처음부터 다 보인다. */
 @media screen and (min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
-    html.reveal [data-rv] { opacity: 0; transform: translate3d(0, 32px, 0); }
-    html.reveal .is-in [data-rv] {
-        opacity: 1; transform: none;
+    html.reveal [data-rv]:not(.is-in) { opacity: 0; transform: translate3d(0, 32px, 0); }
+    html.reveal [data-rv].is-in {
         transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
-        transition-delay: calc(var(--rv, 0) * 90ms + 60ms);
+        transition-delay: calc(var(--rv, 0) * 90ms);
     }
 }
 

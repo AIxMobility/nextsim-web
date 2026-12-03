@@ -255,31 +255,57 @@
         label();
     })();
 
-    // ------------------------------------------------------------ 홈: 블록이 넘어오면 내용이 차례로 떠오른다
-    // 스크롤 스냅이 켜지는 화면(v2.css 의 html[data-snap] 과 같은 조건)에서만 한다. 동작 줄이기 설정이면 하지 않는다.
-    // 처음 열었을 때 이미 보이는 블록은 움직이지 않고 그대로 보여 준다.
+    // ------------------------------------------------------------ 모듈: 첫 모듈이 첫 화면의 남은 높이를 채운다
+    // v2.css 의 html[data-snap] .subnav + .mod 가 쓰는 --first-top (첫 모듈의 문서 위치). 제목 줄바꿈이
+    // 화면 폭 · 글꼴 · 언어에 따라 달라지므로 그때마다 다시 잰다.
     (function () {
-        if (!root.hasAttribute('data-snap') || REDUCE || typeof IntersectionObserver !== 'function') return;
+        const first = root.hasAttribute('data-snap') && document.querySelector('.subnav + .mod');
+        if (!first) return;
+        const set = () => root.style.setProperty('--first-top', `${Math.round(first.getBoundingClientRect().top + window.scrollY)}px`);
+        set();
+        window.addEventListener('resize', set);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
+        relabel.push(set);
+    })();
+
+    // ------------------------------------------------------------ 화면에 들어오는 내용이 차례로 떠오른다
+    // <html data-reveal> 페이지에서, 넓고 충분히 높은 화면(v2.css 와 같은 조건)일 때만 한다. 동작 줄이기 설정이면 하지 않는다.
+    // 제목 · 문단 · 그림 · 단계 하나하나가 따로 나타나므로 한 화면보다 긴 블록에도 쓸 수 있다.
+    // 처음 열었을 때 이미 보이는 것은 그대로 두고, 한 번 나타난 것은 다시 숨기지 않는다.
+    (function () {
+        if (!root.hasAttribute('data-reveal') || REDUCE || typeof IntersectionObserver !== 'function') return;
         if (!matchMedia('screen and (min-width: 900px) and (min-height: 640px)').matches) return;
-        const ITEMS = '.story__split > *, .story__text > *, .story__h2, .story__statement, .pair > div, '
-            + '.story > .wrap2 > .story__p, .story__fig, .run-fig, .qs li, .band__row';
-        const blocks = Array.from(document.querySelectorAll('section.story, section.band'));
-        blocks.forEach((b) => {
-            let k = 0;
-            b.querySelectorAll(ITEMS).forEach((el) => {
-                if (el.parentElement.closest('[data-rv]')) return;   // 감싸는 요소가 이미 함께 움직인다
-                el.setAttribute('data-rv', '');
-                el.style.setProperty('--rv', String(k));
-                if (getComputedStyle(el).display !== 'none') k++;     // 숨긴 언어 쪽은 순서를 차지하지 않는다
-            });
+        const ITEMS = [
+            // 홈
+            '.story__split > *', '.story__text > *', '.story__h2', '.story__statement', '.pair > div',
+            '.story > .wrap2 > .story__p', '.story__fig', '.run-fig', '.qs li', '.band__row',
+            // 소개 페이지 · 모듈
+            '.sec__head > *', '.sec__body > *', '.sec > :is(.video, .reqs, .mfig, .t15)', '.sec > .step > *',
+            '.feats > *', '.models > *', '.mod__copy > *', '.mod > figure', '.next-page__link'
+        ].join(', ');
+        const shown = (el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.top < innerHeight && r.bottom > 0; };
+        const items = [];
+        document.querySelectorAll(ITEMS).forEach((el) => {
+            if (el.parentElement.closest('[data-rv]') || shown(el)) return;   // 감싸는 요소가 함께 움직이거나 이미 보인다
+            el.setAttribute('data-rv', '');
+            items.push(el);
         });
-        const inView = (b) => { const r = b.getBoundingClientRect(); return r.top < innerHeight * 0.75 && r.bottom > innerHeight * 0.25; };
-        blocks.forEach((b) => { if (inView(b)) b.classList.add('is-in'); });
+        if (!items.length) return;
         root.classList.add('reveal');
-        const io = new IntersectionObserver((ents) => ents.forEach((e) => {
-            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-        }), { threshold: 0.25 });
-        blocks.forEach((b) => { if (!b.classList.contains('is-in')) io.observe(b); });
+        const done = (el) => { el.removeAttribute('data-rv'); el.classList.remove('is-in'); el.style.removeProperty('--rv'); };
+        const io = new IntersectionObserver((ents) => {
+            // 함께 들어온 것은 문서 순서(위 → 아래, 왼쪽 → 오른쪽)로 90 ms 씩 늦춘다
+            const inn = ents.filter((e) => e.isIntersecting).map((e) => e.target)
+                .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+            inn.forEach((el, i) => {
+                const k = Math.min(i, 5);
+                io.unobserve(el);
+                el.style.setProperty('--rv', String(k));
+                el.classList.add('is-in');
+                setTimeout(() => done(el), 1000 + k * 90);
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        items.forEach((el) => io.observe(el));
     })();
 
     // ------------------------------------------------------------ Research: BibTeX 복사
