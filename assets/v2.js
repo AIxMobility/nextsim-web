@@ -255,6 +255,33 @@
         label();
     })();
 
+    // ------------------------------------------------------------ 홈: 블록이 넘어오면 내용이 차례로 떠오른다
+    // 스크롤 스냅이 켜지는 화면(v2.css 의 html[data-snap] 과 같은 조건)에서만 한다. 동작 줄이기 설정이면 하지 않는다.
+    // 처음 열었을 때 이미 보이는 블록은 움직이지 않고 그대로 보여 준다.
+    (function () {
+        if (!root.hasAttribute('data-snap') || REDUCE || typeof IntersectionObserver !== 'function') return;
+        if (!matchMedia('screen and (min-width: 900px) and (min-height: 640px)').matches) return;
+        const ITEMS = '.story__split > *, .story__text > *, .story__h2, .story__statement, .pair > div, '
+            + '.story > .wrap2 > .story__p, .story__fig, .run-fig, .qs li, .band__row';
+        const blocks = Array.from(document.querySelectorAll('section.story, section.band'));
+        blocks.forEach((b) => {
+            let k = 0;
+            b.querySelectorAll(ITEMS).forEach((el) => {
+                if (el.parentElement.closest('[data-rv]')) return;   // 감싸는 요소가 이미 함께 움직인다
+                el.setAttribute('data-rv', '');
+                el.style.setProperty('--rv', String(k));
+                if (getComputedStyle(el).display !== 'none') k++;     // 숨긴 언어 쪽은 순서를 차지하지 않는다
+            });
+        });
+        const inView = (b) => { const r = b.getBoundingClientRect(); return r.top < innerHeight * 0.75 && r.bottom > innerHeight * 0.25; };
+        blocks.forEach((b) => { if (inView(b)) b.classList.add('is-in'); });
+        root.classList.add('reveal');
+        const io = new IntersectionObserver((ents) => ents.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        }), { threshold: 0.25 });
+        blocks.forEach((b) => { if (!b.classList.contains('is-in')) io.observe(b); });
+    })();
+
     // ------------------------------------------------------------ Research: BibTeX 복사
     (function () {
         const btn = document.querySelector('[data-copy-bib]');

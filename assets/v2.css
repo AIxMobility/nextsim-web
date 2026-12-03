@@ -456,6 +456,53 @@ body.v2 .guide-list a { display: flex; flex-direction: column; gap: 6px; padding
 .band__btns .btn-gold { padding: 0 26px; }
 .band__btns .btn-line { padding: 0 22px; font-weight: 500; }
 
+/* ---------- 홈: 블록 단위 스크롤 (스크롤 스냅, <html data-snap>) ----------
+   넓고 충분히 높은 화면에서는 블록 하나가 한 화면을 채우고, 스크롤하면 다음 블록 머리에 붙어 멈춘다.
+   좁거나 낮은 화면에서는 블록이 한 화면보다 길어서 평소처럼 자유롭게 스크롤한다.
+   story--side: 그림이 있는 블록은 글과 그림을 나란히 둔다 (그림 폭이 화면을 다 채우지 않아도 된다).
+     위아래로 쌓으면 낮은 화면에서 그림이 너무 작아진다. story--flip 은 그림을 왼쪽에 둔다. */
+@media (min-width: 900px) and (min-height: 640px) {
+    html[data-snap] { scroll-snap-type: y mandatory; }
+    html[data-snap] :is(.hero2, .story, .band) { scroll-snap-align: start; }
+    html[data-snap] .sf { scroll-snap-align: end; }
+    html[data-snap] .hero2 { min-height: 100svh; }
+
+    html[data-snap] .story {
+        min-height: 100svh; padding-block: clamp(40px, 8svh, 96px);
+        display: flex; flex-direction: column; justify-content: center;
+    }
+    html[data-snap] .story > .wrap2 { width: 100%; }
+
+    html[data-snap] .story--side > .wrap2 {
+        display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(40px, 5vw, 72px);
+    }
+    html[data-snap] .story--flip > .wrap2 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    html[data-snap] .story--flip > .wrap2 > :is(figure, .story__fig, .run-fig) { grid-column: 1; grid-row: 1; }
+    html[data-snap] .story--side .story__split { flex-direction: column; flex-wrap: nowrap; gap: 24px; }
+    html[data-snap] .story--side .story__split > * { flex: none; }
+    html[data-snap] .story--side :is(.story__h2, .story__statement) { font-size: clamp(30px, 2.7vw, 40px); }
+    html[data-snap] .story--side :is(.story__fig, .run-fig) { margin: 0; }
+    html[data-snap] .story--side .run-fig__stage { height: auto; aspect-ratio: 16 / 9; }
+
+    html[data-snap] .story--list { padding-block: clamp(32px, 5svh, 72px); }
+    html[data-snap] .qs-wrap { gap: clamp(20px, 4svh, 56px); }
+    html[data-snap] .qs li { padding-block: clamp(10px, 2.2svh, 28px); }
+
+    html[data-snap] .band { padding-block: clamp(72px, 12svh, 160px) clamp(48px, 7svh, 96px); }
+}
+
+/* 블록이 넘어오면 제목 → 본문 → 그림 순서로 아래에서 떠오른다. v2.js 가 스냅이 켜진 화면에서만
+   <html> 에 .reveal, 움직일 요소에 [data-rv] 와 순서 --rv, 화면에 들어온 블록에 .is-in 을 붙인다.
+   스크립트가 없거나 동작 줄이기 설정이면 처음부터 다 보인다. 한 번 나타난 블록은 그대로 둔다. */
+@media screen and (min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+    html.reveal [data-rv] { opacity: 0; transform: translate3d(0, 32px, 0); }
+    html.reveal .is-in [data-rv] {
+        opacity: 1; transform: none;
+        transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: calc(var(--rv, 0) * 90ms + 60ms);
+    }
+}
+
 /* ---------- 소개 영상 대화 상자 (site.js 가 열고 닫는다) ---------- */
 .video-dialog { width: min(1100px, calc(100vw - 32px)); max-width: none; padding: 0; border: 0; background: transparent; overflow: visible; }
 .video-dialog::backdrop { background: rgba(3, 4, 10, 0.86); backdrop-filter: blur(6px); }
