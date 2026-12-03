@@ -665,6 +665,8 @@
         <!-- ================================================== 방법 고르기 -->
         <section id="choose">
             <h2><span class="i18n-ko">방법 고르기</span><span class="i18n-en">Choosing a method</span></h2>
+            <div class="warn i18n-ko"><strong>설치 파일은 추후 업데이트할 예정입니다.</strong> Windows 설치 파일과 Linux · WSL 배포판은 아직 공개하지 않아 내려받을 수 없습니다.</div>
+            <div class="warn i18n-en"><strong>The installer will be available in a later update.</strong> The Windows installer and the Linux · WSL package are not public yet and cannot be downloaded.</div>
             <div class="methodgrid">
                 <a class="methodcard" href="#windows" style="--tc: var(--ws-network)">
                     <span class="methodcard__tag"><span class="i18n-ko">가장 쉬움</span><span class="i18n-en">Easiest</span></span>
@@ -711,16 +713,14 @@
             <p class="section-files"><span class="file-chip">NextSim-Setup-v1.4.exe</span>
                 <span class="i18n-ko">Windows 10/11 64비트 · Edge 또는 Chrome</span><span class="i18n-en">Windows 10/11 64-bit · Edge or Chrome</span></p>
             <ol class="steps i18n-ko">
-                <li><a class="download-link" href="https://github.com/AIxMobility/nextsim-web/releases/latest">릴리스 페이지</a>에서
-                    <span class="mono">NextSim-Setup-v1.4.exe</span>를 내려받습니다.</li>
+                <li>설치 파일(<span class="mono">NextSim-Setup-v1.4.exe</span>)을 준비합니다. 공개 다운로드는 추후 업데이트할 예정입니다.</li>
                 <li>설치 파일을 실행하고 안내대로 진행합니다. Python과 시뮬레이터가 모두 들어 있어서 따로 설치할 것이 없습니다.</li>
                 <li>시작 메뉴나 바탕 화면의 <strong>NextSim</strong>을 실행합니다. 검은 콘솔 창이 열리고 몇 초 뒤
                     NextSim 창(브라우저)이 뜹니다.</li>
                 <li><a href="#first-run">첫 시뮬레이션</a>으로 넘어갑니다.</li>
             </ol>
             <ol class="steps i18n-en">
-                <li>Download <span class="mono">NextSim-Setup-v1.4.exe</span> from the
-                    <a class="download-link" href="https://github.com/AIxMobility/nextsim-web/releases/latest">releases page</a>.</li>
+                <li>Get the installer (<span class="mono">NextSim-Setup-v1.4.exe</span>). Public downloads will be added in a later update.</li>
                 <li>Run it and follow the installer. Python and the simulator are bundled, so there is nothing else
                     to install.</li>
                 <li>Launch <strong>NextSim</strong> from the Start menu or the desktop. A black console window opens,
@@ -767,11 +767,10 @@
             <p class="i18n-en">With <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">Docker Desktop</a>
                 you can start straight from the repository without a local compiler. The first start builds the
                 engine inside the container, so it takes a few minutes.</p>
-            <div class="warn i18n-ko"><strong>소스 저장소 접근 권한이 필요합니다.</strong> NextSIM 소스 저장소는 현재 비공개이므로 아래 <span class="mono">git clone</span>은 권한을 받은 계정에서만 실행할 수 있습니다. 권한이 없다면 <a href="#windows">Windows 설치 파일</a>이나 <a href="#zip">Linux · WSL 배포판</a>을 쓰거나 <a href="http://aimobility.kaist.ac.kr" target="_blank" rel="noopener">연구실</a>로 문의해 주세요.</div>
+            <div class="warn i18n-ko"><strong>소스 저장소 접근 권한이 필요합니다.</strong> NextSIM 소스 저장소는 현재 비공개이므로 아래 <span class="mono">git clone</span>은 권한을 받은 계정에서만 실행할 수 있습니다. 권한이 없다면 <a href="http://aimobility.kaist.ac.kr" target="_blank" rel="noopener">연구실</a>로 문의해 주세요.</div>
             <div class="warn i18n-en"><strong>Requires access to the source repository.</strong> The NextSIM source repository is
                 private for now, so the <span class="mono">git clone</span> below only works for accounts that have been granted
-                access. Without it, use the <a href="#windows">Windows installer</a> or the
-                <a href="#zip">Linux · WSL package</a>, or contact the
+                access. Without it, please contact the
                 <a href="http://aimobility.kaist.ac.kr" target="_blank" rel="noopener">lab</a>.</div>
 <pre class="cmd i18n-ko">git clone --recursive https://github.com/AIxMobility/NextSim.git
 cd NextSim
@@ -804,13 +803,12 @@ WEB_PORT=8100 docker compose up  <span class="c"># on another port</span></pre>
             <p class="i18n-en">A ZIP of prebuilt binaries and example networks. The binaries are fully statically
                 linked, so any Linux distribution works, and you need no git, cmake, compiler, or Docker.</p>
             <ol class="steps i18n-ko">
-                <li><a class="download-link" href="https://github.com/AIxMobility/nextsim-web/releases/latest">릴리스 페이지</a>에서 <span class="mono">nextsim-linux-x64-v1.4.zip</span>을 내려받아 압축을 풉니다. WSL에서는 Windows 폴더(<span class="mono">/mnt/c/...</span>)보다 <strong>WSL 홈(<span class="mono">~/</span>) 안</strong>에 압축을 푸는 편이 몇 배 빠릅니다.</li>
+                <li><span class="mono">nextsim-linux-x64-v1.4.zip</span>을 준비해 압축을 풉니다. 공개 다운로드는 추후 업데이트할 예정입니다. WSL에서는 Windows 폴더(<span class="mono">/mnt/c/...</span>)보다 <strong>WSL 홈(<span class="mono">~/</span>) 안</strong>에 압축을 푸는 편이 몇 배 빠릅니다.</li>
                 <li>Python이 없다면 설치합니다(Ubuntu/WSL: <span class="mono">sudo apt install python3 python3-venv</span>).</li>
                 <li>실행 권한을 주고 시작 스크립트를 실행합니다. 처음에는 Flask를 내려받느라 1~2분 걸리고 그다음부터는 바로 시작됩니다. 브라우저는 자동으로 열립니다.</li>
             </ol>
             <ol class="steps i18n-en">
-                <li>Download <span class="mono">nextsim-linux-x64-v1.4.zip</span> from the
-                    <a class="download-link" href="https://github.com/AIxMobility/nextsim-web/releases/latest">releases page</a> and unpack it.
+                <li>Get <span class="mono">nextsim-linux-x64-v1.4.zip</span> and unpack it. Public downloads will be added in a later update.
                     On WSL, unpacking <strong>inside your WSL home (<span class="mono">~/</span>)</strong> is several
                     times faster than under a Windows folder (<span class="mono">/mnt/c/...</span>).</li>
                 <li>Install Python if you don't have it (Ubuntu/WSL: <span class="mono">sudo apt install python3 python3-venv</span>).</li>
@@ -859,11 +857,10 @@ NEXTSIM_WORKSPACE=~/nextsim-data ./start_web.sh</pre>
         <!-- ================================================== 소스 빌드 -->
         <section id="source">
             <h2><span class="i18n-ko">소스에서 빌드</span><span class="i18n-en">Building from source</span></h2>
-            <div class="warn i18n-ko"><strong>소스 저장소 접근 권한이 필요합니다.</strong> NextSIM 소스 저장소는 현재 비공개이므로 아래 <span class="mono">git clone</span>은 권한을 받은 계정에서만 실행할 수 있습니다. 권한이 없다면 <a href="#windows">Windows 설치 파일</a>이나 <a href="#zip">Linux · WSL 배포판</a>을 쓰거나 <a href="http://aimobility.kaist.ac.kr" target="_blank" rel="noopener">연구실</a>로 문의해 주세요.</div>
+            <div class="warn i18n-ko"><strong>소스 저장소 접근 권한이 필요합니다.</strong> NextSIM 소스 저장소는 현재 비공개이므로 아래 <span class="mono">git clone</span>은 권한을 받은 계정에서만 실행할 수 있습니다. 권한이 없다면 <a href="http://aimobility.kaist.ac.kr" target="_blank" rel="noopener">연구실</a>로 문의해 주세요.</div>
             <div class="warn i18n-en"><strong>Requires access to the source repository.</strong> The NextSIM source repository is
                 private for now, so the <span class="mono">git clone</span> below only works for accounts that have been granted
-                access. Without it, use the <a href="#windows">Windows installer</a> or the
-                <a href="#zip">Linux · WSL package</a>, or contact the
+                access. Without it, please contact the
                 <a href="http://aimobility.kaist.ac.kr" target="_blank" rel="noopener">lab</a>.</div>
             <h3><span class="i18n-ko">요구 사항</span><span class="i18n-en">Requirements</span></h3>
             <div class="tablewrap i18n-ko"><table>
