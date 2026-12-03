@@ -66,13 +66,25 @@
         } else if (src) {
             const video = document.createElement('video');
             video.src = src;
-            video.controls = true;
             video.preload = 'metadata';
             video.playsInline = true;
             video.setAttribute('aria-label', 'NextSIM');
             const poster = pick(box, 'poster');
             if (poster) video.poster = poster;
-            box.replaceChildren(video);
+            // 재생 전에는 브라우저 기본 조작 막대 대신 재생 버튼과 길이만 보인다. 재생이 시작되면 기본 조작 막대를 켠다
+            const start = document.createElement('button');
+            start.type = 'button';
+            start.className = 'video__start btn-white';
+            start.innerHTML = '<svg aria-hidden="true" width="12" height="14" viewBox="0 0 12 14"><path d="M1 1v12l10-6z" fill="currentColor"></path></svg>'
+                + '<span class="i18n-ko">영상 보기</span><span class="i18n-en">Play video</span><small></small>';
+            const len = start.querySelector('small');
+            video.addEventListener('loadedmetadata', () => {
+                const s = Math.round(video.duration);
+                if (Number.isFinite(s) && s > 0) len.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+            });
+            video.addEventListener('play', () => { video.controls = true; start.hidden = true; });
+            start.addEventListener('click', () => { video.focus(); const p = video.play(); if (p && p.catch) p.catch(() => {}); });
+            box.replaceChildren(video, start);
             if (box.dataset.srcEn) {
                 new MutationObserver(() => {
                     const want = pick(box, 'src');

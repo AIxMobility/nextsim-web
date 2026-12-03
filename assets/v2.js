@@ -208,6 +208,51 @@
         document.addEventListener('visibilitychange', kick);
     })();
 
+    // ------------------------------------------------------------ 앱 화면 크게 보기
+    // 앱 화면 그림(.shot, 홈 이야기 그림)은 자르지 않고 줄여서 싣기 때문에 좁은 화면에서는 글자가 읽히지 않는다.
+    // 누르면 원래 크기로 연다: 넓은 화면에서는 창에 맞추고, 좁은 화면에서는 원래 크기 그대로 두어 손가락으로 밀어 본다.
+    (function () {
+        const imgs = Array.from(document.querySelectorAll('img.shot, .story__fig img'));
+        if (!imgs.length || typeof HTMLDialogElement !== 'function') return;
+        const TEXT = { ko: ['크게 보기', '닫기', '좌우로 밀어서 보세요'], en: ['View larger', 'Close', 'Swipe to look around'] };
+        const ICON = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
+        const dlg = document.createElement('dialog');
+        dlg.className = 'zoom';
+        dlg.innerHTML = '<button type="button" class="zoom__close"><span data-t="1"></span> <span aria-hidden="true">✕</span></button>'
+            + '<div class="zoom__pane"><img alt=""></div><p class="zoom__hint" data-t="2"></p>';
+        document.body.appendChild(dlg);
+        const pane = dlg.querySelector('.zoom__pane');
+        const big = pane.querySelector('img');
+        const label = () => {
+            const t = TEXT[lang()];
+            dlg.querySelectorAll('[data-t]').forEach((n) => { n.textContent = t[+n.dataset.t]; });
+            dlg.setAttribute('aria-label', t[0]);
+            document.querySelectorAll('.zoomable').forEach((b) => b.setAttribute('aria-label', `${t[0]}: ${b.querySelector('img').alt}`));
+        };
+        imgs.forEach((img) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'zoomable';
+            img.replaceWith(btn);
+            btn.append(img);
+            btn.insertAdjacentHTML('beforeend', `<span class="zoomable__mark">${ICON}</span>`);
+            btn.addEventListener('click', () => {
+                big.src = img.currentSrc || img.src;
+                big.width = img.naturalWidth || +img.getAttribute('width') || 0;
+                big.height = img.naturalHeight || +img.getAttribute('height') || 0;
+                big.alt = img.alt;
+                dlg.showModal();
+                // 원래 크기가 창보다 넓으면 가운데부터 보여 준다
+                pane.scrollLeft = (pane.scrollWidth - pane.clientWidth) / 2;
+                pane.scrollTop = (pane.scrollHeight - pane.clientHeight) / 2;
+            });
+        });
+        dlg.querySelector('.zoom__close').addEventListener('click', () => dlg.close());
+        dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target === pane) dlg.close(); }); // 그림 바깥을 누르면 닫는다
+        relabel.push(label);
+        label();
+    })();
+
     // ------------------------------------------------------------ Research: BibTeX 복사
     (function () {
         const btn = document.querySelector('[data-copy-bib]');
