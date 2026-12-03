@@ -225,6 +225,15 @@ body.v2 a.next-page__link, body.v2 .next-page__big { color: #ffffff; }
 .step__copy h3 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
 .step figure { flex: 999 1 600px; min-width: 0; margin: 0; }
 
+/* Assistant 페이지: 사용자가 한 말, 아직 찍지 못한 화면 자리, 명령 목록 */
+.said { margin: 0; max-width: 34em; font-size: 17px; line-height: 1.6; font-weight: 500; color: #ffffff; text-wrap: pretty; }
+.slot {
+    display: grid; place-items: center; aspect-ratio: 16 / 9; padding: 24px; border-radius: 10px;
+    border: 1px dashed var(--v2-line-strong); color: var(--v2-fog); font-size: 15px;
+}
+.reqs.reqs--wide { margin-top: 40px; }
+.cmds dt { font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; font-size: 15px; color: var(--v2-ice); }
+
 .ckpt { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; padding-top: 24px; border-top: 1px solid var(--v2-line); }
 .ckpt h3 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; font-weight: 500; }

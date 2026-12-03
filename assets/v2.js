@@ -233,6 +233,8 @@
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'zoomable';
+            // 언어별 그림(img.i18n-ko / img.i18n-en)은 감싸는 버튼이 대신 숨겨지도록 표시를 옮긴다
+            ['i18n-ko', 'i18n-en'].forEach((c) => { if (img.classList.contains(c)) { img.classList.remove(c); btn.classList.add(c); } });
             img.replaceWith(btn);
             btn.append(img);
             btn.insertAdjacentHTML('beforeend', `<span class="zoomable__mark">${ICON}</span>`);
