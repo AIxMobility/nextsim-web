@@ -1,0 +1,35 @@
+/* 보고서 화면 전용: 글꼴, 위 막대, 쪽 미리보기. 인쇄(PDF)에는 report.css 만 쓴다. */
+@font-face {
+    font-family: "Pretendard Variable";
+    font-weight: 45 920;
+    font-style: normal;
+    font-display: block;
+    src: url("pretendard-subset.woff2") format("woff2-variations"), url("pretendard-subset.woff2") format("woff2");
+}
+
+@media screen {
+    html body { background: #E6EAF0; margin: 0; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px)); }
+    .rp-status { max-width: 210mm; margin: 48px auto; font: 600 14px "Pretendard Variable", system-ui, sans-serif; color: #44505F; }
+    .rp-status.is-error { color: #B23A3A; }
+    .rp-bar { position: sticky; top: 0; z-index: 5; max-width: 210mm; margin: 0 auto; padding: 14px 0 10px; display: flex; flex-wrap: wrap;
+        align-items: center; justify-content: space-between; gap: 10px 20px; background: #E6EAF0; font-family: "Pretendard Variable", system-ui, sans-serif; }
+    .rp-bar__text { min-width: 0; display: grid; gap: 2px; }
+    .rp-bar__title { margin: 0; font-size: 15px; font-weight: 800; color: #0E2F5A; letter-spacing: -0.01em; }
+    .rp-bar__note { margin: 0; font-size: 12.5px; color: #5C6675; }
+    .rp-bar__back { justify-self: start; margin-bottom: 4px; font-size: 12.5px; font-weight: 700; color: #17325C; text-decoration: none; }
+    .rp-bar__back:hover { text-decoration: underline; }
+    .rp-bar__tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .rp-bar__lang { display: inline-flex; border: 1px solid #B9C3D1; border-radius: 6px; overflow: hidden; }
+    .rp-bar__lang a { padding: 7px 12px; font-size: 12.5px; font-weight: 700; color: #33425A; text-decoration: none; background: #fff; }
+    .rp-bar__lang a[aria-current="true"] { background: #17325C; color: #fff; }
+    .rp-bar__btn { font: 700 13px "Pretendard Variable", system-ui, sans-serif; color: #fff; background: #17325C; border: 0; border-radius: 6px;
+        padding: 9px 16px; cursor: pointer; white-space: nowrap; }
+    a.rp-bar__btn { text-decoration: none; }
+    .rp-bar__btn:hover { background: #0E2347; }
+    .rp-bar__btn:focus-visible, .rp-bar__lang a:focus-visible, .rp-bar__back:focus-visible { outline: 2px solid #E2661A; outline-offset: 2px; }
+    .pagedjs_pages { display: flex; flex-direction: column; align-items: center; gap: 8mm; padding: 8px 0 8mm; }
+    .pagedjs_page { background: #fff; box-shadow: 0 2px 12px rgba(23, 50, 92, 0.12); }
+}
+@media print {
+    .rp-bar, .rp-status { display: none !important; }
+}

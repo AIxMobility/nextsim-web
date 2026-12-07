@@ -1,0 +1,190 @@
+/* 공사 영향 검토 보고서 (Assistant /report, A4 인쇄용, paged.js). 양식 원본: ~/nextsim-report-template/v3.
+   톤: 행정 보고서의 차분한 남색 한 가지 + 공사 구간에만 쓰는 공사 주황. 상태색(통과·확인·실패)과 서비스수준 색은 그 뜻일 때만 쓴다.
+   본문은 개조식(□ ○ -), 번호는 Ⅰ → 1. → 가. 순서. 도구가 낸 값으로 만든 문장과 AI 해설은 모양으로 나눈다. */
+:root {
+    --ink: #1B2433; --sub: #566173; --mute: #8A93A2; --line: #CDD3DC; --hair: #E5E8ED; --tint: #F3F5F8; --paper: #FFFFFF;
+    --navy: #17325C; --navy-2: #2F5592; --navy-tint: #E9EEF6;
+    --work: #E2661A; --work-2: #F0A066; --work-tint: #FDEFE4;
+    --pass: #2F7D55; --pass-tint: #E6F2EB; --warn: #A86A12; --warn-tint: #FBF1DE; --fail: #B23A3A; --fail-tint: #F8E5E5;
+    --note: #F6F4EF; --note-line: #DDD7CB; --note-ink: #4E4A42;
+    --font: "Pretendard Variable", Pretendard, "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+@page {
+    size: A4;
+    margin: 22mm 20mm 20mm 20mm;
+    @top-left { content: "__RUNNING__"; font: 500 7.5pt var(--font); color: #8A93A2; vertical-align: bottom; padding-bottom: 2.2mm; border-bottom: 0.5pt solid #CDD3DC; }
+    @top-right { content: string(chapter); font: 600 7.5pt var(--font); color: #17325C; vertical-align: bottom; padding-bottom: 2.2mm; border-bottom: 0.5pt solid #CDD3DC; }
+    @bottom-center { content: "- " counter(page) " -"; font: 500 8.5pt var(--font); color: #566173; vertical-align: top; padding-top: 3mm; }
+}
+@page cover { margin: 0; @top-left { content: none; border: 0; } @top-right { content: none; border: 0; } @bottom-center { content: none; } }
+@page front { @top-left { content: none; border: 0; } @top-right { content: none; border: 0; } @bottom-center { content: none; } }
+
+html { font-family: var(--font); font-size: 9.8pt; color: var(--ink); line-height: 1.68; word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: var(--paper); }
+p { margin: 0 0 2mm; }
+.cover { page: cover; }
+.contents { page: front; break-before: page; }
+.summary, .body-start, .appendix, .ch-new { break-before: page; }
+.ch-new > .ch-head:first-child { margin-top: 0; }
+.keep { break-inside: avoid; }
+.ch-title, .page-title { string-set: chapter attr(data-chapter); }
+b, strong { font-weight: 700; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- 표지 · 뒷표지 (남색 전면, 도로망 그림) ---------- */
+.cover { height: 297mm; position: relative; overflow: hidden; background: #102542; color: #fff; }
+.cover.back { break-before: page; }
+.cover-art { position: absolute; inset: 0; }
+.cover-art svg { display: block; width: 210mm; height: 297mm; }
+.cover-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,37,66,0.55) 0%, rgba(16,37,66,0) 16%, rgba(16,37,66,0) 50%, rgba(16,37,66,0.92) 70%, #102542 84%); }
+.cover-fade.back { background: linear-gradient(180deg, rgba(16,37,66,0.2) 0%, rgba(16,37,66,0.75) 45%, #102542 75%); }
+.cover-top { position: absolute; top: 22mm; left: 24mm; right: 24mm; display: flex; justify-content: space-between; align-items: center; padding-bottom: 3mm; border-bottom: 0.5pt solid rgba(255,255,255,0.35); }
+.cover-kind { margin: 0; font-size: 10.5pt; font-weight: 600; letter-spacing: 0.04em; color: #fff; }
+/* 견본 표시 (홈페이지 견본만 넣는다) */
+.cover-stamp { margin: 0; padding: 0.6mm 2.4mm; border: 0.5pt solid rgba(255,255,255,0.6); border-radius: 0.8mm; font-size: 8pt; font-weight: 700; letter-spacing: 0.04em; color: #fff; }
+.cover-pin { position: absolute; margin: 0; padding: 0.6mm 2.2mm; border-radius: 0.8mm; background: rgba(16,37,66,0.75); border: 0.5pt solid rgba(255,138,61,0.7); font-size: 8pt; font-weight: 700; color: #FFB07A; }
+.cover-main { position: absolute; left: 24mm; right: 24mm; bottom: 20mm; }
+.cover h1 { margin: 0 0 9mm; font-size: 33pt; line-height: 1.24; font-weight: 750; letter-spacing: -0.03em; color: #fff; }
+.cover h1 em { font-style: normal; color: #FF9A55; }
+.cover-foot { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 5mm; border-top: 0.5pt solid rgba(255,255,255,0.35); font-size: 8.5pt; color: rgba(255,255,255,0.78); }
+.cover-foot p { margin: 0 0 0.6mm; }
+.cover-date { font-size: 14pt; font-weight: 700; letter-spacing: 0.04em; color: #fff; margin-bottom: 1.5mm !important; }
+.cover-org { text-align: right; }
+.cover-org img { display: block; height: 7.5mm; margin: 0 0 1.5mm auto; }
+img.logo-white { filter: brightness(0) invert(1); }
+.cover-credit { margin: 4mm 0 0; font-size: 6.5pt; color: rgba(255,255,255,0.45); }
+.back-main { position: absolute; left: 24mm; right: 24mm; bottom: 24mm; }
+.back-main > img { display: block; height: 10mm; margin: 0 0 2mm; }
+.back-lab { margin: 0 0 9mm; font-size: 10pt; font-weight: 600; color: rgba(255,255,255,0.85); }
+.back-facts { display: grid; grid-template-columns: 20mm 1fr; gap: 1.4mm 4mm; margin: 0 0 6mm; padding: 4mm 0; border-top: 0.5pt solid rgba(255,255,255,0.35); border-bottom: 0.5pt solid rgba(255,255,255,0.35); font-size: 8.8pt; }
+.back-facts dt { margin: 0; color: rgba(255,255,255,0.6); }
+.back-facts dd { margin: 0; color: #fff; font-variant-numeric: tabular-nums; }
+.back-note { margin: 0; max-width: 130mm; font-size: 8.3pt; line-height: 1.65; color: rgba(255,255,255,0.72); }
+
+/* ---------- 목차 ---------- */
+.page-title { margin: 0 0 6mm; padding-bottom: 2.5mm; border-bottom: 1.2pt solid var(--navy); font-size: 19pt; font-weight: 750; color: var(--navy); letter-spacing: -0.02em; }
+ol.toc { list-style: none; margin: 0; padding: 0; }
+ol.toc a { display: flex; align-items: baseline; gap: 2.5mm; text-decoration: none; color: inherit; }
+ol.toc a::after { content: target-counter(attr(href), page); font-variant-numeric: tabular-nums; }
+.toc-lead { flex: 1; border-bottom: 0.7pt dotted #B5BDC9; transform: translateY(-1mm); }
+.toc1 a { margin-top: 1.6mm; padding: 0.8mm 0 0.4mm; color: var(--navy); font-size: 10.5pt; font-weight: 700; }
+.toc-num { width: 8mm; color: var(--navy-2); }
+.toc2 a { padding: 0.2mm 0 0.2mm 10.5mm; color: var(--sub); font-size: 9pt; line-height: 1.32; }
+.toc-lists { column-count: 2; column-gap: 8mm; margin-top: 5mm; padding-top: 3mm; border-top: 0.5pt solid var(--line); }
+.toc-group { break-after: avoid; margin: 0 0 1mm; font-size: 9.5pt; font-weight: 700; color: var(--navy); }
+.toc3 a { padding: 0.2mm 0; color: var(--sub); font-size: 8.2pt; line-height: 1.32; }
+.toc3 .toc-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }   /* 긴 표·그림 이름이 목차를 둘째 쪽으로 밀지 않게 */
+
+/* ---------- 장 · 절 ---------- */
+.ch-head { display: flex; align-items: baseline; gap: 4mm; margin: 9mm 0 4mm; padding-top: 3mm; border-top: 1.2pt solid var(--navy); break-after: avoid; }
+.body-start > .ch-head:first-child, .appendix > .ch-head:first-child { margin-top: 0; }
+.ch-num { font-size: 17pt; font-weight: 750; color: var(--navy-2); min-width: 8mm; }
+.ch-num:empty { display: none; }
+.ch-title { margin: 0; font-size: 17pt; line-height: 1.3; font-weight: 750; color: var(--navy); letter-spacing: -0.02em; }
+.ch-lead { margin: 0 0 4mm; padding: 3mm 4mm; background: var(--tint); border-radius: 1mm; font-size: 10pt; font-weight: 600; color: var(--ink); line-height: 1.65; }
+.ch-lead .tag { margin-right: 2mm; }
+h3 { margin: 6mm 0 2.2mm; font-size: 11.8pt; font-weight: 700; color: var(--navy); break-after: avoid; }
+h4 { margin: 3.5mm 0 1.5mm; font-size: 10.2pt; font-weight: 700; color: var(--ink); break-after: avoid; }
+
+/* 개조식: □ 큰 항목, ○ 세부, - 보충 */
+ul.sq, ul.ci, ul.da { list-style: none; margin: 0 0 2.5mm; padding: 0; }
+ul.sq > li { position: relative; padding-left: 5mm; margin: 0 0 1.6mm; }
+ul.sq > li::before { content: "□"; position: absolute; left: 0; top: 0; color: var(--navy); }
+ul.ci { margin: 1mm 0 0; }
+ul.ci > li { position: relative; padding-left: 5mm; margin: 0 0 0.8mm; color: var(--ink); }
+ul.ci > li::before { content: "○"; position: absolute; left: 0.2mm; top: 0; font-size: 8.5pt; color: var(--sub); }
+ul.da > li { position: relative; padding-left: 4mm; margin: 0 0 0.6mm; font-size: 9.3pt; color: var(--sub); }
+ul.da > li::before { content: "-"; position: absolute; left: 0.6mm; }
+.note { margin: 1.2mm 0 3.5mm; font-size: 8.3pt; line-height: 1.55; color: var(--sub); }
+.tcap { margin: 4.5mm 0 1.6mm; font-size: 9.2pt; font-weight: 700; color: var(--ink); break-after: avoid; }
+.tcap .unit { float: right; font-weight: 400; font-size: 8.3pt; color: var(--sub); }
+
+/* 상태 표시: 도구 판정에서만 쓴다 */
+.tag { display: inline-block; padding: 0.1mm 2mm; border-radius: 0.8mm; font-size: 8.3pt; font-weight: 700; line-height: 1.6; white-space: nowrap; vertical-align: 0.2mm; }
+.tag.pass { background: var(--pass-tint); color: var(--pass); }
+.tag.warn { background: var(--warn-tint); color: var(--warn); }
+.tag.fail { background: var(--fail-tint); color: var(--fail); }
+.tag.work { background: var(--work-tint); color: #B04A0C; }
+.dot { display: inline-block; width: 2.2mm; height: 2.2mm; border-radius: 50%; vertical-align: 0.1mm; }
+.dot.pass { background: var(--pass); } .dot.warn { background: var(--warn); } .dot.fail { background: var(--fail); }
+
+/* AI 해설: 따뜻한 회색 바탕 + 머리표. 도구 값으로 만든 본문과 섞이지 않게 한다 */
+.comment { margin: 3mm 0 4mm; padding: 3mm 4mm 2.5mm; background: var(--note); border: 0.5pt solid var(--note-line); border-radius: 1.2mm; color: var(--note-ink); break-inside: avoid; }
+.comment-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 1.5mm; font-size: 8.3pt; color: var(--mute); }
+.comment-head b { font-size: 8.8pt; color: var(--note-ink); }
+.comment ul.sq > li::before { color: var(--note-ink); }
+.comment p:last-child, .comment ul:last-child { margin-bottom: 0; }
+
+/* ---------- 표 ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 9pt; line-height: 1.5; break-inside: avoid; margin-bottom: 1.5mm; }
+td, th { font-variant-numeric: tabular-nums; }
+.l { text-align: left; } .c { text-align: center; } .r { text-align: right; }
+table.data { border-top: 1.2pt solid var(--navy); border-bottom: 0.8pt solid var(--navy); }
+table.data th { padding: 1.8mm 2mm; background: var(--navy-tint); border-bottom: 0.5pt solid var(--line); color: var(--navy); font-weight: 700; text-align: center; }
+table.data td { padding: 1.7mm 2.2mm; border-bottom: 0.5pt solid var(--hair); vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data.first td:first-child { font-weight: 600; color: var(--navy); }
+table.data td.wrap { line-height: 1.55; }
+table.data tr.work td { background: var(--work-tint); }
+table.label { border-top: 1.2pt solid var(--navy); border-bottom: 0.8pt solid var(--navy); }
+table.label th { width: 28mm; padding: 1.8mm 3mm; border-bottom: 0.5pt solid var(--hair); background: var(--tint); color: var(--navy); font-weight: 700; text-align: left; vertical-align: top; }
+table.label td { padding: 1.8mm 3mm; border-bottom: 0.5pt solid var(--hair); }
+table.label tr:last-child th, table.label tr:last-child td { border-bottom: 0; }
+.los { display: inline-block; min-width: 7.5mm; padding: 0 1.6mm; border-radius: 0.8mm; color: #fff; font-size: 8.3pt; font-weight: 700; text-align: center; line-height: 1.65; }
+.los-A { background: #2F7D55; } .los-B { background: #5E9A48; } .los-C { background: #9AA83A; } .los-D { background: #DDAE2C; color: #3A2C00; }
+.los-E { background: #E3832B; } .los-F { background: #CC5136; } .los-FF { background: #A23434; } .los-FFF { background: #6B2230; }
+.worse { color: var(--fail); font-weight: 700; }
+.chips span { display: inline-block; margin: 0.4mm 1mm 0.4mm 0; padding: 0 2mm; border: 0.5pt solid var(--line); border-radius: 0.8mm; font-size: 8.3pt; color: var(--ink); }
+.inbar { display: inline-block; height: 2.4mm; background: var(--navy-2); border-radius: 0 0.5mm 0.5mm 0; vertical-align: -0.2mm; margin-right: 1.5mm; }
+
+/* ---------- 요약 ---------- */
+.verdict { display: grid; grid-template-columns: 34mm 1fr; gap: 5mm; align-items: center; margin: 0 0 5mm; padding: 4mm 5mm; border-radius: 1.5mm; break-inside: avoid; }
+.verdict.pass { background: var(--pass-tint); } .verdict.warn { background: var(--warn-tint); } .verdict.fail { background: var(--fail-tint); }
+.verdict-label { margin: 0; font-size: 8pt; font-weight: 600; color: var(--sub); }
+.verdict-value { margin: 0.5mm 0 0; font-size: 15pt; font-weight: 750; letter-spacing: -0.02em; }
+.verdict.pass .verdict-value { color: var(--pass); } .verdict.warn .verdict-value { color: var(--warn); } .verdict.fail .verdict-value { color: var(--fail); }
+.verdict-text { margin: 0; font-size: 10.2pt; font-weight: 600; line-height: 1.6; color: var(--ink); }
+.verdict-text small { display: block; margin-top: 1mm; font-size: 8.5pt; font-weight: 400; color: var(--sub); }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.2pt solid var(--navy); border-bottom: 0.8pt solid var(--navy); margin: 1mm 0 4mm; break-inside: avoid; }
+.kpis.n3 { grid-template-columns: repeat(3, 1fr); }
+.kpi { padding: 3mm 3.5mm 2.5mm; border-left: 0.5pt solid var(--hair); }
+.kpi:first-child { border-left: 0; }
+.kpi-label { margin: 0 0 1mm; font-size: 8.3pt; font-weight: 600; color: var(--sub); }
+.kpi-value { margin: 0; font-size: 16pt; line-height: 1.25; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpi-value .arrow { margin: 0 0.8mm; font-weight: 400; color: var(--mute); }
+.kpi-value .u { margin-left: 0.8mm; font-size: 8.8pt; font-weight: 600; color: var(--sub); }
+.kpi-note { margin: 1mm 0 0; font-size: 8pt; color: var(--sub); }
+.kpi.work .kpi-label::before { content: ""; display: inline-block; width: 2mm; height: 2mm; margin-right: 1.2mm; background: var(--work); border-radius: 0.3mm; vertical-align: 0; }
+.checks { display: grid; grid-template-columns: repeat(7, 1fr); border: 0.5pt solid var(--line); border-radius: 1.2mm; margin: 1mm 0 1.5mm; break-inside: avoid; }
+.check { padding: 2mm 1.5mm; border-left: 0.5pt solid var(--hair); text-align: center; font-size: 8pt; line-height: 1.35; color: var(--sub); }
+.check:first-child { border-left: 0; }
+.check b { display: block; margin-top: 0.8mm; font-size: 8.3pt; color: var(--ink); }
+.sum-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
+
+/* 지도 + 수치 나란히 (영향권) */
+.split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 6mm; align-items: start; break-inside: avoid; }
+.split > * { min-width: 0; }
+.split figure { margin: 0; }
+.kpis.col { grid-template-columns: 1fr; margin-top: 0; }
+.kpis.col .kpi { border-left: 0; border-top: 0.5pt solid var(--hair); padding: 2.6mm 1mm 2.2mm; }
+.kpis.col .kpi:first-child { border-top: 0; }
+
+/* ---------- 그림 ---------- */
+figure { margin: 3mm 0 4.5mm; break-inside: avoid; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 1.5mm; font-size: 9pt; font-weight: 700; color: var(--ink); }
+figcaption .src { font-weight: 400; color: var(--sub); font-size: 8.2pt; margin-left: 2mm; }
+.legend { display: flex; flex-wrap: wrap; gap: 1mm 5mm; margin: 1mm 0 0; font-size: 8pt; color: var(--sub); }
+.legend i { display: inline-block; width: 5mm; height: 1.6mm; margin-right: 1.4mm; vertical-align: 0.4mm; border-radius: 0.5mm; }
+.legend i.dotl { width: 2.4mm; height: 2.4mm; border-radius: 50%; vertical-align: 0; }
+svg text { font-family: var(--font); }
+
+/* 검토 절차 */
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm; margin: 2mm 0 3mm; counter-reset: st; break-inside: avoid; }
+.step { padding: 2.5mm 3mm; border-top: 1pt solid var(--navy); background: var(--tint); counter-increment: st; }
+.step::before { content: counter(st, decimal-leading-zero); display: block; font-size: 8pt; font-weight: 700; color: var(--navy-2); }
+.step b { display: block; font-size: 9.5pt; color: var(--navy); }
+.step span { font-size: 8pt; color: var(--sub); line-height: 1.4; display: block; }
+.closing { margin-top: 5mm; padding: 4mm 5mm; border-top: 1.2pt solid var(--navy); border-bottom: 0.8pt solid var(--navy); font-size: 10.2pt; line-height: 1.7; font-weight: 600; color: var(--navy); }
+

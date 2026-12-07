@@ -7,7 +7,7 @@
 <meta name="description" content="NextSIM Assistant: build the road network, set up and run scenarios, compare the results and write an impact report in one conversation.">
 <meta name="theme-color" content="#05060f">
 <meta property="og:title" content="NextSIM — Assistant">
-<meta property="og:description" content="NextSIM 안에서 말로 일을 맡기는 AI입니다. 도로망을 만들고 시나리오를 실행한 뒤 결과를 비교해 영향 평가 리포트로 정리하는 일까지 한 대화에서 진행합니다.">
+<meta property="og:description" content="NextSIM 안에서 말로 일을 맡기는 AI입니다. 도로망을 만들고 시나리오를 실행한 뒤 결과를 비교해 영향 검토 보고서로 정리하는 일까지 한 대화에서 진행합니다.">
 <meta property="og:image" content="assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -68,7 +68,7 @@
 <!-- 제목 띠 -->
 <section class="tb">
 <h1>Assistant</h1>
-<p class="i18n-ko">NextSIM 안에서 말로 일을 맡기는 AI입니다. 도로망을 만들고 시나리오를 실행한 뒤 결과를 비교해 영향 평가 리포트로 정리하는 일까지 한 대화에서 진행합니다.</p>
+<p class="i18n-ko">NextSIM 안에서 말로 일을 맡기는 AI입니다. 도로망을 만들고 시나리오를 실행한 뒤 결과를 비교해 영향 검토 보고서로 정리하는 일까지 한 대화에서 진행합니다.</p>
 <p class="i18n-en">An AI you work with in plain language inside NextSIM. In one conversation it builds the road network, runs scenarios, compares the results and writes them up as an impact report.</p>
 </section>
 
@@ -82,37 +82,41 @@
 </div>
 </nav>
 
-<!-- 영상: 다섯 단계를 한 대화로 보여 준다. 도로망 만들기와 리포트 기능이 생긴 뒤 찍어서 이 자리에 넣는다
+<!-- 영상: 다섯 단계를 한 대화로 보여 준다. 다섯 단계 기능은 모두 있으니 한 대화로 찍어서 이 자리에 넣는다
      (그때 아래 구간을 되살리고 data-src 를 채우며, 작업 흐름 구간의 sec--first 를 옮긴다)
 <section id="video" class="sec sec--first">
 <div class="video" data-youtube="" data-src=""></div>
 </section>
 -->
 
-<!-- 작업 흐름: 화면은 부천 네트워크에서 실제로 나눈 대화 (2026-12-03, 시나리오 3, 시드 1–4, 링크 20001507) -->
+<!-- 작업 흐름: 화면은 실제로 나눈 대화. 도로망 만들기는 부천 상동역 주변을 새로 만든 대화 (2026-12-08),
+     나머지는 부천 네트워크 대화 (2026-12-03, 시나리오 3, 시드 1–4, 링크 20001507, 배치 20261203-150421-818b2b).
+     보고서는 같은 배치로 2026-12-08 에 /report 를 실행해 만든 것 -->
 <section id="flow" class="sec sec--first">
 <div class="sec__row">
 <div class="sec__head">
 <h2 class="sec__h2"><span class="i18n-ko">작업 흐름</span><span class="i18n-en">How it works</span></h2>
 </div>
 <div class="sec__body">
-<p class="sec__lead"><span class="i18n-ko">도로망부터 리포트까지 한 대화에서 이어집니다</span><span class="i18n-en">From the road network to the report, in one conversation</span></p>
-<p class="t16 i18n-ko">아래 화면은 부천 네트워크에서 실제로 나눈 대화입니다. 공사할 도로를 지도에서 고르고 영향을 물었더니 Assistant가 실험을 계획하고 실행한 뒤 결과를 정리했습니다.</p>
-<p class="t16 i18n-en">The screens below come from a real conversation on the Bucheon network. We picked a road on the map and asked what roadworks there would do. The Assistant planned the experiment, ran it and explained the results.</p>
+<p class="sec__lead"><span class="i18n-ko">도로망부터 보고서까지 대화로 이어집니다</span><span class="i18n-en">From the road network to the report, in one conversation</span></p>
+<p class="t16 i18n-ko">아래 화면은 모두 실제로 나눈 대화입니다. 첫 화면에서는 부천 상동역 주변 도로망을 새로 만들었습니다. 나머지 화면에서는 부천 네트워크에서 공사할 도로를 지도에서 고르고 영향을 물었습니다. Assistant가 실험을 계획하고 실행한 뒤 결과를 정리하고 보고서를 만들었습니다.</p>
+<p class="t16 i18n-en">The screens below all come from real conversations. In the first, the Assistant builds a new network around Sangdong Station in Bucheon. In the rest, we picked a road on the Bucheon network and asked what roadworks there would do. The Assistant planned the experiment, ran it, explained the results and wrote the report.</p>
 </div>
 </div>
 
-<!-- 도로망 만들기: '문장으로 네트워크 만들기' 기능(허브 a57256bd5fa5)이 생기면 실제 화면으로 채운다 -->
+<!-- 도로망 만들기 (/build) -->
 <div class="step">
 <div class="step__copy">
-<h3><span class="i18n-ko">도로망 만들기</span><span class="i18n-en">Build the road network</span> <span class="tag"><span class="i18n-ko">준비 중</span><span class="i18n-en">Planned</span></span></h3>
+<h3><span class="i18n-ko">도로망 만들기</span><span class="i18n-en">Build the road network</span></h3>
 <p class="said"><span class="i18n-ko">“부천 상동역 주변 1km 도로망을 만들어 줘.”</span><span class="i18n-en">“Build the road network within 1 km of Sangdong Station in Bucheon.”</span></p>
-<p class="t16 i18n-ko">장소와 범위를 말하면 OpenStreetMap에서 도로를 가져와 차로와 회전, 신호를 만들고 기본 수요를 채웁니다.</p>
-<p class="t16 i18n-en">Name a place and an area, and it imports the roads from OpenStreetMap, sets up lanes, turns and signals, and fills in a basic demand.</p>
+<p class="t16 i18n-ko">장소를 찾아 OpenStreetMap에서 도로를 가져오고, 만들기 전에 도로망 크기와 신호 교차로, 정보가 없어 기본값을 넣을 도로를 카드로 보여 줍니다. 만들기를 누르면 새 네트워크가 생깁니다.</p>
+<p class="t16 i18n-en">It finds the place, imports the roads from OpenStreetMap and, before creating anything, shows a card with the network size, the signalised junctions and the roads that will get default values. Press Create and the new network is made.</p>
+<p class="t15 i18n-ko">편집 화면에서 계속을 누르면 신호와 예시 수요, 1시간 시나리오를 준비해 바로 실행할 수 있게 합니다. 예시 수요는 관측 교통량이 아니라 진입 차로 수로 정한 값입니다. 차로 수 정보가 없는 도로는 항공사진 판독으로 보정할 수 있습니다.</p>
+<p class="t15 i18n-en">In Edit, press Continue and it adds signals, a sample demand and a one-hour scenario so the network can run. The sample demand comes from the number of entry lanes, not from traffic counts. Roads without lane counts can be corrected from aerial imagery.</p>
 <p class="t15 i18n-ko">이미 있는 도로망을 고치는 일도 말로 맡길 수 있습니다. 링크를 잇거나 나누고 차로 수와 신호 시간, 정류장과 버스 노선을 바꿉니다.</p>
 <p class="t15 i18n-en">You can also ask it to change an existing network: connect or split links, and change lane counts, signal timings, stops and bus lines.</p>
 </div>
-<figure><div class="slot"><span class="i18n-ko">화면 준비 중</span><span class="i18n-en">Screen to come</span></div></figure>
+<figure><img class="shot i18n-ko" src="assets/img/assistant/build-ko.webp" width="1230" height="776" loading="lazy" alt="부천 상동역 주변에 새로 만든 도로망과 Assistant의 새 네트워크 카드"><img class="shot i18n-en" src="assets/img/assistant/build-en.webp" width="1230" height="776" loading="lazy" alt="The new road network around Sangdong Station and the Assistant's new network card"></figure>
 </div>
 
 <div class="step">
@@ -130,7 +134,7 @@
 <div class="step">
 <div class="step__copy">
 <h3><span class="i18n-ko">시뮬레이션 실행</span><span class="i18n-en">Run the simulations</span></h3>
-<p class="t16 i18n-ko">시작을 누르면 시드마다 공사 전과 공사 후를 한 번씩, 모두 8번 실행합니다. 네 개씩 동시에 돌리면서 진행 상황을 카드에 보여 줍니다.</p>
+<p class="t16 i18n-ko">시작을 누르면 시드마다 공사 전과 공사 후를 한 번씩, 모두 8번 실행합니다. 네 개씩 동시에 실행하면서 진행 상황을 카드에 보여 줍니다.</p>
 <p class="t16 i18n-en">Press Start and it runs each seed with and without the closure, 8 runs in all. Four run at a time, and the card shows the progress.</p>
 <p class="t15 i18n-ko">이 예에서는 8번 실행하는 데 2~3분 걸렸습니다.</p>
 <p class="t15 i18n-en">In this example the 8 runs took two to three minutes.</p>
@@ -149,21 +153,22 @@
 <figure><img class="shot i18n-ko" src="assets/img/assistant/impact-ko.webp" width="1040" height="776" loading="lazy" alt="공사 구간과 상류 대기열, 우회 경로를 번호로 표시한 지도와 분석 결과"><img class="shot i18n-en" src="assets/img/assistant/impact-en.webp" width="1180" height="776" loading="lazy" alt="Map numbering the closed link, the upstream queue and the detours, next to the analysis"></figure>
 </div>
 
-<!-- 영향 평가 리포트: '/report' 기능(허브 778107df2448)이 생기면 Assistant가 만든 실제 리포트로 바꾼다.
-     지금 그림과 예시 보고서(sample-report.html, assets/sample-report/)는 같은 실행 결과(배치 20261203-150421-818b2b)로
-     만든 양식 견본이다. ~/nextsim-report-template/v2 에서 make_web.py --site 로 다시 만든다 -->
+<!-- 영향 검토 보고서 (/report). 그림과 견본(sample-report.html, assets/sample-report/)은 website/sample_report.py 로
+     /report 가 저장한 report.json 에서 만든다 -->
 <div class="step">
 <div class="step__copy">
-<h3><span class="i18n-ko">영향 평가 리포트</span><span class="i18n-en">Impact report</span> <span class="tag"><span class="i18n-ko">준비 중</span><span class="i18n-en">Planned</span></span></h3>
-<p class="said"><span class="i18n-ko">“이 결과를 영향 평가 리포트로 정리해 줘.”</span><span class="i18n-en">“Write this up as an impact report.”</span></p>
-<p class="t16 i18n-ko">비교 결과를 표지와 목차를 갖춘 보고서로 만들어 웹 페이지로 보여 주고 PDF로 내보냅니다. 숫자는 시뮬레이션 결과에서 계산한 값만 씁니다.</p>
-<p class="t16 i18n-en">It writes the comparison up as a report with a cover and contents, shows it as a web page and exports it to PDF. Every number comes from the simulation results.</p>
-<p class="t15 i18n-ko">Assistant가 쓴 해설은 해설이라고 표시하고, 검토자가 고쳐 쓸 수 있습니다.</p>
-<p class="t15 i18n-en">Commentary written by the Assistant is marked as such, and the reviewer can edit it.</p>
-<p class="t15 i18n-ko">위 실행 결과로 만든 견본입니다. <a href="sample-report.html" class="text-link">예시 보고서 보기</a> · <a href="assets/sample-report/report.pdf" class="text-link" download>PDF 내려받기 (1.5 MB)</a></p>
-<p class="t15 i18n-en">A sample made from the runs above, in Korean: <a href="sample-report.html" class="text-link">view the sample report</a> · <a href="assets/sample-report/report.pdf" class="text-link" download>download the PDF (1.5 MB)</a></p>
+<h3><span class="i18n-ko">영향 검토 보고서</span><span class="i18n-en">Impact report</span></h3>
+<p class="said"><span class="i18n-ko">“/report”</span><span class="i18n-en">“/report”</span></p>
+<p class="t16 i18n-ko">Assistant가 비교 결과를 영향권, 시간대, 지표 세트, 통계, 이상 점검, 해석과 한계, 서비스수준의 일곱 항목으로 점검하고 보고서 언어를 묻습니다. 한국어만 만들지, 영어판도 함께 만들지 고르면 표지와 목차, 장별 본문, 부록을 갖춘 A4 보고서가 나옵니다.</p>
+<p class="t16 i18n-en">The Assistant checks the comparison on seven items (impact area, time window, metric set, statistics, sanity, interpretation and limits, level of service) and asks for the language. Choose Korean, English or both, and it makes an A4 report with a cover, contents, chapters and an appendix.</p>
+<p class="t15 i18n-ko">숫자와 본문 문장은 분석 결과에서 정해진 틀로 만듭니다. Assistant가 쓴 해설에는 담당자 검토 전이라는 표시가 붙습니다. 서비스수준은 도로용량편람(2013) 기준입니다. 보고서는 웹 페이지로 열고 PDF로 저장합니다.</p>
+<p class="t15 i18n-en">The numbers and the body text are filled into fixed templates from the analysis. Commentary written by the Assistant is marked as not yet reviewed. Levels of service follow the Korea Highway Capacity Manual (2013). The report opens as a web page and saves as a PDF.</p>
+<p class="t15 i18n-ko">판정은 ‘결론 가능’, ‘주의해서 보고’, ‘결론 보류’ 가운데 하나입니다. 이 예는 ‘주의해서 보고’였습니다. 공사 구간 주변의 영향은 분명했지만 네트워크 전체 총 지체의 차이는 시드 4개로 가려지지 않았기 때문입니다.</p>
+<p class="t15 i18n-en">The verdict is one of “Ready to report”, “Report with care” and “Do not conclude yet”. This one was “Report with care”: the impact around the work zone was clear, but four seeds could not settle the change in network-wide total delay.</p>
+<p class="t15 i18n-ko">위 대화의 결과로 만든 보고서입니다. <a href="sample-report.html?lang=ko" class="text-link">보고서 보기</a> · <a href="assets/sample-report/report-ko.pdf" class="text-link" download>PDF 내려받기 (1.4 MB)</a></p>
+<p class="t15 i18n-en">The report made from the conversation above: <a href="sample-report.html?lang=en" class="text-link">view the report</a> · <a href="assets/sample-report/report-en.pdf" class="text-link" download>download the PDF (1.1 MB)</a></p>
 </div>
-<figure><img class="shot" src="assets/img/assistant/report-sample.webp" width="2443" height="1165" loading="lazy" alt="영향 평가 리포트 견본의 표지, 검토 결과 요약, 교통 영향 분석 쪽 / Sample report pages (in Korean): cover, summary and impact analysis"></figure>
+<figure><img class="shot i18n-ko" src="assets/img/assistant/report-ko.webp" width="2489" height="1165" loading="lazy" alt="영향 검토 보고서의 표지, 검토 결과 요약, 교통 영향 분석 쪽"><img class="shot i18n-en" src="assets/img/assistant/report-en.webp" width="2489" height="1165" loading="lazy" alt="Report pages: cover, summary and traffic impact"></figure>
 </div>
 </section>
 
@@ -180,9 +185,9 @@
 <div class="step">
 <div class="step__copy">
 <h3><span class="i18n-ko">변경 카드</span><span class="i18n-en">Change cards</span></h3>
-<p class="t16 i18n-ko">앞의 대화에서 처음 실행한 결과는 공사 전과 후가 똑같았습니다. Assistant는 이 도로가 meso로 계산되고 있어서 차로 폐쇄가 반영되지 않았을 수 있다고 짚고, 공사 구간과 앞뒤 링크 7개를 micro로 바꾸자고 제안했습니다.</p>
+<p class="t16 i18n-ko">앞 대화에서 처음 실행한 결과는 공사 전과 후가 똑같았습니다. Assistant는 이 도로가 meso로 계산되고 있어서 차로 폐쇄가 반영되지 않았을 수 있다고 설명하고 공사 구간과 앞뒤 링크 7개를 micro로 바꾸자고 제안했습니다.</p>
 <p class="t16 i18n-en">Here the Assistant proposes lowering the speed limit on two links to 40 km/h. The links are numbered on the map, and the card lists every change.</p>
-<p class="t15 i18n-ko">바뀔 링크는 지도에 번호로 표시됩니다. Accept를 누르기 전까지는 화면에만 미리 적용되고, Discard를 누르면 원래대로 돌아갑니다.</p>
+<p class="t15 i18n-ko">바뀔 링크는 지도에 번호로 표시됩니다. Accept를 누르기 전까지는 화면에만 미리 적용됩니다. Discard를 누르면 원래대로 돌아갑니다.</p>
 <p class="t15 i18n-en">Until you press Accept the change is only applied on screen, and Discard puts everything back.</p>
 </div>
 <figure><img class="shot i18n-ko" src="assets/img/assistant/change-ko.webp" width="1040" height="776" loading="lazy" alt="링크 7개를 micro로 바꾸는 변경 카드와 지도의 번호 표시"><img class="shot i18n-en" src="assets/img/assistant/change-en.webp" width="1120" height="776" loading="lazy" alt="Change card lowering the speed limit on two links, with the links numbered on the map"></figure>
@@ -190,12 +195,12 @@
 <dl class="reqs reqs--wide">
 <div><dt><span class="i18n-ko">연쇄 변경</span><span class="i18n-en">Linked changes</span></dt><dd><span class="i18n-ko">한 편집 때문에 다른 입력도 바뀌어야 하면 따로 보여 주고 따로 받습니다. 예를 들어 링크를 나누면 신호 회전과 버스 노선의 링크 목록도 함께 바뀝니다.</span><span class="i18n-en">When one edit forces changes in other inputs, those are shown and accepted separately. Splitting a link, for example, also changes signal turns and the link lists of bus lines.</span></dd></div>
 <div><dt><span class="i18n-ko">저장</span><span class="i18n-en">Saving</span></dt><dd><span class="i18n-ko">받아들인 편집도 파일에 자동으로 저장하지 않습니다. 저장은 사용자가 합니다.</span><span class="i18n-en">Accepted edits are not saved to your files automatically. You save them.</span></dd></div>
-<div><dt><span class="i18n-ko">실행</span><span class="i18n-en">Runs</span></dt><dd><span class="i18n-ko">대화에서 처음 실행할 때 승인을 받고, 여러 시드를 돌리는 배치 실험은 매번 승인을 받습니다.</span><span class="i18n-en">The first run in a conversation asks for approval, and every batch of seeds asks again.</span></dd></div>
+<div><dt><span class="i18n-ko">실행</span><span class="i18n-en">Runs</span></dt><dd><span class="i18n-ko">대화에서 처음 실행할 때 승인을 받습니다. 여러 시드로 실행하는 배치 실험은 매번 승인을 받습니다.</span><span class="i18n-en">The first run in a conversation asks for approval, and every batch of seeds asks again.</span></dd></div>
 <div><dt><span class="i18n-ko">되돌리기</span><span class="i18n-en">Undo</span></dt><dd><span class="i18n-ko">받아들인 편집은 카드의 Undo나 편집기의 실행 취소로 되돌립니다.</span><span class="i18n-en">Undo an accepted edit from the card or with the editor's undo.</span></dd></div>
 </dl>
 </section>
 
-<!-- 명령: docs/assistant/commands/*.md 의 description 과 같다. /report 는 기능이 생기면 넣는다 -->
+<!-- 명령: docs/assistant/commands/*.md 의 description 과 같다 -->
 <section id="commands" class="sec">
 <div class="sec__row">
 <div class="sec__head">
@@ -206,13 +211,16 @@
 </div>
 </div>
 <dl class="reqs reqs--wide cmds">
+<div><dt>/build</dt><dd><span class="i18n-ko">장소 주변 도로망을 OpenStreetMap에서 만들고 실행할 수 있게 준비합니다.</span><span class="i18n-en">Build a road network around a place from OpenStreetMap, then make it ready to run.</span></dd></div>
 <div><dt>/summary</dt><dd><span class="i18n-ko">화면에 있는 결과의 핵심 지표를 카드로 보여 줍니다.</span><span class="i18n-en">A card with the key indicators of the result on screen.</span></dd></div>
 <div><dt>/bottleneck</dt><dd><span class="i18n-ko">지연이 가장 큰 링크를 골라 지도에 표시합니다.</span><span class="i18n-en">The most delayed links, marked on the map.</span></dd></div>
 <div><dt>/why</dt><dd><span class="i18n-ko">링크나 교차로가 막히는 원인을 막힘이 시작된 곳까지 따라가 찾습니다.</span><span class="i18n-en">The likely cause of congestion on a link or junction, traced back to where it starts.</span></dd></div>
 <div><dt>/compare</dt><dd><span class="i18n-ko">두 실행을 비교합니다. 따로 고르지 않으면 직전 실행과 지금 실행을 비교합니다.</span><span class="i18n-en">Compare two runs, by default the previous run and the current one.</span></dd></div>
 <div><dt>/run</dt><dd><span class="i18n-ko">화면의 네트워크를 실행하고 지표 카드를 보여 줍니다.</span><span class="i18n-en">Run the network on screen, then show its indicator card.</span></dd></div>
 <div><dt>/batch</dt><dd><span class="i18n-ko">시드를 바꿔 여러 번 실행하고 평균과 95% 구간을 보여 줍니다.</span><span class="i18n-en">Repeat the run with several seeds and report the mean and 95% interval.</span></dd></div>
-<div><dt>/closure</dt><dd><span class="i18n-ko">링크의 차로를 막았을 때 늘어나는 지연과 대기열 길이, 우회, 회복 시간을 구합니다. 입력 파일은 바꾸지 않습니다.</span><span class="i18n-en">The impact of closing lanes on a link: extra delay, queue reach, detours and recovery, with your inputs unchanged.</span></dd></div>
+<div><dt>/closure</dt><dd><span class="i18n-ko">링크에서 차로를 막았을 때 늘어나는 지연과 대기열 길이, 우회, 회복 시간을 구합니다. 입력 파일은 바꾸지 않습니다.</span><span class="i18n-en">The impact of closing lanes on a link: extra delay, queue reach, detours and recovery, with your inputs unchanged.</span></dd></div>
+<div><dt>/report</dt><dd><span class="i18n-ko">끝난 공사 영향 실험으로 영향 검토 보고서를 만듭니다. 표지와 목차, 장별 본문, 부록을 갖추고 PDF로 저장합니다.</span><span class="i18n-en">An impact review report of a finished closure experiment, with a cover, contents, chapters and an appendix, saved as PDF.</span></dd></div>
+<div><dt>/refine</dt><dd><span class="i18n-ko">항공사진을 판독해 차로 수와 회전 차로, 정지선을 고칩니다. 편집 화면에서 씁니다.</span><span class="i18n-en">Fix lane counts, turn pockets and stop lines from aerial imagery, in Edit.</span></dd></div>
 <div><dt>/stops</dt><dd><span class="i18n-ko">배차 간격이 가장 불규칙한 정류장을 찾습니다.</span><span class="i18n-en">Transit stops with the most irregular headways.</span></dd></div>
 <div><dt>/network</dt><dd><span class="i18n-ko">네트워크 규모와 신호, 노선, 시나리오를 카드로 보여 줍니다.</span><span class="i18n-en">A card with the network's size, signals, transit lines and scenarios.</span></dd></div>
 <div><dt>/howto</dt><dd><span class="i18n-ko">NextSIM에서 하려는 일을 단계별로 안내합니다.</span><span class="i18n-en">Step-by-step help for a task in NextSIM.</span></dd></div>
@@ -229,8 +237,8 @@
 <dl class="reqs">
 <div><dt><span class="i18n-ko">AI 연결</span><span class="i18n-en">AI provider</span></dt><dd><span class="i18n-ko">설정에서 Anthropic 또는 OpenAI를 고르고 API 키를 넣습니다. 키는 이 컴퓨터에만 저장됩니다.</span><span class="i18n-en">Choose Anthropic or OpenAI in the settings and enter your API key. The key stays on this computer.</span></dd></div>
 <div><dt><span class="i18n-ko">보내는 데이터</span><span class="i18n-en">Data sent</span></dt><dd><span class="i18n-ko">사용자가 쓴 글과 화면 상태, 결과 요약과 조회 결과, NextSIM 가이드 문서를 고른 제공자에게만 보냅니다. 네트워크 XML 같은 입력 파일 원본과 API 키는 보내지 않습니다.</span><span class="i18n-en">What you write, the screen state, result summaries and query results, and the NextSIM guides go to the provider you chose and nowhere else. Raw input files such as the network XML, and your API key, are not sent.</span></dd></div>
-<div><dt><span class="i18n-ko">비용</span><span class="i18n-en">Cost</span></dt><dd><span class="i18n-ko">제공자가 사용자의 API 계정에 쓴 만큼 청구합니다. AI를 부르지 않는 로컬 도움말 검색도 있습니다.</span><span class="i18n-en">The provider bills your API account for what you use. A local help search that does not call the AI is also available.</span></dd></div>
-<div><dt><span class="i18n-ko">여는 법</span><span class="i18n-en">Opening it</span></dt><dd><span class="i18n-ko">NextSIM 화면 위쪽의 어시스턴트 버튼을 누르거나 Ctrl+J를 누릅니다.</span><span class="i18n-en">Press the Assistant button at the top of the NextSIM screen, or Ctrl+J.</span></dd></div>
+<div><dt><span class="i18n-ko">비용</span><span class="i18n-en">Cost</span></dt><dd><span class="i18n-ko">제공자가 사용자 API 계정에 쓴 만큼 청구합니다. AI를 부르지 않는 로컬 도움말 검색도 있습니다.</span><span class="i18n-en">The provider bills your API account for what you use. A local help search that does not call the AI is also available.</span></dd></div>
+<div><dt><span class="i18n-ko">여는 법</span><span class="i18n-en">Opening it</span></dt><dd><span class="i18n-ko">NextSIM 화면 위쪽에 있는 어시스턴트 버튼을 누르거나 Ctrl+J를 누릅니다.</span><span class="i18n-en">Press the Assistant button at the top of the NextSIM screen, or Ctrl+J.</span></dd></div>
 </dl>
 </div>
 </section>
