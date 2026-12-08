@@ -543,7 +543,7 @@
 <a class="skip-link" href="#main-content"><span class="i18n-ko">본문 바로가기</span><span class="i18n-en">Skip to content</span></a>
 <div class="shell">
     <nav class="nav" id="docNav">
-        <div class="nav__brand"><span class="nav__logo"><img class="nav__logo-light" src="../assets/logo/NextSIM_horizontal_color_on-light.svg" alt="NextSIM" width="100" height="28"><img class="nav__logo-dark" src="../assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="100" height="28"></span><span class="nav__product"><span class="i18n-ko">입력 편집</span><span class="i18n-en">Input editing</span></span><small><span class="i18n-ko">사용자 가이드 · KAIST AIxMobility Lab</span><span class="i18n-en">User Guide · KAIST AIxMobility Lab</span></small></div>
+        <div class="nav__brand"><span class="nav__logo"><img class="nav__logo-light" src="../assets/logo/NextSIM_horizontal_color_on-light.svg" alt="NextSIM" width="100" height="28"><img class="nav__logo-dark" src="../assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="100" height="28"></span><span class="nav__product"><span class="i18n-ko">입력 편집</span><span class="i18n-en">Input editing</span></span><small><span class="i18n-ko">사용자 가이드 · KAIST AIxMobility Lab</span><span class="i18n-en">User guide · KAIST AIxMobility Lab</span></small></div>
         <a class="site-home" href="../index.html"><span class="i18n-ko">← NextSIM 홈페이지</span><span class="i18n-en">← NextSIM website</span></a>
         <div class="lang-switch" role="group" aria-label="Language / 언어">
             <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
@@ -604,12 +604,12 @@
     <main class="content" id="main-content" tabindex="-1">
         <div class="masthead">
             <h1><span class="i18n-ko">NextScenario 도로망·수요·시나리오 편집 가이드</span><span class="i18n-en">NextScenario Network, Demand and Scenario Editing Guide</span></h1>
-            <p class="i18n-ko"><a href="/nextsim/">NextScenario</a>의 왼쪽 흐름은 <strong>Network → Demand → Scenario → Experiment → Results</strong>입니다. Network는 도로·교차로, 신호, 시뮬레이션 모드, 시설과 대중교통 정류장·노선을 편집하는 단계입니다. Demand에서는 차량 OD·차종과 승객 OD를 편집하고 저장합니다. Scenario에서는 엔진 시나리오에 들어가는 시간·수요·신호 배정과 이벤트를 편집합니다. 시나리오 아래 실험을 열면 설정과 반복 시드, 각 실행 결과가 원래 식별자로 표시됩니다. 출처가 섞였거나 삭제된 설정은 별도 그룹에 남습니다.</p>
-            <p class="i18n-en">The left workflow in <a href="/nextsim/">NextScenario</a> is <strong>Network → Demand → Scenario → Experiment → Results</strong>.
+            <p class="i18n-ko"><a href="/nextsim/">NextSIM</a>의 왼쪽 흐름은 <strong>Network → Demand → Scenario → Run</strong>입니다. Network는 도로·교차로, 신호, 시뮬레이션 모드, 시설과 대중교통 정류장·노선을 편집하는 단계입니다. Demand에서는 차량 OD·차종과 승객 OD를 편집하고 저장합니다. Scenario에서는 엔진 시나리오에 들어가는 시간·수요·신호 배정과 이벤트를 편집합니다. Run에서는 빠른 단일 실행과 NextScenario 테스트를 돌리고 끝난 결과를 재생·비교합니다.</p>
+            <p class="i18n-en">The left workflow in <a href="/nextsim/">NextSIM</a> is <strong>Network → Demand → Scenario → Run</strong>.
                 Network edits roads and junctions, signals, simulation mode, facilities and transit stops and lines. Demand edits and saves vehicle OD, vehicle types and passenger OD. Scenario owns engine scenario time, demand and signal assignments, plus events.
-                Experiments show their exact settings, repeat seeds and runs under their source scenario; mixed or unlinked records remain in a separate group.</p>
-            <div class="tip i18n-ko">빠른 단일 실행은 시나리오 트리의 <strong>Quick simulation</strong>, 반복 실험은 <strong>Experiment</strong>, 과거 결과 재생·비교·내보내기는 <strong>Results</strong>에서 엽니다. Run/Edit 전환이나 실험의 Single/Compare 선택은 따로 없습니다. 탐색만으로는 실행이 취소되지 않습니다. 저장 실패나 검증 오류가 있으면 이동이 막힙니다. 도로망·수요를 저장해도 실험에 저장된 스냅샷은 그대로 남습니다.</div>
-            <div class="tip i18n-en">Use <strong>Quick simulation</strong> in the scenario tree for one run, <strong>Experiment</strong> for repeated tests, and <strong>Results</strong> for replay, comparison and export. There is no separate Run/Edit switch or Single/Compare experiment choice. Browsing does not cancel jobs. Failed saves or validation block navigation. Saving network or demand inputs does not overwrite saved experiment snapshots.</div>
+                Run starts quick simulations and NextScenario tests, and replays and compares finished results.</p>
+            <div class="tip i18n-ko">빠른 단일 실행은 <strong>Run → New run</strong>, 여러 시드·조건 반복은 <strong>Run → New test</strong>, 지난 결과의 재생·비교·내보내기는 Run의 실행 목록과 <strong>Result history</strong>에서 엽니다. 단계를 옮겨도 실행은 취소되지 않습니다. 저장 실패나 검증 오류가 있으면 이동이 막힙니다. 도로망·수요를 저장해도 이미 끝난 실행·테스트의 입력은 바뀌지 않습니다.</div>
+            <div class="tip i18n-en">Use <strong>Run → New run</strong> for one quick simulation, <strong>Run → New test</strong> to repeat over seeds or conditions, and the run list and <strong>Result history</strong> in Run for replay, comparison and export. Changing steps does not cancel jobs. Failed saves or validation block navigation. Saving network or demand inputs does not change the inputs of runs and tests that already finished.</div>
             <div class="meta">
                 <span class="chip"><span class="i18n-ko">브라우저 기반 (Chrome 권장)</span><span class="i18n-en">Browser based (Chrome recommended)</span></span>
                 <span class="chip"><span class="i18n-ko">파일 형식: XML · JSON</span><span class="i18n-en">Formats: XML · JSON</span></span>
@@ -625,14 +625,14 @@
             <ul class="i18n-ko">
                 <li><strong>네트워크 폴더</strong>: 시뮬레이션 한 세트에 필요한 입력 파일 묶음입니다. 한 번에 한 폴더를 편집합니다.</li>
                 <li><strong>워크스페이스</strong>: 각 입력 파일을 담당하며 같은 지도(네트워크 캔버스)를 공유합니다.</li>
-                <li><strong>다섯 단계</strong>: 기반 망은 Network, 수요는 Demand, 실행 시간·배정은 Scenario에서 편집합니다. Experiment에서 시나리오별 설정과 시드를 실행하고 Results에서 결과를 재생·비교합니다. 실험은 설정 → 실행 순서로 펼쳐집니다.</li>
+                <li><strong>네 단계</strong>: 기반 망은 Network, 수요는 Demand, 실행 시간·배정은 Scenario에서 편집합니다. Run에서 빠른 단일 실행이나 테스트(조건 × 시드)를 돌리고 끝난 결과를 재생·비교합니다.</li>
                 <li><strong>한국어 화면 용어</strong>: <strong>PT → 대중교통</strong>은 버스·TRT·트램·철도의 노선뿐 아니라 정류장 순서·배차간격·시각표·색상을 다룹니다. <strong>PT type → 대중교통 수단</strong>은 버스·TRT·트램을 구분합니다. 간선·지선 구분과는 다릅니다. <strong>Duration → 지속시간</strong>은 도로나 차량의 길이와 구별합니다. 신호의 <strong>TOD Schedule → 신호계획 시간대 배정(TOD)</strong>에서는 저장된 신호계획을 시간대에 배정합니다. 현시·주기·옵셋은 신호계획에서 편집합니다.</li>
                 <li><strong>OD 표 머리글</strong>: 차량 OD와 승객 OD 모두 <strong>Origin → 기점</strong>, <strong>Destination → 종점</strong>을 씁니다. 차량 OD의 기점은 차량이 들어오는 <strong>진입점</strong>, 종점은 나가는 <strong>진출점</strong>입니다. <strong>Origin source → 기점 진입점</strong>은 출발을 허용할 터미널을 고르는 기능이며 배경지도·건물 데이터의 <strong>Source → 출처</strong>와 다릅니다.</li>
             </ul>
             <ul class="i18n-en">
                 <li><strong>Network folder</strong>: the input files for one simulation. Edit one folder at a time.</li>
                 <li><strong>Workspace</strong>: owns an input file; all workspaces share the same map canvas.</li>
-                <li><strong>Five stages</strong>: edit infrastructure in Network, demand in Demand, and execution time and assignments in Scenario. Run scenario-specific settings and seeds in Experiment, then replay or compare in Results. Experiments expand into settings, then runs.</li>
+                <li><strong>Four steps</strong>: edit infrastructure in Network, demand in Demand, and execution time and assignments in Scenario. In Run, start a quick simulation or a test (conditions × seeds), then replay or compare the results.</li>
                 <li><strong>Korean screen terms</strong>: <strong>PT → 대중교통</strong> covers transit lines, stop sequences, dispatch intervals, timetables and colours. <strong>PT type → 대중교통 수단</strong> distinguishes bus, TRT and tram, not trunk and feeder routes. <strong>Duration → 지속시간</strong> means elapsed time, not physical length. <strong>TOD Schedule → 신호계획 시간대 배정(TOD)</strong> assigns saved signal plans to time blocks; phases, cycle and offset belong to the signal plan.</li>
                 <li><strong>OD table headers</strong>: both vehicle and passenger OD use <strong>Origin → 기점</strong> and <strong>Destination → 종점</strong>. Vehicle origins are entry terminals (진입점) and destinations are exit terminals (진출점). <strong>Origin source → 기점 진입점</strong> selects permitted origin terminals; the separate <strong>Source → 출처</strong> label identifies a basemap or building-data provider.</li>
             </ul>
@@ -642,7 +642,7 @@
             <h3><span class="i18n-ko">화면 구성</span><span class="i18n-en">Layout</span></h3>
             <ul class="i18n-ko">
                 <li><strong>상단바</strong>: NextSIM 홈, 현재 네트워크, 언어 선택과 저장 상태를 확인합니다. <strong>Save</strong>는 현재 입력을 저장합니다. <strong>Setup · Search · Assistant · Help</strong>는 공통 도구입니다. <strong>Activity</strong>에서는 사용자 작업과 실패를 최신순으로 봅니다. 자동 파일 로딩 기록은 접힌 Technical details 안에 있습니다.</li>
-                <li><strong>워크스페이스 줄</strong>: 지도 왼쪽에서 <strong>Network → Demand → Scenario → Experiment → Results</strong> 순서로 이동합니다. <strong>도로망</strong> 단계에는 <strong>도로·교차로 · 신호 · 시뮬레이션 모드</strong>, <strong>시설</strong>(검지기 · 노변 기지국), <strong>대중교통</strong>(정류장·역 · 노선·배차)이 있습니다. <strong>수요</strong> 단계에는 <strong>차량 OD · 차종 · 버스·트램 차종 · 승객 OD</strong>가 있습니다. 버스·트램 차종은 같은 차종 목록을 거르는 필터이므로 별도 입력이 없습니다. <strong>시나리오</strong>에서 시나리오와 이벤트를 편집합니다. 그룹 제목을 펼친 뒤 하위 항목을 선택합니다. 미저장 편집을 알리는 주황 점과 기존 단축키는 유지됩니다.</li>
+                <li><strong>워크스페이스 줄</strong>: 지도 왼쪽에서 <strong>Network → Demand → Scenario → Run</strong> 순서로 이동합니다. <strong>도로망</strong> 단계에는 <strong>도로·교차로 · 신호 · 시뮬레이션 모드</strong>, <strong>시설</strong>(검지기 · 노변 기지국), <strong>대중교통</strong>(정류장·역 · 노선·배차)이 있습니다. <strong>수요</strong> 단계에는 <strong>차량 OD · 차종 · 버스·트램 차종 · 승객 OD</strong>가 있습니다. 버스·트램 차종은 같은 차종 목록을 거르는 필터이므로 별도 입력이 없습니다. <strong>시나리오</strong>에서 시나리오와 이벤트를 편집합니다. 그룹 제목을 펼친 뒤 하위 항목을 선택합니다. 미저장 편집을 알리는 주황 점과 기존 단축키는 유지됩니다.</li>
                 <li><strong>Setup</strong>: 누르면 상단바는 그대로인 채 버튼 아래로 메뉴가 펼쳐집니다. <strong>Network</strong>에는 현재 네트워크 이름이 표시됩니다.
                     <ul>
                         <li>누르면 <strong>Network</strong> 창이 열려 네트워크 선택·추가·패키지 내보내기·다른 이름으로 저장·백업을 할 수 있습니다. 메뉴에서는 이 밖에도 <strong>Display</strong>(표시 옵션), 맨 아래 <strong>Language</strong>(화면 언어 <strong>English | 한국어</strong>, 기본 영어)를 고를 수 있습니다.</li>
@@ -666,7 +666,7 @@
             </ul>
             <ul class="i18n-en">
                 <li><strong>Top bar</strong> — NextSIM home, current network, language and save state. <strong>Save</strong> writes the current input; <strong>Setup · Search · Assistant · Help</strong> are shared tools. <strong>Activity</strong> lists user actions and failures newest first; automatic file-loading records stay under collapsed Technical details.</li>
-                <li><strong>Workspace rail</strong> — follow <strong>Network → Demand → Scenario → Experiment → Results</strong> left of the map. <strong>Network</strong> owns <strong>Roads &amp; junctions, Signals, Simulation mode</strong>, <strong>Facilities</strong> (Detectors, Roadside units) and <strong>Transit</strong> (Stops &amp; stations, Lines &amp; timetables). <strong>Demand</strong> owns <strong>Vehicle OD, Vehicle types, Transit vehicle types, Passenger OD</strong>. Transit vehicle types filter the same vehicle-type list rather than create a separate input. <strong>Scenario</strong> owns scenarios and events.
+                <li><strong>Workspace rail</strong> — follow <strong>Network → Demand → Scenario → Run</strong> left of the map. <strong>Network</strong> owns <strong>Roads &amp; junctions, Signals, Simulation mode</strong>, <strong>Facilities</strong> (Detectors, Roadside units) and <strong>Transit</strong> (Stops &amp; stations, Lines &amp; timetables). <strong>Demand</strong> owns <strong>Vehicle OD, Vehicle types, Transit vehicle types, Passenger OD</strong>. Transit vehicle types filter the same vehicle-type list rather than create a separate input. <strong>Scenario</strong> owns scenarios and events.
                     <ul>
                         <li>Only one group is expanded at a time. A group header only expands or collapses its children; select a child to open an editor. Existing keyboard shortcuts still work.</li>
                         <li>Unsaved workspaces show an orange dot.</li>
@@ -699,7 +699,7 @@
                 <li><strong>기억</strong>: 창별 위치·크기는 같은 탭의 세션에 기억되어 닫기·다시 열기·새로고침 뒤 복원됩니다. 좁은 화면에서는 창을 작업 영역 안으로 제한합니다. 화면이 다시 넓어지면 선호 크기로 돌아갑니다.</li>
                 <li><strong>닫기·포커스</strong>: 같은 열기 버튼을 다시 누르면 닫힙니다. 지도나 다른 창을 눌러도 닫히지 않습니다. 창을 누르면 앞으로 옵니다. X 또는 Esc는 포커스된 창 하나만 닫습니다. 열린 메뉴·모달이 Esc를 먼저 처리합니다.</li>
                 <li><strong>하단 창 독·최소화</strong>: 하단 독에서 현재 작업 단계에 열린 창을 고릅니다. 최소화한 창을 누르면 복원하고 열린 창을 누르면 앞으로 가져옵니다. 최소화는 닫기와 달라서 입력·선택·실행 상태, 창 위치·직접 정한 크기를 유지합니다.</li>
-                <li><strong>창 모아보기·메뉴</strong>: <kbd>Ctrl</kbd>+<kbd>`</kbd>로 모아보기를 열고 축소된 창을 선택해 앞으로 가져오거나 복원합니다. <kbd>Esc</kbd>로 모아보기를 닫습니다. 현재 보이는 Network·Demand·Scenario·Experiment·Results 단계별로 창을 묶습니다. 내장 NextScenario 창과 제공되는 미저장·실행 상태도 표시합니다. 개별 최소화·복원·닫기·내용 맞춤·<strong>위치 초기화</strong>는 독 항목의 우클릭 또는 <strong>…</strong> 메뉴에 있습니다. 위치 초기화를 해도 크기는 그대로입니다. <strong>창 정리</strong>는 현재 단계의 부모 화면·내장 창을 한 격자로 배치하고 그 크기를 직접 정한 크기로 기억합니다. <strong>모두 최소화</strong>·<strong>모두 닫기</strong>도 현재 단계에만 적용됩니다. 닫기는 기존 X와 같은 확인·정리 절차를 따릅니다.</li>
+                <li><strong>창 모아보기·메뉴</strong>: <kbd>Ctrl</kbd>+<kbd>`</kbd>로 모아보기를 열고 축소된 창을 선택해 앞으로 가져오거나 복원합니다. <kbd>Esc</kbd>로 모아보기를 닫습니다. 현재 보이는 Network·Demand·Scenario·Run 단계별로 창을 묶습니다. 내장 NextScenario 창과 제공되는 미저장·실행 상태도 표시합니다. 개별 최소화·복원·닫기·내용 맞춤·<strong>위치 초기화</strong>는 독 항목의 우클릭 또는 <strong>…</strong> 메뉴에 있습니다. 위치 초기화를 해도 크기는 그대로입니다. <strong>창 정리</strong>는 현재 단계의 부모 화면·내장 창을 한 격자로 배치하고 그 크기를 직접 정한 크기로 기억합니다. <strong>모두 최소화</strong>·<strong>모두 닫기</strong>도 현재 단계에만 적용됩니다. 닫기는 기존 X와 같은 확인·정리 절차를 따릅니다.</li>
                 <li><strong>미리보기·닫기 취소</strong>: 모아보기는 실제 창을 임시로 축소해 격자로 보여 주며 저장된 위치·크기는 그대로 둡니다. 창 선택·<kbd>Esc</kbd>·빈 곳 클릭으로 원래 화면에 돌아옵니다. 최소화한 창은 별도의 흐린 행에서 골라 복원합니다. 작업 영역 하단 중앙에 놓인 독은 입력을 가리지 않도록 공간을 예약합니다. <strong>…</strong>는 마우스를 올리거나 키보드 포커스가 있을 때 나타납니다. 모두 닫기는 창을 차례로 닫다가 미저장 확인에서 취소하면 멈춥니다.</li>
                 <li><strong>스크롤·겹침</strong>: 제목·탭·하단 작업은 고정하고 본문을 스크롤합니다. 긴 표는 보조 열부터 숨깁니다. 겹침 순서는 지도 → 지도 안 창 → Assistant·설정·팝오버 → 모달·토스트입니다. 창 포커스가 지도 전체를 앞으로 올리지는 않습니다.</li>
                 <li><strong>차로·다중 선택</strong>: 차로 표시 번호는 1부터 시작하지만 파일의 차로 ID·인덱스는 그대로입니다. 여러 항목은 한 줄 요약을 눌러 체크 목록에서 선택·해제합니다. 요약에는 개수 또는 이름이 나옵니다. None·All은 컨트롤별 의미를 따릅니다.</li>
@@ -712,7 +712,7 @@
                 <li><strong>Remember</strong>: per-window position and size survive close/reopen and same-tab reloads in session storage. Narrow workspaces clamp the window; widening restores its preferred size.</li>
                 <li><strong>Close / focus</strong>: activate the same opener again to toggle the window. Map clicks and other windows do not dismiss it. Clicking raises it; X or Esc closes only the focused window. Active menus and modal dialogs handle Esc first.</li>
                 <li><strong>Bottom window dock / minimize</strong>: select an open window for the current workspace step in the bottom dock. Selecting a minimized window restores it; selecting an open one raises and focuses it. Minimize does not close: edits, selection, running work, position and manually chosen size are retained.</li>
-                <li><strong>Window overview / menu</strong>: press <kbd>Ctrl</kbd>+<kbd>`</kbd> and select a scaled window to focus or restore it; <kbd>Esc</kbd> dismisses the overview. Windows are grouped by the currently visible Network, Demand, Scenario, Experiment or Results step, including embedded NextScenario windows and available unsaved/running status. Use a dock entry's right-click or <strong>…</strong> menu to minimize/restore, close, fit content or <strong>Reset position</strong>; resetting position does not change size. <strong>Arrange windows</strong> tiles the current step's parent and embedded windows together in one grid and remembers those sizes as manually chosen. <strong>Minimize all</strong> and <strong>Close all</strong> use the same current-step scope; closing follows the existing X's confirmation and cleanup.</li>
+                <li><strong>Window overview / menu</strong>: press <kbd>Ctrl</kbd>+<kbd>`</kbd> and select a scaled window to focus or restore it; <kbd>Esc</kbd> dismisses the overview. Windows are grouped by the currently visible Network, Demand, Scenario or Run step, including embedded NextScenario windows and available unsaved/running status. Use a dock entry's right-click or <strong>…</strong> menu to minimize/restore, close, fit content or <strong>Reset position</strong>; resetting position does not change size. <strong>Arrange windows</strong> tiles the current step's parent and embedded windows together in one grid and remembers those sizes as manually chosen. <strong>Minimize all</strong> and <strong>Close all</strong> use the same current-step scope; closing follows the existing X's confirmation and cleanup.</li>
                 <li><strong>Preview / cancel closing</strong>: overview temporarily scales the actual windows into a grid without changing saved position or size. Select a window, press <kbd>Esc</kbd> or click empty space to return. Select a minimized window from the separate dimmed row to restore it. The dock is centred at the workspace bottom and reserves space so it does not cover inputs; <strong>…</strong> appears on hover or keyboard focus. Close all processes windows sequentially and stops if an unsaved-change confirmation is cancelled.</li>
                 <li><strong>Scroll / layers</strong>: titles, tabs and action footers stay fixed while content scrolls; secondary table columns hide first. Layer order is map → canvas windows → Assistant/settings/popovers → modals/toasts. Focusing a window never raises the whole map above body panels.</li>
                 <li><strong>Lanes / multiple selection</strong>: displayed lanes start at 1; stored IDs and indices do not change. Open the one-line multi-select summary to check or uncheck items in a checklist. The summary shows names or a count; None and All retain each control's meaning.</li>
@@ -854,7 +854,7 @@
                 </li>
                 <li><strong>Import network package</strong>: 전달받은 네트워크 패키지(<span class="mono">.zip</span>)로 네트워크를 추가합니다(<a href="#packages">패키지와 다른 이름으로 저장</a>).</li>
             </ul>
-            <p class="i18n-ko">추가 후 Network에서 검증·저장하고 Demand와 Scenario의 배정을 확인한 뒤 Quick simulation 또는 Experiment에서 실행합니다.</p>
+            <p class="i18n-ko">추가 후 Network에서 검증·저장하고 Demand와 Scenario의 배정을 확인한 뒤 Run에서 실행합니다.</p>
             <p class="i18n-en"><strong>Setup → Network → Add network</strong> (or <strong>Add network</strong> on the empty screen) chooses how to create or import a network. Creation uses a new folder rather than overwriting an existing name.</p>
             <ul class="i18n-en">
                 <li><strong>New network folder</strong> — give it a name and you get a folder with a set of empty
@@ -876,7 +876,7 @@
                 <li><strong>Import network package</strong> — add a network from a package file
                     (<span class="mono">.zip</span>) you received (<a href="#packages">Packages &amp; Save as</a>).</li>
             </ul>
-            <p class="i18n-en">After adding, validate and save in Network, check Demand and Scenario assignments, then use Quick simulation or Experiment.</p>
+            <p class="i18n-en">After adding, validate and save in Network, check Demand and Scenario assignments, then start it in Run.</p>
 
             <div class="warn i18n-ko"><strong>주의.</strong> 저장하지 않은 변경이 있는 상태로 페이지를 닫거나 새로고침하면 브라우저가 한 번 더 확인을 요청합니다. 다른 네트워크를 열 때는 저장하지 않은 워크스페이스를 알려 주는 <strong>Unsaved changes</strong> 창이 나타납니다. 이 창에서 <strong>Cancel</strong> · <strong>Discard</strong> · <strong>Save all</strong> 중에 고릅니다.</div>
             <div class="warn i18n-en"><strong>Note.</strong> Closing or reloading the page with unsaved changes
@@ -889,15 +889,17 @@
             <h2><span class="i18n-ko">저장한 입력으로 실행</span><span class="i18n-en">Run saved inputs</span></h2>
             <ol class="steps i18n-ko">
                 <li><strong>Save</strong>로 현재 입력을 저장하거나 <strong>Save all</strong>로 전체를 저장합니다. Network가 먼저 저장됩니다. 실패한 입력이 있으면 그 검증 문제를 고칩니다.</li>
-                <li><strong>Scenario</strong>에서 시간·수요·신호·옵션과 이벤트를 확인합니다. 트리의 <strong>Quick simulation</strong>은 빠른 한 번 실행, <strong>Experiment</strong>는 저장된 설정과 반복 시드를 사용합니다.</li>
-                <li><strong>시나리오 → 실험 → 설정 → 실행</strong>에서 실험을 엽니다. 입력 저장은 이전 실험 스냅샷이나 결과를 덮어쓰지 않으므로 설정이 의도한 입력을 사용하는지 확인합니다.</li>
-                <li><strong>Results</strong>에서 재생·설정/실행 비교·내보내기를 엽니다. 화면 이동이나 창 닫기는 실행 작업을 취소하지 않습니다.</li>
+                <li><strong>Scenario</strong>에서 시간·수요·신호·옵션과 이벤트를 확인합니다.</li>
+                <li><strong>Run</strong>의 <strong>New run</strong>은 빠른 한 번 실행, <strong>New test</strong>는 조건과 반복 시드를 쓰는 테스트입니다.</li>
+                <li>입력을 저장해도 이미 끝난 실행·테스트의 입력이나 결과는 바뀌지 않습니다. 테스트를 다시 돌리기 전에 의도한 입력을 쓰는지 확인합니다.</li>
+                <li><strong>Run</strong>의 실행 목록과 <strong>Result history</strong>에서 재생·비교·내보내기를 엽니다. 화면 이동이나 창 닫기는 실행 작업을 취소하지 않습니다.</li>
             </ol>
             <ol class="steps i18n-en">
                 <li><strong>Save</strong> writes the current input; <strong>Save all</strong> writes all changed inputs, Network first. Resolve validation failures before continuing.</li>
-                <li>In <strong>Scenario</strong>, check Time, Demand, Signal, Options and events. <strong>Quick simulation</strong> is for one quick run; <strong>Experiment</strong> uses saved settings and repeat seeds.</li>
-                <li>Open <strong>scenario → experiment → setting → run</strong>. Saving inputs does not overwrite earlier experiment snapshots or results; ensure the setting uses the intended inputs.</li>
-                <li>Use <strong>Results</strong> for replay, setting/run comparison and export. Navigation or closing a window does not cancel jobs.</li>
+                <li>In <strong>Scenario</strong>, check Time, Demand, Signal, Options and events.</li>
+                <li>In <strong>Run</strong>, <strong>New run</strong> starts one quick simulation; <strong>New test</strong> runs conditions over repeat seeds.</li>
+                <li>Saving inputs does not change the inputs or results of runs and tests that already finished. Before running a test again, check that it uses the intended inputs.</li>
+                <li>Use the run list and <strong>Result history</strong> in <strong>Run</strong> for replay, comparison and export. Navigation or closing a window does not cancel jobs.</li>
             </ol>
             <p class="i18n-ko">미저장 확인창에서는 취소·버리기·저장 후 이동을 선택합니다. 취소·Esc를 누르면 현재 화면에 남습니다. 저장·검증 실패도 이동을 막습니다. 자세한 실행·재생은 <a href="visualizer-guide.html">실행·결과 가이드</a>를 참고하세요.</p>
             <p class="i18n-en">When an unsaved-changes dialog appears, cancel, discard or save before continuing. Cancel/Esc keeps the current view; save or validation failure also blocks navigation. See the <a href="visualizer-guide.html">simulation and results guide</a>.</p>
@@ -1098,7 +1100,7 @@
             <div class="tablewrap i18n-ko"><table>
                 <tr><th>도구</th><th>키</th><th>사용법</th></tr>
                 <tr><td><strong>Select</strong></td><td><kbd>V</kbd></td>
-                    <td>노드·링크를 클릭하면 <strong>그것만 선택</strong>됩니다. <kbd>Shift</kbd>(또는 <kbd>Ctrl</kbd>)를 누른 채 클릭하면 기존 선택에 더하거나 뺍니다. 지도의 빈 곳을 클릭하면 선택이 풀립니다. 빈 곳에서 <strong>드래그하면 박스 선택</strong>으로 사각형에 걸친 링크와 노드를 한 번에 선택합니다. <kbd>Shift</kbd>+드래그하면 기존 선택에 추가합니다. <kbd>Ctrl</kbd>+<kbd>A</kbd>는 모든 링크와 노드(터미널 제외)를 고릅니다. 여러 객체가 겹친 곳을 클릭하면 무엇을 고를지 묻는 작은 목록이 뜹니다. 링크를 선택한 상태에서 <kbd>1</kbd>–<kbd>9</kbd>를 누르면 차로 수가 바뀝니다.</td></tr>
+                    <td>노드·링크를 클릭하면 <strong>그것만 선택</strong>됩니다. <kbd>Shift</kbd>(또는 <kbd>Ctrl</kbd>)를 누른 채 클릭하면 기존 선택에 더하거나 뺍니다. 지도의 빈 곳을 클릭하면 선택이 풀립니다. 빈 곳에서 <strong>드래그하면 박스 선택</strong>으로 사각형에 걸친 링크와 노드를 한 번에 선택합니다. <kbd>Shift</kbd>+드래그하면 기존 선택에 추가합니다. <kbd>Ctrl</kbd>+<kbd>A</kbd>는 모든 링크와 노드(터미널 제외)를 고릅니다. 여러 객체가 겹친 곳을 클릭하면 무엇을 고를지 묻는 작은 목록이 뜹니다. 같은 목록은 Delete·Split·Stop line·Shape 도구와 오른쪽 클릭 메뉴, 그리고 다른 워크스페이스에서 링크를 고를 때(차종 허용, OD, 버스 노선, 이벤트 도로, 검지기·정류장 배치)도 뜹니다. 링크를 선택한 상태에서 <kbd>1</kbd>–<kbd>9</kbd>를 누르면 차로 수가 바뀝니다.</td></tr>
                 <tr><td><strong>Node</strong></td><td><kbd>N</kbd></td>
                     <td>선택 상태에 따라 세 가지로 동작합니다. <strong>노드를 2개 이상 선택</strong>해 두었으면 노드를 병합합니다. <strong>링크를 선택</strong>해 두었으면 그 끝점들을 묶어 교차로 노드를 만듭니다. 선택한 것이 없으면 노드 생성 모드로 들어가 지도를 클릭한 자리에 노드를 놓습니다. 선택과 관계없이 링크 기반 생성만 하려면 <kbd>Ctrl</kbd>+<kbd>N</kbd>을 누릅니다. 링크가 하나도 붙지 않은 노드는 지도에 점으로 보입니다.</td></tr>
                 <tr><td><strong>Link</strong></td><td><kbd>L</kbd></td>
@@ -1119,7 +1121,7 @@
                 <tr><td><strong>Crosswalk</strong></td><td><kbd>K</kbd></td>
                     <td>링크를 클릭하면 횡단보도가 놓입니다. 횡단보도는 클릭해 선택한 뒤 인스펙터에서 폭과 위치를 고칩니다. 선택한 횡단보도는 끌어서 옮기거나 <kbd>Del</kbd>로 지웁니다.</td></tr>
                 <tr><td><strong>Delete</strong></td><td><kbd>D</kbd></td>
-                    <td>클릭한 링크나 노드를 삭제하는 모드입니다. 삭제는 <kbd>Ctrl</kbd>+<kbd>Z</kbd>로 되돌립니다. 커넥션이 많은 교차로 노드는 한 번 확인합니다. 도로는 남고 그 끝이 터미널 노드가 됩니다. 선택해 둔 항목을 지울 때는 <kbd>Del</kbd> 키가 더 빠릅니다.</td></tr>
+                    <td>클릭한 링크나 노드를 삭제하는 모드입니다. 여러 객체가 겹친 곳을 클릭하면 Select처럼 무엇을 지울지 묻는 목록이 뜹니다. 삭제는 <kbd>Ctrl</kbd>+<kbd>Z</kbd>로 되돌립니다. 커넥션이 많은 교차로 노드는 한 번 확인합니다. 도로는 남고 그 끝이 터미널 노드가 됩니다. 선택해 둔 항목을 지울 때는 <kbd>Del</kbd> 키가 더 빠릅니다.</td></tr>
                 <tr><td><strong>Conflict</strong></td><td><kbd>W</kbd></td>
                     <td>상충·통행우선권 편집기입니다. 교차로 노드를 클릭하면 전용 패널이 열립니다.
                         자세한 내용은 <a href="#conflict">아래 절</a>을 참고하세요.</td></tr>
@@ -1132,7 +1134,9 @@
                         map clears the selection. <strong>Drag on empty space to box-select</strong> every link and
                         node the rectangle touches; <kbd>Shift</kbd>+drag adds to the existing selection.
                         <kbd>Ctrl</kbd>+<kbd>A</kbd> selects every link and node (terminals excluded). Where
-                        several objects overlap, a small list asks which one you meant. With links selected,
+                        several objects overlap, a small list asks which one you meant. The same list appears in the Delete, Split,
+                        Stop line and Shape tools, in the right-click menu, and wherever another workspace picks a link
+                        (mode permissions, OD, bus lines, event roads, detector and stop placement). With links selected,
                         <kbd>1</kbd>–<kbd>9</kbd> sets the lane count.</td></tr>
                 <tr><td><strong>Node</strong></td><td><kbd>N</kbd></td>
                     <td>Three-way: with <strong>2+ nodes selected</strong> it merges them; with
@@ -1178,7 +1182,7 @@
                     <td>Click a link to place a crosswalk. Click a crosswalk to select it and edit its width and position in
                         the inspector, drag it to move it, and press <kbd>Del</kbd> to remove it.</td></tr>
                 <tr><td><strong>Delete</strong></td><td><kbd>D</kbd></td>
-                    <td>Click-to-delete mode (<kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes). A junction node with many connections asks
+                    <td>Click-to-delete mode (<kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes). Where several objects overlap, a short list asks which one to delete, as in Select. A junction node with many connections asks
                         once first; its roads stay and their ends become terminal nodes. To remove things you already
                         selected, <kbd>Del</kbd> is quicker.</td></tr>
                 <tr><td><strong>Conflict</strong></td><td><kbd>W</kbd></td>
@@ -1552,7 +1556,8 @@
                 <li>지도 위 검증 마커는 5초 뒤 흐려지지만 목록은 남습니다. 배지 옆 <strong>×</strong> 또는 <kbd>Esc</kbd>로 바로 숨길 수도 있습니다.</li>
             </ul>
             <ul class="i18n-ko">
-                <li><strong>교차로 위의 터미널</strong>: 터미널이 교차로 외곽선 안에 놓였는데 그 교차로에 이어져 있지 않으면 차가 지나가지 못하므로 경고합니다. <strong>Connect to junction</strong> 버튼이 같은 교차로의 터미널들을 한 번에 잇습니다. OD 기·종점인 터미널은 잇지 않으니 터미널을 옮기거나 OD 행을 먼저 고치세요.</li>
+                <li><strong>교차로 위의 터미널</strong>: 터미널이 교차로 외곽선 안에 놓였는데 그 교차로에 이어져 있지 않으면 차가 지나가지 못하므로 경고합니다. <strong>Connect to junction</strong> 버튼이 같은 교차로의 터미널들을 한 번에 잇습니다. OD 기·종점인 터미널은 잇지 않으니 터미널을 옮기거나 OD 행을 먼저 고치세요. 교차로에서 그 링크로 이어지는 길이 유턴뿐인 터미널(양방향 도로 끝의 출발·도착점)은 정상이라 경고하지 않습니다.</li>
+                <li><strong>짧은 진입 링크</strong>: 터미널에서 나오는 링크가 21 m(차로당 3대)보다 짧으면 차가 소스에서 기다리므로 경고합니다. <strong>Lengthen to 21 m</strong>는 교차로 쪽은 그대로 두고 터미널 쪽 끝을 바깥으로 늘립니다. 양방향 도로의 반대쪽 링크도 같은 만큼 늘어납니다. 여러 개면 위쪽 <strong>Lengthen all</strong>로 한 번에 늘릴 수 있고, Ctrl+Z로 되돌립니다.</li>
                 <li><strong>다른 탭의 끊긴 참조</strong>: 목록에는 mode.xml에 있지만 네트워크에 없는 링크, 없는 노드의 신호, 없는 커넥션을 가리키는 turn, 없는 링크를 쓰는 정류장·노선도 나옵니다. 줄마다 바로 고치는 버튼(예: <em>Remove from mode.xml</em>)이나 그 탭을 여는 버튼이 있습니다. 고친 탭은 저장하지 않은 상태가 됩니다.</li>
                 <li><strong>보행망</strong>: 끊어진 조각과 보도에서 먼 정류장(<a href="#sidewalks">보도와 횡단보도</a>).</li>
             </ul>
@@ -1568,7 +1573,8 @@
             <ul class="i18n-en">
                 <li><strong>Terminals on a junction</strong> — a terminal inside a junction's outline that is not joined to it lets no
                     vehicle through, so it is flagged. <strong>Connect to junction</strong> joins the terminals at that junction in one
-                    go. Terminals that are OD origins or destinations are not joined; move the terminal or change the OD rows first.</li>
+                    go. Terminals that are OD origins or destinations are not joined; move the terminal or change the OD rows first. A terminal that only a U-turn could join (the end of a two-way road) is normal and is not flagged.</li>
+                <li><strong>Short entry links</strong> — a link leaving a terminal that is shorter than 21 m (3 vehicles per lane) makes vehicles wait at the source. <strong>Lengthen to 21 m</strong> keeps the junction end and moves the terminal end outward; the opposite link of a two-way road grows by the same amount. <strong>Lengthen all</strong> at the top fixes every one at once; Ctrl+Z undoes it.</li>
                 <li><strong>References from other tabs</strong> — links listed in mode.xml but missing from the network, signals on
                     missing nodes, turns naming missing connections, and stops or lines on missing links. Each row has a fix button
                     (such as <em>Remove from mode.xml</em>) or a button that opens that tab; a fixed tab becomes unsaved.</li>
@@ -1582,7 +1588,7 @@
                 <tr><th>파일</th><th>Network 저장 시 변경</th></tr>
                 <tr><td class="mono">mode.xml</td><td>지운 링크를 빼고 새 링크는 모든 시간대에 micro로 넣습니다.</td></tr>
                 <tr><td class="mono">signal.xml</td><td>지운 노드의 신호를 빼고 없어진 커넥션을 회전에서 뺍니다. 그래서 빈 회전은 현시에서도 뺍니다.</td></tr>
-                <tr><td class="mono">odmatrix.xml</td><td>지운 터미널과 같은 자리(1&nbsp;m 안)에 남은 터미널이 있으면 행을 그쪽으로 옮기고 없으면 행을 지웁니다. 행을 옮겨 같은 쌍이 생기면 수요를 합칩니다. Allowed Sources 목록도 같은 규칙으로 고칩니다.</td></tr>
+                <tr><td class="mono">odmatrix.xml</td><td>지운 터미널과 같은 자리(1&nbsp;m 안)에 남은 터미널이 있으면 행을 그쪽으로 옮기고 없으면 행을 지웁니다. 행을 옮겨 같은 쌍이 생기면 수요를 합칩니다. Origins 목록도 같은 규칙으로 고칩니다.</td></tr>
                 <tr><td class="mono">detector.xml · events.xml</td><td>지운 링크 위 검지기와 이벤트를 빼거나 줄입니다.</td></tr>
                 <tr><td class="mono">roadPTline.xml · roadStation.xml</td><td>지운 링크를 지나던 버스 노선은 커넥션을 따라 가장 짧은 길로 돌아가게 고칩니다. 지운 링크 위 정류장은 20&nbsp;m 안의 가장 가까운 도로로 옮깁니다. 첫·끝 링크가 지워졌거나 돌아갈 길이 없으면 노선을 그대로 두고 알립니다. 이런 노선은 Validate 목록에 남습니다.</td></tr>
             </table></div>
@@ -1593,7 +1599,7 @@
                 <tr><th>File</th><th>Changes when Network is saved</th></tr>
                 <tr><td class="mono">mode.xml</td><td>deleted links are removed; new links are added as micro in every period.</td></tr>
                 <tr><td class="mono">signal.xml</td><td>signals on deleted nodes are removed and deleted connections are taken out of their turns; a turn left empty is taken out of the phases too.</td></tr>
-                <tr><td class="mono">odmatrix.xml</td><td>rows of a deleted terminal move to a terminal left at the same place (within 1&nbsp;m), merging demand when the pair already exists; otherwise the rows are removed. The Allowed Sources list follows the same rule.</td></tr>
+                <tr><td class="mono">odmatrix.xml</td><td>rows of a deleted terminal move to a terminal left at the same place (within 1&nbsp;m), merging demand when the pair already exists; otherwise the rows are removed. The Origins list follows the same rule.</td></tr>
                 <tr><td class="mono">detector.xml, events.xml</td><td>detectors and events on deleted links are removed or trimmed.</td></tr>
                 <tr><td class="mono">roadPTline.xml, roadStation.xml</td><td>bus lines that used a deleted link are rerouted along the shortest path over the connections, and stops on a deleted link move to the nearest road within 20&nbsp;m. A line whose first or last link was deleted, or that has no way around, is left as it is, reported, and kept in the Validate list.</td></tr>
             </table></div>
@@ -2118,7 +2124,7 @@
                 <li><strong>Add RSU</strong>를 켜고 지도에서 교차로를 클릭하면 RSU가 생기고 다시 클릭하면 빠집니다. <kbd>Esc</kbd>로 끝냅니다. <strong>At each signalized junction</strong>는 신호 교차로마다 RSU를 둡니다. 이 기능은 Signal 탭을 한 번 연 뒤에 쓸 수 있습니다.</li>
                 <li><strong>커버 범위</strong>: 엔진과 같은 규칙으로, 교차로로 들어오는 링크에서 거슬러 올라가며 범위(config_v2x.json의 거리, 없으면 기본 300&nbsp;m) 안의 링크를 지도에 표시합니다. 메시지는 micro 링크에만 닿으므로 meso 링크는 따로 구분해 보여 줍니다.</li>
                 <li>목록은 이름과 교차로 ID를 별도 열로 표시합니다. 선택 인스펙터에서 접근로를 거슬러 잰 <strong>통신 반경</strong>과 계산된 micro 도로의 총 <strong>도달 길이</strong>를 구별해 확인합니다. 지도 이동·Remove RSU도 여기 있습니다.</li>
-                <li>준비 상태에서 V2X 설정·시나리오 활성 여부·장착 차량·도달 범위를 점검합니다. 실패 사유는 요약과 해당 RSU 행에 나타납니다. 커버리지 요약을 누르면 문제가 있는 첫 RSU로 지도를 이동합니다. 실험은 왼쪽 Experiment에서 엽니다. 저장된 실험 범위는 도로망 원본과 구분합니다.</li>
+                <li>준비 상태에서 V2X 설정·시나리오 활성 여부·장착 차량·도달 범위를 점검합니다. 실패 사유는 요약과 해당 RSU 행에 나타납니다. 커버리지 요약을 누르면 문제가 있는 첫 RSU로 지도를 이동합니다. 테스트는 Run의 <strong>New test</strong>에서 엽니다. 테스트에 저장된 범위는 도로망 원본과 구분합니다.</li>
                 <li>RSU 안테나와 Guide·ToC 구간 표시 여부는 시설 창이 아니라 지도의 표시 메뉴에서 바꿉니다.</li>
             </ul>
             <p class="i18n-en">An RSU is a junction unit that sends V2X messages. It is stored as the node's
@@ -2131,7 +2137,7 @@
                     range (the distance in config_v2x.json, 300&nbsp;m by default) are drawn on the map. Messages reach only micro
                     links, so meso links are marked separately.</li>
                 <li>The list separates Name and Junction ID. The inspector distinguishes communication radius measured upstream along approaches from the computed total covered micro-road length, with map focus and Remove RSU.</li>
-                <li>Readiness checks V2X settings, scenario activation, equipped vehicles and coverage. Summaries identify failed checks and mark affected RSU rows; clicking the coverage summary focuses the first affected RSU. Open experiments in the rail and distinguish saved experiment ranges from network defaults.</li>
+                <li>Readiness checks V2X settings, scenario activation, equipped vehicles and coverage. Summaries identify failed checks and mark affected RSU rows; clicking the coverage summary focuses the first affected RSU. Open tests with <strong>New test</strong> in Run, and distinguish ranges saved in a test from network defaults.</li>
                 <li>RSU antennas and Guide/ToC sections are toggled in the map's display menu, not in the Facilities window.</li>
             </ul>
         </section>
@@ -2166,15 +2172,15 @@
                 <tr><th>상단 중앙 도구</th><th>동작 / 구성</th></tr>
                 <tr><td>Reload</td><td>파일 다시 불러오기</td></tr>
                 <tr><td>Add row</td><td>빈 수요 행 추가</td></tr>
-                <tr><td>Origin source</td><td>Select source link · Clear · 현재 제약 상태 배지</td></tr>
-                <tr><td>Demand point</td><td>지점 수 · 점검 단추 · Regenerate (<a href="#od-points">설명</a>)</td></tr>
+                <tr><td>Origins</td><td>고른 진입점 수(Any road end = 제한 없음) · Pick on map(고른 뒤에는 Edit on map) · 제한이 있을 때만 Clear</td></tr>
+                <tr><td>Demand points</td><td>지점 수 · 점검 단추(No issues 또는 확인할 개수). 점검 창 맨 아래에 Regenerate (<a href="#od-points">설명</a>)</td></tr>
             </table></div>
             <div class="tablewrap i18n-en"><table>
                 <tr><th>Top-centre tool</th><th>Action / contents</th></tr>
                 <tr><td>Reload</td><td>Reload the file</td></tr>
                 <tr><td>Add row</td><td>Add an empty demand row</td></tr>
-                <tr><td>Origin source</td><td>Select source link · Clear · current constraint badge</td></tr>
-                <tr><td>Demand point</td><td>Point count · check button · Regenerate (<a href="#od-points">details</a>)</td></tr>
+                <tr><td>Origins</td><td>Picked count (Any road end = no limit) · Pick on map (Edit on map once some are picked) · Clear, shown only while a limit is set</td></tr>
+                <tr><td>Demand points</td><td>Point count · check button (No issues, or how many to check). Regenerate sits at the bottom of the check window (<a href="#od-points">details</a>)</td></tr>
             </table></div>
 
             <h3><span class="i18n-ko">행렬(시간대) 관리</span><span class="i18n-en">Managing time-slice matrices</span></h3>
@@ -2186,8 +2192,9 @@
                     첨두/비첨두 프로파일을 만들 때 편리합니다.</li>
                 <li><strong>Delete</strong>: 현재 행렬을 삭제합니다. 저장하기 전이라면 <kbd>Ctrl</kbd>+<kbd>Z</kbd>로 복구할 수 있습니다.</li>
                 <li><strong>Start time / Duration(min)</strong>: <em>label only</em> 표시대로 엔진이 읽지 않는 메모입니다. 어떤 행렬을 쓸지는 시나리오가 정하고(아래) 언제 흐를지는 시나리오의 시간 창이 정합니다. 교통량은 그 시간 동안의 시간당 대수입니다.</li>
-                <li><strong>Filter</strong>: source/sink ID로 표를 걸러 봅니다. 행이 수만 개일 때 유용합니다.</li>
-                <li><strong>입력 점검</strong>: 제목 옆 요약은 선택한 행렬의 전체 행 수와 차종별 교통량 합계(veh/h)입니다. 다른 행렬을 합산하거나 표시용 지속시간으로 대수를 계산하지 않습니다. <strong>Review rows</strong>에서 오류 행·수요 0인 행을 고릅니다. 기본 정렬은 숫자를 구분하는 기점 ID → 종점 ID 순이며 <strong>행 정렬</strong> 아이콘의 체크 메뉴에서 기점 ID·종점 ID·수요 큰 순·수요 작은 순을 고를 수 있습니다. 정렬은 화면에만 적용됩니다. 메뉴가 열린 상태에서도 <strong>행렬</strong> 탭을 한 번 누르면 전환됩니다. 선택 행은 중립색 배경과 글자 굵기로 구분합니다. 오류 행 아래에는 중복 OD·터미널 방향 오류 같은 이유가 표시되며 긴 설명은 마우스를 올려 전부 확인할 수 있습니다.</li>
+                <li><strong>지도 번호</strong>: 기점·종점 칸 앞의 파란 번호는 지도의 수요 지점 번호와 같습니다. 행에 마우스를 올리면 지도에서 두 지점이 이어집니다. V2X 칸은 On·By type(차종 설정)·Off로만 보이고, 누르면 그 행을 열어 스위치를 바꿉니다.</li>
+                <li><strong>Filter</strong>: 지도 번호(예: 54)를 넣으면 그 수요 지점에서 출발하거나 도착하는 행을, 다섯 자리 이상의 숫자는 터미널 ID를 찾습니다. 행이 수만 개일 때 유용합니다.</li>
+                <li><strong>입력 점검</strong>: 제목 옆 요약은 선택한 행렬의 전체 행 수와 차종별 교통량 합계(veh/h)입니다. 다른 행렬을 합산하거나 표시용 지속시간으로 대수를 계산하지 않습니다. <strong>Review rows</strong>에서 오류 행·수요 0인 행을 고릅니다. 기본 정렬은 기점의 지도 번호 → 종점의 지도 번호 순(번호가 없으면 터미널 ID 순)이며 <strong>행 정렬</strong> 아이콘의 체크 메뉴에서 기점·종점·수요 큰 순·수요 작은 순을 고를 수 있습니다. 정렬은 화면에만 적용됩니다. 메뉴가 열린 상태에서도 <strong>행렬</strong> 탭을 한 번 누르면 전환됩니다. 선택 행은 중립색 배경과 글자 굵기로 구분합니다. 오류 행 아래에는 중복 OD·터미널 방향 오류 같은 이유가 표시되며 긴 설명은 마우스를 올려 전부 확인할 수 있습니다.</li>
             </ul>
             <ul class="i18n-en">
                 <li><strong>New</strong> — opens the <a href="#od-new">new-matrix dialog</a> (empty or randomly generated).</li>
@@ -2196,9 +2203,10 @@
                 <li><strong>Delete</strong> — removes the current matrix (<kbd>Ctrl</kbd>+<kbd>Z</kbd> restores it before you save).</li>
                 <li><strong>Start time / Duration [min]</strong> — marked <em>label only</em>: the engine does not read them. The
                     scenario picks the matrix (below) and its time window decides when the flows run; flows are veh/h over that window.</li>
-                <li><strong>Filter</strong> — narrows the table by source/sink ID; useful with tens of thousands of rows.</li>
+                <li><strong>Map numbers</strong> — the blue number before each origin and destination is the demand point number on the map. Hovering a row joins its two points on the map. The V2X column reads On, By type (set by the vehicle type) or Off; click it to open the row and change the switch.</li>
+                <li><strong>Filter</strong> — a map number (for example 54) finds rows from or to that demand point; five or more digits match terminal IDs. Useful with tens of thousands of rows.</li>
                 <li><strong>Checking entries</strong> — the header summarizes only the selected matrix: row count and hourly flow by vehicle type (veh/h), not a sum of alternative matrices or a trip estimate from the label-only duration.
-                    Use <strong>Review rows</strong> for invalid or zero-flow rows. Rows default to numeric-aware origin ID, then destination ID. The <strong>Sort rows</strong> icon opens one checked menu with Origin ID, Destination ID, Highest flow first and Lowest flow first. Sorting affects only the view. Clicking the <strong>Matrix</strong> tab closes any open tool menu and switches immediately. Selected rows use a neutral background and heavier text.
+                    Use <strong>Review rows</strong> for invalid or zero-flow rows. Rows default to the origin's map number, then the destination's (terminal ID where a terminal has no point). The <strong>Sort rows</strong> icon opens one checked menu with Origin, Destination, Highest flow first and Lowest flow first. Sorting affects only the view. Clicking the <strong>Matrix</strong> tab closes any open tool menu and switches immediately. Selected rows use a neutral background and heavier text.
                     Invalid rows show their reason below the inputs (including duplicate pairs and terminal direction errors); hover for the full text if truncated.</li>
             </ul>
 
@@ -2229,7 +2237,7 @@
             <div class="warn i18n-ko"><strong>주의.</strong> 터미널 노드에 연결되지 않은 내부 링크는 선택되지 않습니다.
                 Allowed Source 제약이 설정되어 있으면 허용 목록에 없는 진입점에서 시작하는 링크도 거부됩니다.</div>
             <div class="warn i18n-en"><strong>Note.</strong> Interior links not attached to a terminal node cannot
-                be picked. With an Allowed Sources constraint in place, links leaving a source outside the list are
+                be picked. With an Origins limit in place, links leaving a source outside the list are
                 refused too.</div>
 
             <h3 id="od-points"><span class="i18n-ko">Demand point와 Matrix 보기</span><span class="i18n-en">Demand points and the Matrix view</span></h3>
@@ -2249,44 +2257,44 @@
             </ul>
             <ul class="i18n-ko">
                 <li><strong>두 지점 고르기</strong>: 지도에서 DP를 하나 누르면 이름·Entry·Exit가 보이고 다른 DP를 누르면 A→B, B→A 두 칸에 값을 따로 넣습니다(지금 차종, veh/h). 0은 그 행을 지웁니다.</li>
-                <li><strong>Matrix 보기</strong>: 패널 제목 옆 <strong>List | Matrix</strong>로 바꿉니다. 행은 출발 DP, 열은 도착 DP이고 합계 행·열이 붙습니다. 칸을 눌러 입력하며 <kbd>Enter</kbd>는 아래 칸으로, <kbd>Tab</kbd>은 오른쪽 칸으로 이동합니다. 스프레드시트에서 복사한 칸 묶음을 붙여 넣을 수 있습니다. <strong>With demand</strong>를 끄면 모든 DP가 보입니다. Filter는 DP id·이름으로 거릅니다. Vehicle type의 <strong>All types</strong>는 합계를 보여 주는 읽기 전용입니다. 행 단위 작업(dist, Allowed Sources)은 List에서 합니다.</li>
+                <li><strong>Matrix 보기</strong>: 패널 제목 옆 <strong>List | Matrix</strong>로 바꿉니다. 행은 출발 DP, 열은 도착 DP이고 합계 행·열이 붙습니다. 칸을 눌러 입력하며 <kbd>Enter</kbd>는 아래 칸으로, <kbd>Tab</kbd>은 오른쪽 칸으로 이동합니다. 스프레드시트에서 복사한 칸 묶음을 붙여 넣을 수 있습니다. <strong>With demand</strong>를 끄면 모든 DP가 보입니다. Filter는 DP id·이름으로 거릅니다. Vehicle type의 <strong>All types</strong>는 합계를 보여 주는 읽기 전용입니다. 행 단위 작업(dist, Origins)은 List에서 합니다.</li>
                 <li><strong>DP 편집</strong>: DP를 하나 고른 상태에서 이름 바꾸기, <strong>Split</strong>(Entry와 Exit를 두 DP로), <strong>Merge…</strong>(Entry만 있는 DP와 Exit만 있는 DP를 하나로), <strong>Delete</strong> 명령을 쓸 수 있습니다. 손으로 합친 짝은 Regenerate에서도 남습니다. <kbd>Ctrl</kbd>+<kbd>Z</kbd>로 되돌립니다.</li>
                 <li><strong>네트워크를 고친 뒤</strong>: 네트워크를 저장하면 표는 그대로 두고 점검만 합니다. 점검 단추에 개수가 뜨면 눌러서 배정되지 않은 터미널(짝 후보와 함께), 없어진 터미널, 역할이 바뀐 터미널(링크 방향이 바뀜), 멀어진 짝을 하나씩 또는 한 번에 정리합니다. 정리 전에도 배정되지 않은 터미널은 <span class="mono">T&lt;터미널 id&gt;</span> 임시 행·열로 행렬에 나옵니다.</li>
-                <li><strong>Regenerate</strong>: 도로 끝을 다시 묶습니다. 바뀌지 않은 DP의 id·이름과 손으로 합친 짝은 남습니다. 바뀌는 수를 먼저 보여 줍니다. OD 행은 바뀌지 않습니다.</li>
+                <li><strong>Regenerate</strong>(점검 창 맨 아래): 도로 끝을 다시 묶습니다. 바뀌지 않은 DP의 id·이름과 손으로 합친 짝은 남습니다. 바뀌는 수를 먼저 보여 줍니다. OD 행은 바뀌지 않습니다.</li>
             </ul>
             <ul class="i18n-en">
                 <li><strong>Picking two points</strong> — click a DP on the map to see its name, entry and exit; click another to enter A→B and B→A separately (current vehicle type, veh/h). 0 removes the row.</li>
-                <li><strong>Matrix view</strong> — switch with <strong>List | Matrix</strong> next to the panel title. Rows are origin DPs, columns destination DPs, with totals. Click a cell to type; <kbd>Enter</kbd> moves down, <kbd>Tab</kbd> right. You can paste a block copied from a spreadsheet. Untick <strong>With demand</strong> to see every DP; Filter matches DP ids and names. <strong>All types</strong> in Vehicle type shows the sum and is read only. Row-level work (dist, Allowed Sources) stays in List.</li>
+                <li><strong>Matrix view</strong> — switch with <strong>List | Matrix</strong> next to the panel title. Rows are origin DPs, columns destination DPs, with totals. Click a cell to type; <kbd>Enter</kbd> moves down, <kbd>Tab</kbd> right. You can paste a block copied from a spreadsheet. Untick <strong>With demand</strong> to see every DP; Filter matches DP ids and names. <strong>All types</strong> in Vehicle type shows the sum and is read only. Row-level work (dist, Origins) stays in List.</li>
                 <li><strong>Editing demand points</strong> — with one DP picked: rename, <strong>Split</strong> (entry and exit become two DPs), <strong>Merge…</strong> (an entry-only DP with an exit-only DP), <strong>Delete</strong>. Hand-made pairs survive Regenerate. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes.</li>
                 <li><strong>After a network edit</strong> — saving the network leaves the table as it is and only checks it. When the check button shows a count, open it to sort out unassigned terminals (with a suggested partner), lost terminals, terminals whose role changed (a reversed link) and pairs that drifted apart, one by one or all at once. Until then an unassigned terminal still appears in the matrix as a provisional <span class="mono">T&lt;terminal id&gt;</span> row and column.</li>
-                <li><strong>Regenerate</strong> — groups the road ends again. Unchanged DPs keep their ids and names, hand-made pairs stay, and you see how many change before it applies. OD rows do not change.</li>
+                <li><strong>Regenerate</strong> (bottom of the check window) — groups the road ends again. Unchanged DPs keep their ids and names, hand-made pairs stay, and you see how many change before it applies. OD rows do not change.</li>
             </ul>
             <p class="i18n-ko">행렬의 열 범위·배율과 전체 분포 미니맵으로 넓은 표를 탐색합니다. 미니맵의 구간을 누르면 해당 열로 이동합니다. 수요 지점 쌍에서 불가한 방향은 숫자 입력 대신 경로 없음 같은 이유를 표시합니다. 두 방향 모두 불가하면 적용할 수 없습니다. 지점 창은 행렬보다 앞으로 열려 이름·진입점·진출점을 확인할 수 있습니다.</p>
             <p class="i18n-en">Navigate wide matrices with the destination-column range, scale and distribution minimap; click a minimap region to move there. A blocked point-pair direction shows a reason such as No route rather than a numeric field; Apply is unavailable when both directions are blocked. The point inspector opens above the matrix to expose name, entry and exit.</p>
 
-            <h3 id="od-sources"><span class="i18n-ko">Allowed Sources: 수요 진입점 제한</span><span class="i18n-en">Allowed Sources — restricting where demand enters</span></h3>
+            <h3 id="od-sources"><span class="i18n-ko">Origins: 수요 진입점 제한</span><span class="i18n-en">Origins: restricting where demand enters</span></h3>
             <p class="i18n-ko">네트워크의 터미널 진입점을 모두 쓰지 않고 <strong>일부 진입점에서만</strong> 수요가 들어오게 하려는 경우에 사용합니다. 이 설정은 <strong>해당 odmatrix.xml 전체에 적용되는 제약</strong>이며 파일에 함께 저장됩니다. 랜덤 생성에만 쓰는 옵션은 아닙니다.</p>
             <p class="i18n-en">Use this when demand should enter through <strong>only some</strong> of the network's
                 terminal sources. It is not a one-off generation option — it is a
                 <strong>constraint on the whole odmatrix.xml</strong> and is saved with the file.</p>
             <ol class="steps i18n-ko">
-                <li>OD 패널의 <strong>Select source link</strong>를 누릅니다. 사이드바가 접히고 화면 아래에
-                    선택 모드 바가 나타납니다.</li>
+                <li>도구 줄 Origins 옆의 <strong>Pick on map</strong>을 누릅니다. 사이드바가 접히고 화면 아래에
+                    <strong>Pick origins</strong> 막대가 나타납니다.</li>
                 <li>지도에서 <strong>터미널 source에서 나오는 링크</strong>를 클릭할 때마다 그 진입점이 추가되거나 해제됩니다. Source가 없는 링크는 무시되며 아래 바에 그 이유가 나타납니다. 선택된 진입점의 링크는 지도에 강조 표시됩니다.</li>
-                <li><kbd>Esc</kbd>를 누르거나 <strong>Done</strong>을 눌러 선택을 마칩니다. 선택하는 동안에는 같은 버튼이
-                    <strong>Done picking</strong>으로 바뀝니다.</li>
+                <li><kbd>Esc</kbd>를 누르거나 아래 막대의 <strong>Done</strong>을 눌러 선택을 마칩니다. 선택한 뒤에는 도구 줄 버튼이
+                    <strong>Edit on map</strong>으로 바뀝니다.</li>
             </ol>
             <ol class="steps i18n-en">
-                <li>Press <strong>Select source link</strong> in the OD panel — the sidebar collapses and a
-                    pick-mode bar appears at the bottom.</li>
+                <li>Press <strong>Pick on map</strong> next to Origins in the tool bar. The sidebar collapses and the
+                    <strong>Pick origins</strong> bar appears at the bottom.</li>
                 <li>Each click on a <strong>link leaving a terminal source</strong> toggles that source. Links with
                     no source attached are skipped, with the reason shown in the bar. Links of selected sources are
                     highlighted on the map.</li>
-                <li>Finish with <kbd>Esc</kbd> or <strong>Done</strong> — the same button reads
-                    <strong>Done picking</strong> while picking.</li>
+                <li>Finish with <kbd>Esc</kbd> or <strong>Done</strong> in the bottom bar. Once origins are picked, the tool-bar
+                    button reads <strong>Edit on map</strong>.</li>
             </ol>
-            <p class="i18n-ko">선택 후 <strong>Allowed source</strong>에는 개수 요약이 나옵니다. 펼친 목록에서 진입점을 누르면 지도로 이동하고 제거 동작으로 해제합니다. 다음 규칙이 적용됩니다:</p>
-            <p class="i18n-en">After selection, <strong>Allowed source</strong> shows a count summary. Expand its list to focus an entry on the map or remove it. The following rules apply:</p>
+            <p class="i18n-ko">선택 후 도구 줄 <strong>Origins</strong>에는 고른 진입점 개수가 나오고, <strong>Clear</strong>로 제한을 풀 수 있습니다. 다음 규칙이 적용됩니다:</p>
+            <p class="i18n-en">After selection, <strong>Origins</strong> in the tool bar shows how many were picked; <strong>Clear</strong> removes the limit. The following rules apply:</p>
             <ul class="i18n-ko">
                 <li>허용 목록 밖에 있는 기점의 행은 <strong>흐리게 표시되고 flow 입력이 잠깁니다</strong>.</li>
                 <li>랜덤 생성, 수요 스케일링, 지도를 클릭해 행을 추가하는 기능은 모두 허용된 진입점만 대상으로 합니다.</li>
@@ -2294,20 +2302,20 @@
             </ul>
             <ul class="i18n-en">
                 <li>Rows whose origin is outside the list are <strong>dimmed and their flow becomes read-only</strong>.</li>
-                <li>Random generation, demand scaling, and map-click row creation all restrict themselves to allowed sources.</li>
+                <li>Random generation, demand scaling, and map-click row creation all restrict themselves to the picked origins.</li>
                 <li><strong>Saving is refused</strong> while any non-allowed source still carries flow.</li>
             </ul>
-            <div class="warn i18n-ko"><strong>기존 수요는 자동으로 지워지지 않습니다.</strong> 이미 수요가 들어 있는 파일에 제약을 새로 설정하면 제약 밖 진입점에 기존 교통량이 그대로 남아 있어 저장할 수 없습니다. 선택을 마칠 때 "0으로 만들까요?" 확인창이 뜹니다. 거절했더라도 Allowed Sources 바의 경고줄에 있는 <strong>Set to 0</strong> 버튼으로 언제든 한 번에 0으로 정리할 수 있습니다. 이 정리는 <kbd>Ctrl</kbd>+<kbd>Z</kbd>로 되돌릴 수 있습니다.</div>
+            <div class="warn i18n-ko"><strong>기존 수요는 자동으로 지워지지 않습니다.</strong> 이미 수요가 들어 있는 파일에 제약을 새로 설정하면 제약 밖 진입점에 기존 교통량이 그대로 남아 있어 저장할 수 없습니다. 선택을 마칠 때 "0으로 만들까요?" 확인창이 뜹니다. 거절했더라도 Origins 경고줄에 있는 <strong>Set to 0</strong> 버튼으로 언제든 한 번에 0으로 정리할 수 있습니다. 이 정리는 <kbd>Ctrl</kbd>+<kbd>Z</kbd>로 되돌릴 수 있습니다.</div>
             <div class="warn i18n-en"><strong>Existing demand is not cleared for you.</strong> Applying the
                 constraint to a file that already has demand leaves flows from now-disallowed sources in place, and
                 saving stays blocked. You are offered a "set them to 0?" confirmation when you finish picking; if
-                you decline, the <strong>Set to 0</strong> button in the Allowed Sources warning row does it at any
+                you decline, the <strong>Set to 0</strong> button in the Origins warning row does it at any
                 time (undoable with <kbd>Ctrl</kbd>+<kbd>Z</kbd>).</div>
 
             <h3 id="od-new"><span class="i18n-ko">새 행렬: 빈 행렬 / 랜덤 생성</span><span class="i18n-en">New matrix — empty or random</span></h3>
-            <p class="i18n-ko"><strong>New</strong>를 누르면 생성 방식을 고르는 창이 열립니다. <strong>Empty Matrix</strong>는 빈 시간대 슬라이스를 추가하고 <strong>Random Matrix</strong>는 아래 설정에 따라 수요를 생성합니다.</p>
+            <p class="i18n-ko"><strong>New</strong>를 누르면 생성 방식을 고르는 창이 열립니다. <strong>Empty matrix</strong>는 빈 시간대 슬라이스를 추가하고 <strong>Random matrix</strong>는 아래 설정에 따라 수요를 생성합니다.</p>
             <p class="i18n-en"><strong>New</strong> opens a dialog to choose how to create the matrix.
-                <strong>Empty Matrix</strong> adds a blank time slice; <strong>Random Matrix</strong> fills one in
+                <strong>Empty matrix</strong> adds a blank time slice; <strong>Random matrix</strong> fills one in
                 using the settings below.</p>
             <div class="tablewrap i18n-ko"><table>
                 <tr><th>설정</th><th>의미</th></tr>
@@ -2325,7 +2333,7 @@
                         쌍 단위로 정확히 나뉘므로 <em>차종 행렬 합 = 총 수요</em>가 항상 성립합니다.</td></tr>
                 <tr><td><strong>Origin source</strong></td>
                     <td>이 창에서도 진입점을 고르거나 해제할 수 있습니다. 위의
-                        <a href="#od-sources">Allowed Sources</a>와 같은 설정입니다.</td></tr>
+                        <a href="#od-sources">Origins</a>와 같은 설정입니다.</td></tr>
             </table></div>
             <div class="tablewrap i18n-en"><table>
                 <tr><th>Setting</th><th>Meaning</th></tr>
@@ -2344,7 +2352,7 @@
                         <em>sum of type matrices = total demand</em> always holds.</td></tr>
                 <tr><td><strong>Origin source</strong></td>
                     <td>You can pick or clear entry points from here too — it is the same
-                        <a href="#od-sources">Allowed Sources</a> setting.</td></tr>
+                        <a href="#od-sources">Origins</a> setting.</td></tr>
             </table></div>
             <div class="tip i18n-ko"><strong>Tip.</strong> <span class="mono">Route.json</span>이 있으면 실제로 경로가 존재하는 쌍만 후보가 됩니다. OSM에서 가져온 네트워크에는 도달할 수 없는 터미널 쌍이 많습니다. 이 필터가 없으면 이런 쌍에도 수요가 대량으로 생기고 시뮬레이터는 이 수요를 실행하지 않고 건너뜁니다.</div>
             <div class="tip i18n-en"><strong>Tip.</strong> When <span class="mono">Route.json</span> exists, only
@@ -2355,8 +2363,8 @@
             <p class="i18n-ko"><strong>Demand scaling</strong> 그룹에서 범위(All flows / Selected rows / By source / By sink)를 고르고 배율을 입력한 뒤 <strong>Scale</strong>을 누르면 해당 교통량에 배율을 곱합니다. 민감도 분석이나 관측 교통량 보정에 사용합니다. Allowed Source 제약이 설정되어 있으면 허용되지 않은 진입점의 행은 건너뜁니다.</p>
             <p class="i18n-en">In the <strong>Demand scaling</strong> group choose a scope (All flows / Selected
                 rows / By source / By sink), enter a factor, and press <strong>Scale</strong>. Useful for
-                sensitivity analysis and calibrating against counts. Rows from non-allowed sources are skipped when
-                the Allowed Sources constraint is active.</p>
+                sensitivity analysis and calibrating against counts. Rows from road ends outside the picked origins are skipped
+                while an Origins limit is set.</p>
 
             <h3><span class="i18n-ko">경로 시각화</span><span class="i18n-en">Route visualization</span></h3>
             <p class="i18n-ko">표 맨 앞 <strong>Plot</strong> 칸을 체크하면 그 수요가 지나는 경로가 지도에 교통량에 비례한 색으로 표시됩니다(Route.json 필요). 체크한 행은 Demand scaling의 <strong>Selected row</strong>가 배율을 곱하는 대상이기도 합니다. Route source/sink를 지정하면 해당 기·종점의 대안 경로 목록이 화면 상단 바에 나타나고 목록의 경로를 클릭해 선호 경로를 지정할 수 있습니다.</p>
@@ -2366,8 +2374,8 @@
                 top, where you can click to set route preference.</p>
 
             <h3><span class="i18n-ko">저장 전 검사</span><span class="i18n-en">Checks before saving</span></h3>
-            <p class="i18n-ko">파일을 열면 패널 위쪽에 문제 개수와 첫 문제가 나타납니다. 메시지는 행렬을 순번 대신 행렬 ID(<span class="mono">Matrix #1</span>)로 가리킵니다.</p>
-            <p class="i18n-en">On opening the file, the panel header shows the problem count and first issue. Messages use matrix IDs (<span class="mono">Matrix #1</span>), not positions.</p>
+            <p class="i18n-ko">파일을 열면 패널 위쪽에 문제 개수와 첫 문제가 나타납니다. 메시지는 행렬을 순번 대신 행렬 ID(<span class="mono">OD matrix #1</span>)로 가리킵니다.</p>
+            <p class="i18n-en">On opening the file, the panel header shows the problem count and first issue. Messages use matrix IDs (<span class="mono">OD matrix #1</span>), not positions.</p>
             <div class="warn i18n-ko"><strong>저장을 막는 행</strong>
                 <ul>
                     <li>source 또는 sink가 비었거나 터미널이 아닌 노드</li>
@@ -2410,9 +2418,9 @@
             <p class="i18n-en">Edits passenger demand between bus stops (passenger OD). Open <strong>Passengers → Passenger OD</strong>
                 in the left workspace rail. Origins and destinations are bus stops from <span class="mono">roadStation.xml</span>,
                 and demand is passengers per hour.</p>
-            <p class="i18n-ko"><strong>입력 점검:</strong> 요약은 현재 승객 행렬의 행 수와 시간당 승객 수(pax/h)입니다. <strong>Review rows</strong>로 오류 행·수요 0인 행을 고릅니다. 기본 정렬은 숫자를 구분하는 기점 ID → 종점 ID 순이며 <strong>행 정렬</strong> 아이콘의 체크 메뉴에서 기점 ID·종점 ID·수요 큰 순·수요 작은 순을 고를 수 있습니다. 누락 ID, 같은 기점·종점, 정수가 아닌 수요, 중복 OD와 네트워크에 없는 정류장을 행 아래에 표시합니다. 정렬·필터는 파일 순서를 바꾸지 않습니다. 한 페이지에는 최대 200행을 표시하며 <strong>Previous rows / Next rows</strong>로 나머지를 확인합니다. 지도에서 기존 OD 쌍을 고르거나 새 행을 추가하면 정렬을 유지하고 필터만 해제해 해당 페이지로 이동합니다.</p>
+            <p class="i18n-ko"><strong>입력 점검:</strong> 요약은 현재 승객 행렬의 행 수와 시간당 승객 수(pax/h)입니다. <strong>Review rows</strong>로 오류 행·수요 0인 행을 고릅니다. 기본 정렬은 기점의 지도 번호 → 종점의 지도 번호 순(번호가 없으면 터미널 ID 순)이며 <strong>행 정렬</strong> 아이콘의 체크 메뉴에서 기점·종점·수요 큰 순·수요 작은 순을 고를 수 있습니다. 누락 ID, 같은 기점·종점, 정수가 아닌 수요, 중복 OD와 네트워크에 없는 정류장을 행 아래에 표시합니다. 정렬·필터는 파일 순서를 바꾸지 않습니다. 한 페이지에는 최대 200행을 표시하며 <strong>Previous rows / Next rows</strong>로 나머지를 확인합니다. 지도에서 기존 OD 쌍을 고르거나 새 행을 추가하면 정렬을 유지하고 필터만 해제해 해당 페이지로 이동합니다.</p>
             <p class="i18n-en"><strong>Checking entries:</strong> the summary is the current passenger matrix's row count and hourly demand (pax/h).
-                Use <strong>Review rows</strong> for invalid or zero-flow rows. Rows default to numeric-aware origin ID, then destination ID. The <strong>Sort rows</strong> icon opens one checked menu with Origin ID, Destination ID, Highest flow first and Lowest flow first.
+                Use <strong>Review rows</strong> for invalid or zero-flow rows. Rows default to the origin's map number, then the destination's (terminal ID where a terminal has no point). The <strong>Sort rows</strong> icon opens one checked menu with Origin, Destination, Highest flow first and Lowest flow first.
                 Missing IDs, identical endpoints, non-integer demand, duplicate pairs and unknown stations are explained below each affected row.
                 Sorting and filtering never reorder the file. Pages contain at most 200 rows; use <strong>Previous rows / Next rows</strong> to inspect the rest.
                 Adding a row or picking an existing pair on the map keeps the chosen sort, clears filters and reveals its page.</p>
@@ -2462,9 +2470,9 @@
                 <li>Adding, duplicating, deleting and renaming matrices can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd> before you save.</li>
             </ul>
             <h3 id="pax-random"><span class="i18n-ko">랜덤 승객 OD 생성</span><span class="i18n-en">Random passenger OD</span></h3>
-            <p class="i18n-ko">패널의 <strong>Random…</strong>은 OD Matrix의 <a href="#od-new">Random Matrix</a>와 같은 방식으로 승객 수요를 만듭니다. Generation mode(Total demand / Range per OD pair), Distribution(Uniform / Normal / Sparse), Active OD ratio, Random 시드의 뜻도 같습니다. 같은 시드를 쓰면 같은 결과가 나옵니다. 승객 OD에만 있는 설정은 다음과 같습니다.</p>
+            <p class="i18n-ko">패널의 <strong>Random…</strong>은 OD Matrix의 <a href="#od-new">Random matrix</a>와 같은 방식으로 승객 수요를 만듭니다. Generation mode(Total demand / Range per OD pair), Distribution(Uniform / Normal / Sparse), Active OD ratio, Random 시드의 뜻도 같습니다. 같은 시드를 쓰면 같은 결과가 나옵니다. 승객 OD에만 있는 설정은 다음과 같습니다.</p>
             <p class="i18n-en"><strong>Random…</strong> in the panel creates passenger demand the same way OD Matrix's
-                <a href="#od-new">Random Matrix</a> does. Generation mode (Total demand / Range per OD pair), Distribution
+                <a href="#od-new">Random matrix</a> does. Generation mode (Total demand / Range per OD pair), Distribution
                 (Uniform / Normal / Sparse), Active OD ratio and Random seed mean the same, and the same seed gives the same
                 result. Settings that only passenger OD has:</p>
             <div class="tablewrap i18n-ko"><table>
@@ -2689,8 +2697,8 @@
         <section id="ws-scenario">
             <h2><span class="ws-badge" style="--ws: var(--ws-scenario)">Workspace</span> <span class="i18n-ko">시나리오 › 시나리오</span><span class="i18n-en">Scenario › Scenarios</span></h2>
             <div class="section-files"><span class="i18n-ko">담당 파일:</span><span class="i18n-en">File:</span> <span class="file-chip">config_scenario.json</span></div>
-            <p class="i18n-ko">목록에서 시나리오를 검색·선택하고 추가와 행 메뉴의 복제·삭제를 사용합니다. 시나리오가 하나뿐이면 검색을 숨기고 목록과 추가를 한 줄에 모읍니다. <strong>시간 · 수요 · 신호 · 옵션</strong> 탭은 한 그룹씩 보여 주고 <strong>하루 개요</strong>는 제목 옆 버튼으로 펼칩니다. 실험으로는 왼쪽 탐색 트리에서 이동합니다. 인스펙터에는 이동 버튼을 중복해 두지 않습니다.</p>
-            <p class="i18n-en">Search/select in the scenario list; use Add and the row menu to duplicate/delete. With one scenario, search is hidden and selection/Add share a row. <strong>Time · Demand · Signal · Options</strong> show one group at a time; expand <strong>Day overview</strong> beside its heading. Navigate to experiments in the rail, not a duplicate inspector shortcut.</p>
+            <p class="i18n-ko">목록에서 시나리오를 검색·선택하고 추가와 행 메뉴의 복제·삭제를 사용합니다. 시나리오가 하나뿐이면 검색을 숨기고 목록과 추가를 한 줄에 모읍니다. <strong>시간 · 수요 · 신호 · 옵션</strong> 탭은 한 그룹씩 보여 주고 <strong>하루 개요</strong>는 제목 옆 버튼으로 펼칩니다. 실행으로는 왼쪽 단계 목록에서 이동합니다. 인스펙터에는 이동 버튼을 중복해 두지 않습니다.</p>
+            <p class="i18n-en">Search/select in the scenario list; use Add and the row menu to duplicate/delete. With one scenario, search is hidden and selection/Add share a row. <strong>Time · Demand · Signal · Options</strong> show one group at a time; expand <strong>Day overview</strong> beside its heading. Go to Run from the step list on the left; the inspector has no duplicate shortcut.</p>
             <p class="i18n-ko">수요 표의 머리글과 입력은 같은 고정 열을 사용합니다. 창을 좁히면 목록이 상세 위로 이동합니다. 더 좁은 창에서는 수요 구간을 라벨이 붙은 입력 행으로 표시합니다. 옵션 스위치는 라벨 바로 뒤에 정렬됩니다.</p>
             <p class="i18n-en">Demand headers and inputs share fixed columns. Compact windows move the list above the detail; narrow windows show demand segments as labelled input rows. Option switches stay immediately after their labels.</p>
 
@@ -2883,12 +2891,12 @@
                 node/link system) and builds a NextSIM network from it. It is more accurate than OSM for Korean roads, so it
                 is the recommended starting point for a network in Korea.</p>
             <ol class="steps i18n-ko">
-                <li>ITS 국가교통정보센터(its.go.kr)에서 표준노드링크 SHP를 내려받아
-                    <code>SimulationInput/nodelink/&lt;이름&gt;/</code> 폴더에
+                <li>ITS 국가교통정보센터(its.go.kr)에서 표준노드링크 전국 자료를 내려받아
+                    <code>SimulationInput/nodelink/&lt;이름&gt;/</code> 폴더 하나에
                     <span class="mono">MOCT_NODE.shp/.dbf</span>, <span class="mono">MOCT_LINK.shp/.dbf</span>,
-                    <span class="mono">TURNINFO.dbf</span>를 넣어 둡니다. 전국 자료를 그대로 넣어도 됩니다.</li>
-                <li>상단바의 <strong>Network → Add network → Import Korean node-link</strong>를 누르고 <strong>SHP set</strong>에서 폴더를 고릅니다.</li>
-                <li><strong>Area</strong>의 지도에서 범위를 끌어 그리거나, osm.org 링크를 붙여 넣거나, 위경도를 직접 입력합니다. 범위와 만나는 링크만 읽습니다.</li>
+                    <span class="mono">TURNINFO.dbf</span>를 풀어 둡니다. 전국 한 벌이면 어느 지역이든 가져올 수 있습니다.</li>
+                <li>상단바의 <strong>Network → Add network → Import Korean node-link</strong>를 누릅니다. <strong>SHP set</strong>은 고른 범위를 덮는 세트로 자동으로 정해집니다.</li>
+                <li><strong>Area</strong>의 지도에서 상자를 옮기거나 모서리를 끌어 범위를 정합니다(osm.org 링크·위경도 입력도 됩니다). 범위와 만나는 링크만 읽습니다. 세트의 범위는 지도에 점선으로 보이고, 고른 범위가 세트 밖이면 <strong>Go to data</strong>로 옮길 수 있습니다.</li>
                 <li><strong>Preview</strong>로 만들어질 링크·노드·차로 연결 수를 확인하고, 이름을 정한 뒤 <strong>Import</strong>를 누릅니다. <strong>Refine with aerial imagery</strong>를 켜 두면 가져온 뒤 바로 포켓 차로와 정지선 판독을 시작합니다.</li>
             </ol>
             <p class="i18n-ko">표준노드링크는 교차로마다 방향별 노드 네 개가 짧은 링크로 묶여 있습니다. 가져올 때 이를 교차로 하나로 합치고 차로 연결을 만들며, 양방향 차도를 차로 수에 맞게 나란히 놓습니다. 차로 수(LANES)·제한속도(MAX_SPD)·도로명이 옮겨지고, 통행 불가 링크는 빠지며, 전일제 회전 금지(TURNINFO)는 차로 연결에서 빠집니다.</p>
@@ -2896,12 +2904,13 @@
             <ol class="steps i18n-en">
                 <li>Download the standard node-link SHP set from ITS (its.go.kr) and put
                     <span class="mono">MOCT_NODE.shp/.dbf</span>, <span class="mono">MOCT_LINK.shp/.dbf</span> and
-                    <span class="mono">TURNINFO.dbf</span> into <code>SimulationInput/nodelink/&lt;name&gt;/</code>.
-                    The nationwide set works as it is.</li>
-                <li><strong>Network → Add network → Import Korean node-link</strong>, then pick the folder under
-                    <strong>SHP set</strong>.</li>
-                <li>Under <strong>Area</strong>, drag a rectangle on the map, paste an osm.org link, or enter
-                    latitude and longitude. Only links that meet the area are read.</li>
+                    <span class="mono">TURNINFO.dbf</span> into one folder, <code>SimulationInput/nodelink/&lt;name&gt;/</code>.
+                    The nationwide set covers every region.</li>
+                <li><strong>Network → Add network → Import Korean node-link</strong>. <strong>SHP set</strong> is
+                    picked for you: the set that covers the area.</li>
+                <li>Under <strong>Area</strong>, move the box or drag its corners on the map (an osm.org link or
+                    latitude/longitude also work). Only links that meet the area are read. The set's coverage is drawn
+                    dashed; if the area is outside it, <strong>Go to data</strong> moves it there.</li>
                 <li><strong>Preview</strong> reports the links, nodes and lane connections the area yields; then name
                     the network and press <strong>Import</strong>. With <strong>Refine with aerial imagery</strong> on,
                     reading turn pockets and stop lines starts right after the import.</li>
@@ -2912,7 +2921,7 @@
                 carried over, closed links are left out, and all-day turn bans (TURNINFO) are left out of the
                 connections.</p>
             <div class="tip i18n-en"><strong>Tip.</strong> LANES leaves out turn pockets and bus lanes, and signals and
-                U-turn points are not carried over. City and county roads are included only from two lanes each way,
+                U-turn points are not carried over. City and county roads are included only when they have two or more lanes in total,
                 so use OSM when you need local streets.</div>
         </section>
 
@@ -2925,22 +2934,31 @@
                 no standard node-link data, or when you need a test network quickly.</p>
             <ol class="steps i18n-ko">
                 <li>상단바에서 <strong>Network &#8594; Add network &#8594; Import OpenStreetMap</strong>을 엽니다.</li>
-                <li><strong>Mode</strong>를 선택합니다. <strong>Overpass API</strong>는 bbox만 입력하면 서버가 데이터를 직접 내려받습니다. <strong>Local .osm file</strong>은 <code>SimulationInput/osm/</code>에 둔 <span class="mono">.osm</span> 파일을 사용합니다. <strong>Use file extent</strong>를 누르면 bbox가 자동으로 입력됩니다.</li>
-                <li><strong>영역</strong>은 세 탭이 같은 WGS84 bbox를 공유합니다. <strong>Select on map</strong>에서 사각형을 끌고 모서리(방향키도 가능)를 조정하거나, <strong>Paste link</strong>에 <code>bbox=west,south,east,north</code> 또는 <code>#map=zoom/lat/lon</code>이 든 osm.org 링크를 붙이거나, <strong>Enter coordinates</strong>에서 북·남·동·서를 입력합니다. 탭 옆에는 대략의 가로×세로 km가 표시됩니다. 좌표 없는 export 주소는 범위를 주지 않으므로 좌표가 든 링크가 필요합니다. 범위가 잘못됐거나 0.25 deg²를 넘으면 안내가 나옵니다. 지도 타일을 불러오지 못해도 좌표는 입력할 수 있습니다.</li>
-                <li><strong>Road class</strong> 요약을 눌러 체크 목록에서 등급을 고릅니다. All / None / Default로 일괄 선택하며 하나 이상 골라야 합니다. 기본값은 Motorway부터 Residential / unclassified까지입니다. Living street / busway·Service road는 기본값에서 제외합니다. 가장 큰 연결 요소·접근 제한 포함은 스위치로 켜고 끕니다.</li>
+                <li><strong>Data</strong>에서 자료를 고릅니다. <strong>Download</strong>는 고른 범위를 Overpass에서 바로 내려받고, <strong>.osm file</strong>은 <code>SimulationInput/osm/</code>에 둔 <span class="mono">.osm</span> 파일을 씁니다(파일을 고르면 범위가 파일 범위로 채워지고, <strong>Use file extent</strong>로 다시 채울 수 있습니다).</li>
+                <li><strong>Area</strong>는 세 탭이 같은 WGS84 범위를 씁니다. <strong>Map</strong>에서는 상자를 끌어 옮기고 모서리로 크기를 바꿉니다(모서리는 방향키도 됩니다). 빈 곳을 끌면 지도가 움직이고, 휠·두 번 클릭·+/−로 확대합니다. <strong>Shift</strong>+끌기나 연필 단추로 새 범위를 그립니다. 도로 지도에 자료가 없는 곳(한국은 가까이 확대했을 때)은 위성사진으로 채워지고, <strong>Map / Satellite</strong>로 바꿀 수 있습니다. <strong>Paste link</strong>에는 <code>bbox=west,south,east,north</code> 또는 <code>#map=zoom/lat/lon</code>이 든 osm.org 링크를, <strong>Coordinates</strong>에는 북·남·동·서를 넣습니다. 범위가 잘못됐거나 0.25 deg²를 넘으면 안내가 나옵니다.</li>
+                <li><strong>Roads</strong>의 <strong>Road class</strong>에서 가져올 도로 등급을 고릅니다. All / None / Default로 한 번에 고르며 하나 이상 골라야 합니다. 기본값은 Motorway부터 Residential / unclassified까지입니다. 가장 큰 연결 요소만 남기기, 갈라진 교차로 합치기, 접근 제한 도로 포함은 <strong>More options</strong>에 있습니다.</li>
                 <li><strong>Preview</strong>로 규모를 확인하고 이름을 정한 뒤 <strong>Import</strong>를 누릅니다.</li>
             </ol>
             <ol class="steps i18n-en">
                 <li>Open <strong>Network &#8594; Add network &#8594; Import OpenStreetMap</strong>.</li>
-                <li>Choose the <strong>Mode</strong>: with <strong>Overpass API</strong> the server downloads the data for the bbox;
-                    <strong>Local .osm file</strong> uses a <span class="mono">.osm</span> file placed in <code>SimulationInput/osm/</code>
-                    (<strong>Use file extent</strong> fills in its bbox).</li>
-                <li>Give the <strong>Extent</strong> in <strong>WGS84 lat/lon</strong>, unlike node-link, which is metric. The fields
-                <li>The three area tabs share one WGS84 bbox: draw/adjust a rectangle in <strong>Select on map</strong> (corners also support arrow keys), use an osm.org <code>bbox=west,south,east,north</code> or <code>#map=zoom/lat/lon</code> URL in <strong>Paste link</strong>, or enter bounds in <strong>Enter coordinates</strong>. The tab row shows approximate width × height in km. A bare export URL has no area; geographic errors and the 0.25 deg² limit show inline. Coordinates remain usable if map tiles fail.</li>
-                <li>Open the <strong>Road class</strong> summary to choose in its checklist. All / None / Default update the selection; at least one is required. Defaults include Motorway through Residential / unclassified, excluding Living street / busway and Service road. Largest-component and access-restriction options use switches.</li>
+                <li>Under <strong>Data</strong>, <strong>Download</strong> fetches the area from Overpass; <strong>.osm file</strong>
+                    uses a <span class="mono">.osm</span> file placed in <code>SimulationInput/osm/</code> (choosing a file fills
+                    the area with its extent; <strong>Use file extent</strong> fills it again).</li>
+                <li>The three <strong>Area</strong> tabs share one WGS84 area. On <strong>Map</strong>, drag the box to move it and
+                    its corners to resize it (corners also take arrow keys). Drag empty map to pan; zoom with the wheel,
+                    a double click or +/−. <strong>Shift</strong>-drag or the pencil button draws a new area. Where the street
+                    map has no data (Korea when zoomed in close) aerial imagery fills in; <strong>Map / Satellite</strong>
+                    switches between them. <strong>Paste link</strong> takes an osm.org URL with
+                    <code>bbox=west,south,east,north</code> or <code>#map=zoom/lat/lon</code>; <strong>Coordinates</strong> takes
+                    the north, south, east and west edges. Invalid areas and the 0.25 deg² limit show inline.</li>
+                <li>Under <strong>Roads</strong>, choose the <strong>Road class</strong> to import. All / None / Default set the
+                    selection; at least one is required. Defaults run from Motorway to Residential / unclassified. Keeping the
+                    largest component, merging split junctions and including access-restricted roads are under
+                    <strong>More options</strong>.</li>
+                <li><strong>Preview</strong> reports the size; name the network and press <strong>Import</strong>.</li>
             </ol>
-            <p class="i18n-ko">Local .osm file에서는 출처 요약에 노드 수가 표시됩니다. 원래 파일명·전체 범위는 툴팁에 나옵니다. Overpass로 바꿔도 좌표 편집은 같은 범위를 사용합니다.</p>
-            <p class="i18n-en">A local-source summary shows node count; its tooltip retains the original filename and full extent. Area tabs continue to use the same editable bounds.</p>
+            <p class="i18n-ko">.osm file에서는 자료 줄에 노드 수가 표시되고, 원래 파일명·전체 범위는 툴팁에 나옵니다. Download로 바꿔도 범위는 그대로입니다.</p>
+            <p class="i18n-en">With .osm file the data line shows the node count; its tooltip keeps the original filename and full extent. Switching back to Download keeps the area.</p>
 
             <h3><span class="i18n-ko">변환 규칙</span><span class="i18n-en">Conversion rules</span></h3>
             <div class="tablewrap i18n-ko"><table>
@@ -3030,7 +3048,7 @@
                     </ul>
                 </li>
                 <li>같은 단계에서 <strong>Signal schedule (TOD)</strong>와 <strong>Scenario 0</strong>(시작·길이·워밍업·V2X·DTA)을 정합니다. 시작·길이를 비우면 수요 전체(최대 720분)입니다. <strong>Destination / confirmation</strong>에서 이름·호환성 안내를 확인한 뒤 <strong>Convert &amp; create</strong>를 누릅니다.</li>
-                <li>네트워크가 생성되면 도로망과 변환 경고를 확인합니다. SUMO 경로를 유지하려면 실행 설정의 Vehicle route(RouteGenerator)를 끄고 경로 없는 OD는 켭니다. 보고서·원본 옵션은 <span class="mono">conversion_report.json</span>·<span class="mono">sumo_import.json</span>에 남습니다. 실행은 Quick simulation 또는 Experiment에서 따로 시작합니다.</li>
+                <li>네트워크가 생성되면 도로망과 변환 경고를 확인합니다. SUMO 경로를 유지하려면 실행 설정의 Vehicle route(RouteGenerator)를 끄고 경로 없는 OD는 켭니다. 보고서·원본 옵션은 <span class="mono">conversion_report.json</span>·<span class="mono">sumo_import.json</span>에 남습니다. 실행은 Run 단계에서 따로 시작합니다.</li>
             </ol>
             <div class="warn i18n-ko"><strong>변환하지 않는 것.</strong> SUMO 대중교통 노선(<span class="mono">ptlines.xml</span>, <span class="mono">&lt;ptLine&gt;</span>)은 읽지 않아 <span class="mono">roadPTline.xml</span>이 생기지 않습니다. 정류장에는 노선이 없으므로 가져온 뒤 PT 워크스페이스에서 노선을 그립니다. 파일 칸은 노선 파일을 받지 않습니다. 노선 파일을 넣으면 이 안내를 가리킵니다. 승객(<span class="mono">&lt;person&gt;</span>, <span class="mono">&lt;personFlow&gt;</span>)과 차종(<span class="mono">&lt;vType&gt;</span>, NextSIM 기본 <span class="mono">vehicletypes.xml</span>을 씁니다)도 옮기지 않습니다.</div>
             <div class="tip i18n-ko"><strong>Tip.</strong> <span class="mono">signalTOD.xml</span>은 SUMO에 운영 시간표가 없어 만든 합성 시간표입니다.
@@ -3049,7 +3067,7 @@
                     </ul>
                 </li>
                 <li>In that step, set <strong>Signal schedule (TOD)</strong> and <strong>Scenario 0</strong> (start, duration, warm-up, V2X, DTA). Empty start/duration cover demand up to 720 minutes. Review name and compatibility in <strong>Destination / confirmation</strong>, then <strong>Convert &amp; create</strong>.</li>
-                <li>Review the created network and conversion warnings. Disable Vehicle route (RouteGenerator) in execution settings to keep SUMO routes, or enable it for OD pairs without routes. Reports/options remain in <span class="mono">conversion_report.json</span> / <span class="mono">sumo_import.json</span>. Start execution separately through Quick simulation or Experiment.</li>
+                <li>Review the created network and conversion warnings. Disable Vehicle route (RouteGenerator) in execution settings to keep SUMO routes, or enable it for OD pairs without routes. Reports/options remain in <span class="mono">conversion_report.json</span> / <span class="mono">sumo_import.json</span>. Start execution separately in the Run step.</li>
             </ol>
             <div class="warn i18n-en"><strong>Not converted.</strong> SUMO public transport lines
                 (<span class="mono">ptlines.xml</span>, <span class="mono">&lt;ptLine&gt;</span>) are not read and no
@@ -3361,12 +3379,12 @@
             <ol class="steps i18n-ko">
                 <li>입력을 Save 또는 Save all로 저장하고 검증 오류를 고칩니다.</li>
                 <li>Scenario에서 시간·수요·신호·옵션을 확인합니다.</li>
-                <li>트리의 Quick simulation 또는 Experiment에서 실행합니다(<a href="#switch-to-run">저장한 입력으로 실행</a>).</li>
+                <li>Run 단계의 New run 또는 New test로 실행합니다(<a href="#switch-to-run">저장한 입력으로 실행</a>).</li>
             </ol>
             <ol class="steps i18n-en">
                 <li>Save inputs with Save / Save all and resolve validation errors.</li>
                 <li>Check Time, Demand, Signal and Options in Scenario.</li>
-                <li>Run through Quick simulation or Experiment in the rail (<a href="#switch-to-run">Run saved inputs</a>).</li>
+                <li>Start it with New run or New test in the Run step (<a href="#switch-to-run">Run saved inputs</a>).</li>
             </ol>
             <p class="i18n-ko">재생·분석은 <a class="doc-cross" href="visualizer-guide.html" data-local="visualizer-guide.html"
                >실행·결과 가이드</a>를 보세요.</p>

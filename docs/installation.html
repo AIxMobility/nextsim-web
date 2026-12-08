@@ -617,7 +617,7 @@
 <a class="skip-link" href="#main-content"><span class="i18n-ko">본문 바로가기</span><span class="i18n-en">Skip to content</span></a>
 <div class="shell">
     <nav class="nav" id="docNav">
-        <div class="nav__brand"><span class="nav__logo"><img class="nav__logo-light" src="../assets/logo/NextSIM_horizontal_color_on-light.svg" alt="NextSIM" width="100" height="28"><img class="nav__logo-dark" src="../assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="100" height="28"></span><small><span class="i18n-ko">설치 가이드 · KAIST AIxMobility Lab</span><span class="i18n-en">Installation · KAIST AIxMobility Lab</span></small></div>
+        <div class="nav__brand"><span class="nav__logo"><img class="nav__logo-light" src="../assets/logo/NextSIM_horizontal_color_on-light.svg" alt="NextSIM" width="100" height="28"><img class="nav__logo-dark" src="../assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="100" height="28"></span><span class="nav__product"><span class="i18n-ko">설치</span><span class="i18n-en">Installation</span></span><small><span class="i18n-ko">사용자 가이드 · KAIST AIxMobility Lab</span><span class="i18n-en">User guide · KAIST AIxMobility Lab</span></small></div>
         <a class="site-home" href="../index.html"><span class="i18n-ko">← NextSIM 홈페이지</span><span class="i18n-en">← NextSIM website</span></a>
         <div class="lang-switch" role="group" aria-label="Language / 언어">
             <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
@@ -629,7 +629,7 @@
                 <a href="index.html"><span class="i18n-ko">1. 개요</span><span class="i18n-en">1. Overview</span></a>
                 <a href="installation.html" aria-current="page"><span class="i18n-ko">2. 설치</span><span class="i18n-en">2. Installation</span></a>
                 <a href="editor-guide.html"><span class="i18n-ko">3. 입력 편집 가이드</span><span class="i18n-en">3. Input editing guide</span></a>
-                <a href="visualizer-guide.html"><span class="i18n-ko">4. 실험·결과 가이드</span><span class="i18n-en">4. Experiments and results guide</span></a>
+                <a href="visualizer-guide.html"><span class="i18n-ko">4. 실행 가이드</span><span class="i18n-en">4. Run guide</span></a>
                 <a href="nextci/index.html"><span class="i18n-ko">5. NextCI 가이드</span><span class="i18n-en">5. NextCI guide</span></a>
                 <a href="assistant-guide.html"><span class="i18n-ko">6. Assistant 가이드</span><span class="i18n-en">6. Assistant guide</span></a>
             </div>
@@ -669,7 +669,7 @@
             <div class="warn i18n-en"><strong>The installer will be available in a later update.</strong> The Windows installer and the Linux · WSL package are not public yet and cannot be downloaded.</div>
             <div class="methodgrid">
                 <a class="methodcard" href="#windows" style="--tc: var(--ws-network)">
-                    <span class="methodcard__tag"><span class="i18n-ko">가장 쉬움</span><span class="i18n-en">Easiest</span></span>
+                    <span class="methodcard__tag"><span class="i18n-ko">공개 예정</span><span class="i18n-en">Coming later</span></span>
                     <h3><span class="i18n-ko">Windows 설치 파일</span><span class="i18n-en">Windows installer</span></h3>
                     <p class="i18n-ko">설치 마법사만 따라가면 됩니다. Python·WSL·Docker 모두 필요 없습니다.</p>
                     <p class="i18n-en">Click through the installer. No Python, WSL, or Docker needed.</p>
@@ -683,7 +683,7 @@
                     <span class="methodcard__need">Docker Desktop · Git · <span class="i18n-ko">저장소 권한</span><span class="i18n-en">repo access</span></span>
                 </a>
                 <a class="methodcard" href="#zip" style="--tc: var(--ws-station)">
-                    <span class="methodcard__tag"><span class="i18n-ko">컴파일 불필요</span><span class="i18n-en">No compiler</span></span>
+                    <span class="methodcard__tag"><span class="i18n-ko">공개 예정</span><span class="i18n-en">Coming later</span></span>
                     <h3><span class="i18n-ko">Linux · WSL 배포판</span><span class="i18n-en">Linux · WSL package</span></h3>
                     <p class="i18n-ko">미리 빌드된 실행 파일이 들어 있는 ZIP 파일입니다. 압축을 풀고 스크립트 하나만 실행하면 됩니다.</p>
                     <p class="i18n-en">A ZIP of prebuilt binaries. Unpack it and run one script.</p>
@@ -964,24 +964,24 @@ cmake --build build/captain/release -j</pre>
             </table></div>
             <div class="tablewrap i18n-en"><table>
                 <tr><th>URL</th><th>What it serves</th></tr>
-                <tr><td class="mono">http://localhost:8000/nextsim/</td><td>Network → Demand → Scenario → Experiment → Results</td></tr>
+                <tr><td class="mono">http://localhost:8000/nextsim/</td><td>Network → Demand → Scenario → Run</td></tr>
                 <tr><td class="mono">http://localhost:8000/docs/</td><td>This user guide, offline</td></tr>
                 <tr><td class="mono">http://localhost:8000/health</td><td>Server status as JSON</td></tr>
             </table></div>
             <ol class="steps i18n-ko">
                 <li>홈에서 작은 네트워크(예: <span class="mono">yuseong</span>)를 고르고 NextSIM을 엽니다.</li>
                 <li>왼쪽 <strong>네트워크 → 수요 → 시나리오</strong>에서 입력과 시간 범위를 살펴봅니다. 바꿀 내용은 각 편집기에서 저장합니다.</li>
-                <li>선택한 시나리오의 <strong>빠른 시뮬레이션</strong>을 엽니다. 실행 전 점검을 확인한 뒤 실행합니다. 여러 번 반복하거나 설정별로 비교하려면 <strong>실험</strong>에서 실험과 설정·시드를 구성합니다.</li>
-                <li>완료 후 <strong>결과</strong>에서 실행을 선택합니다. 재생 결과를 불러온 뒤 <kbd>Space</kbd>와 시간 슬라이더로 확인합니다.</li>
+                <li>왼쪽 <strong>실행</strong>을 누르면 <strong>빠른 단일 실행</strong> 창이 열립니다. 실행 전 점검을 확인한 뒤 실행합니다. 여러 시드로 반복하거나 조건별로 비교하려면 <strong>새 테스트</strong>에서 조건과 시드를 정합니다.</li>
+                <li>끝난 실행은 왼쪽 목록에 나타납니다. 실행을 고르면 재생이 열리고 <kbd>Space</kbd>와 시간 슬라이더로 확인합니다.</li>
             </ol>
             <ol class="steps i18n-en">
                 <li>Choose a small network such as <span class="mono">yuseong</span> on Home and open NextSIM.</li>
                 <li>Check inputs and time ranges through <strong>Network → Demand → Scenario</strong> in the left rail. Save changes in their respective editors.</li>
-                <li>Open the scenario’s <strong>Quick simulation</strong>, review the run check and start. For repeated or multi-setting tests, configure an experiment, settings and seeds in <strong>Experiment</strong>.</li>
-                <li>After completion, select the run in <strong>Results</strong>. Load playback, then use <kbd>Space</kbd> and the time slider.</li>
+                <li>Click <strong>Run</strong> on the left to open <strong>Quick simulation</strong>, review the run check and start. To repeat over several seeds or compare conditions, set them up under <strong>New test</strong>.</li>
+                <li>Finished runs appear in the list on the left. Select one to open replay, then use <kbd>Space</kbd> and the time slider.</li>
             </ol>
-            <div class="tip i18n-ko">이전 실행은 결과 목록에서 다시 엽니다. 보관하거나 내보내는 방법과 실행 상세는 <a href="visualizer-guide.html#flow-results">결과 가이드</a>를 참고하세요. 단계를 이동해도 진행 중인 실행은 취소되지 않습니다.</div>
-            <div class="tip i18n-en">Reopen previous runs from the results list. See the <a href="visualizer-guide.html#flow-results">results guide</a> for keeping, exporting and inspecting runs. Changing stages does not cancel a running job.</div>
+            <div class="tip i18n-ko">이전 실행은 실행 목록에서 다시 엽니다. 저장·내보내기와 실행 상세는 <a href="visualizer-guide.html#flow-run">실행 가이드</a>를 참고하세요. 단계를 이동해도 진행 중인 실행은 취소되지 않습니다.</div>
+            <div class="tip i18n-en">Reopen previous runs from the run list. See the <a href="visualizer-guide.html#flow-run">run guide</a> for saving, exporting and inspecting runs. Changing stages does not cancel a running job.</div>
 
             <div class="toolgrid">
                 <a class="toolcard" href="editor-guide.html" style="--tc: var(--ws-network)">
@@ -991,10 +991,10 @@ cmake --build build/captain/release -j</pre>
                     <span class="go"><span class="i18n-ko">입력 편집 →</span><span class="i18n-en">Input editing →</span></span>
                 </a>
                 <a class="toolcard" href="visualizer-guide.html" style="--tc: var(--ws-signal)">
-                    <h3><span class="i18n-ko">다음: 실험·결과 가이드</span><span class="i18n-en">Next: experiments and results guide</span></h3>
+                    <h3><span class="i18n-ko">다음: 실행 가이드</span><span class="i18n-en">Next: run guide</span></h3>
                     <p class="i18n-ko">재생 컨트롤, 혼잡 표시, BIMS, 객체 조회 등 결과를 읽는 방법.</p>
                     <p class="i18n-en">Playback, congestion display, BIMS, and inspecting what happened.</p>
-                    <span class="go"><span class="i18n-ko">실험·결과 →</span><span class="i18n-en">Experiments and results →</span></span>
+                    <span class="go"><span class="i18n-ko">실행 →</span><span class="i18n-en">Run →</span></span>
                 </a>
             </div>
         </section>
@@ -1115,7 +1115,7 @@ cmake --build build/captain/release -j</pre>
             NextSIM · KAIST AIxMobility Lab —
             <a href="index.html"><span class="i18n-ko">개요</span><span class="i18n-en">Overview</span></a> ·
             <a href="editor-guide.html"><span class="i18n-ko">입력 편집</span><span class="i18n-en">Input editing</span></a> ·
-            <a href="visualizer-guide.html"><span class="i18n-ko">실험·결과</span><span class="i18n-en">Experiments and results</span></a>
+            <a href="visualizer-guide.html"><span class="i18n-ko">실행</span><span class="i18n-en">Run</span></a>
         </footer>
     </main>
 </div>

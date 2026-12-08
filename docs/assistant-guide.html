@@ -493,7 +493,7 @@
 <a class="skip-link" href="#main-content"><span class="i18n-ko">본문 바로가기</span><span class="i18n-en">Skip to content</span></a>
 <div class="shell">
     <nav class="nav" id="docNav">
-        <div class="nav__brand"><span class="nav__logo"><img class="nav__logo-light" src="../assets/logo/NextSIM_horizontal_color_on-light.svg" alt="NextSIM" width="100" height="28"><img class="nav__logo-dark" src="../assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="100" height="28"></span><span class="nav__product">Assistant</span><small><span class="i18n-ko">사용자 가이드 · KAIST AIxMobility Lab</span><span class="i18n-en">User Guide · KAIST AIxMobility Lab</span></small></div>
+        <div class="nav__brand"><span class="nav__logo"><img class="nav__logo-light" src="../assets/logo/NextSIM_horizontal_color_on-light.svg" alt="NextSIM" width="100" height="28"><img class="nav__logo-dark" src="../assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="100" height="28"></span><span class="nav__product">Assistant</span><small><span class="i18n-ko">사용자 가이드 · KAIST AIxMobility Lab</span><span class="i18n-en">User guide · KAIST AIxMobility Lab</span></small></div>
         <a class="site-home" href="../index.html"><span class="i18n-ko">← NextSIM 홈페이지</span><span class="i18n-en">← NextSIM website</span></a>
         <div class="lang-switch" role="group" aria-label="Language / 언어">
             <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
@@ -505,7 +505,7 @@
                 <a href="index.html"><span class="i18n-ko">1. 개요</span><span class="i18n-en">1. Overview</span></a>
                 <a href="installation.html"><span class="i18n-ko">2. 설치</span><span class="i18n-en">2. Installation</span></a>
                 <a href="editor-guide.html"><span class="i18n-ko">3. 네트워크·수요·시나리오 가이드</span><span class="i18n-en">3. Network, demand and scenario guide</span></a>
-                <a href="visualizer-guide.html"><span class="i18n-ko">4. 실험·결과 가이드</span><span class="i18n-en">4. Experiment and results guide</span></a>
+                <a href="visualizer-guide.html"><span class="i18n-ko">4. 실행 가이드</span><span class="i18n-en">4. Run guide</span></a>
                 <a href="nextci/index.html"><span class="i18n-ko">5. NextCI 가이드</span><span class="i18n-en">5. NextCI guide</span></a>
                 <a href="assistant-guide.html" aria-current="page"><span class="i18n-ko">6. Assistant 가이드</span><span class="i18n-en">6. Assistant guide</span></a>
             </div>
@@ -537,9 +537,9 @@
         <div class="masthead">
             <h1><span class="i18n-ko">NextSIM 어시스턴트 가이드</span><span class="i18n-en">NextSIM Assistant Guide</span></h1>
             <p class="i18n-ko">홈·NextSIM 화면 오른쪽의 <strong>Assistant</strong> 패널에 말로 묻고 시킵니다.
-                숫자는 결과 DB와 입력 파일을 조회한 값만 씁니다.</p>
+                숫자는 결과 DB와 입력 파일을 조회한 값만 씁니다. 패널은 화면 오른쪽에 붙고 지도나 홈 화면은 그만큼 왼쪽으로 비켜납니다. 패널 왼쪽 가장자리를 끌면 너비가 바뀌고, 두 번 누르면 기본 너비로 돌아갑니다.</p>
             <p class="i18n-en">Ask the <strong>Assistant</strong> panel on the right of the home and NextSIM pages in plain words.
-                Every number comes from the result database or input files.</p>
+                Every number comes from the result database or input files. The panel docks on the right and the map or home page moves aside to make room. Drag its left edge to change the width; double-click the edge to reset it.</p>
             <ul class="i18n-ko">
                 <li><strong>분석</strong>: 막히는 곳 찾기, 시뮬레이션 실행·비교.</li>
                 <li><strong>실험</strong>: 시드를 바꿔 반복 실행하고 평균 구하기.</li>
@@ -547,12 +547,12 @@
             </ul>
             <ul class="i18n-en">
                 <li><strong>Analysis</strong>: find congestion, run and compare simulations.</li>
-                <li><strong>Experiments</strong>: repeat with different seeds and calculate means.</li>
+                <li><strong>Repeated runs</strong>: repeat with different seeds and calculate means.</li>
                 <li><strong>Editing</strong>: change links, signals and transit lines.</li>
             </ul>
             <div class="meta">
                 <span class="chip"><span class="i18n-ko">로컬 도움말 · AI 연결 선택</span><span class="i18n-en">Local help · optional AI connection</span></span>
-                <a class="chip" href="visualizer-guide.html#flow-results"><span class="i18n-ko">결과 가이드 →</span><span class="i18n-en">Results guide →</span></a>
+                <a class="chip" href="visualizer-guide.html#flow-run"><span class="i18n-ko">실행 가이드 →</span><span class="i18n-en">Run guide →</span></a>
             </div>
         </div>
 
@@ -591,10 +591,10 @@
                     <tr><td>Moving the screen</td><td>"Go to 08:15", "Show this intersection in 3D", "Save a picture of the map"</td></tr>
                 </tbody>
             </table></div>
-            <p class="i18n-ko">기본 작업 순서는 <strong>네트워크 → 수요 → 시나리오 → 실험 → 결과</strong>입니다. 실험 설정과 반복 시드, 실행 대기열은 <strong>실험</strong>, 저장된 실행을 선택해 비교하거나 재생하는 일은 <strong>결과</strong>에서 다룹니다. Assistant 실행 카드는 NextSIM 빠른 시뮬레이션용입니다. NextScenario 실험 설정을 만드는 화면과는 다릅니다.</p>
-            <p class="i18n-en">Follow <strong>Network → Demand → Scenario → Experiment → Results</strong>. Use <strong>Experiment</strong> for settings, repeated seeds and the run queue; use <strong>Results</strong> to select, compare and replay saved runs. Assistant run cards launch native NextSIM quick simulations, not NextScenario experiment settings.</p>
-            <p class="i18n-ko">AI 연결, 데이터 전송 동의, 실행 승인, 편집 승인, 파일 저장은 서로 별개입니다. 편집은 먼저 미리보기로 적용되며 <strong>Accept</strong>로 받아도 파일에 자동 저장되지 않습니다. 단일 실행은 대화의 첫 승인 이후 바로 시작할 수 있지만 배치를 실행할 때는 매번 승인을 요청합니다.</p>
-            <p class="i18n-en">AI connection, data consent, run approval, edit acceptance and file saving are separate decisions. Edits appear as previews first; <strong>Accept</strong> does not save them to disk. A single run can start automatically after the conversation’s first approval; every batch asks again.</p>
+            <p class="i18n-ko">기본 작업 순서는 <strong>네트워크 → 수요 → 시나리오 → 실행</strong>입니다. 빠른 단일 실행, NextScenario 테스트(조건 × 반복 시드), 끝난 실행의 재생·비교는 모두 <strong>실행</strong> 단계에서 다룹니다. Assistant 실행 카드는 빠른 단일 실행을 시작하며, NextScenario 테스트 설정과는 다릅니다.</p>
+            <p class="i18n-en">Follow <strong>Network → Demand → Scenario → Run</strong>. Quick simulations, NextScenario tests (conditions × repeat seeds) and the replay and comparison of finished runs all live in the <strong>Run</strong> step. Assistant run cards start quick simulations, not NextScenario test settings.</p>
+            <p class="i18n-ko">AI 연결, 데이터 전송 동의, 실행 승인, 편집 승인, 파일 저장은 서로 별개입니다. 편집은 먼저 지도와 편집기에 미리보기로 나타납니다. <strong>Accept</strong>나 <strong>Discard</strong>를 고르기 전에는 Save·Save all·<kbd>Ctrl</kbd>+<kbd>S</kbd>가 막히고, Accept로 받은 뒤에도 파일에는 직접 저장해야 합니다. 단일 실행은 대화의 첫 승인 이후 바로 시작할 수 있지만 배치를 실행할 때는 매번 승인을 요청합니다.</p>
+            <p class="i18n-en">AI connection, data consent, run approval, edit acceptance and file saving are separate decisions. Edits first appear as a preview on the map and in the editors. Save, Save all and <kbd>Ctrl</kbd>+<kbd>S</kbd> are blocked until you choose <strong>Accept</strong> or <strong>Discard</strong>, and an accepted edit is still saved to disk only when you save it. A single run can start automatically after the conversation’s first approval; every batch asks again.</p>
         </section>
 
         <!-- ================================================== 설정 -->
@@ -699,7 +699,7 @@
             <ol class="steps i18n-en">
                 <li>In an empty conversation, enter a task such as “signals” or “bus lane” in the local-help search. Topics appear only after searching.</li>
                 <li>Select a matching topic and question for a short answer, <strong>Show</strong> controls and a guide link. Exactly two suggested questions match the current workflow stage.</li>
-                <li>The workflow is <strong>Network → Demand → Scenario → Experiment → Results</strong>. Stops and lines belong to Network; vehicle and passenger OD and vehicle types belong to Demand.</li>
+                <li>The workflow is <strong>Network → Demand → Scenario → Run</strong>. Stops and lines belong to Network; vehicle and passenger OD and vehicle types belong to Demand.</li>
                 <li>Suggested questions on Home open the relevant guide. The screen’s <strong>EN / 한</strong> control and document language selection share the same preference.</li>
             </ol>
             <p class="i18n-ko">로컬 도움말은 외부 전송·API 과금 없이 쓸 수 있습니다. AI에 연결하지 않은 상태에서는 메시지 입력창이 표시되지 않습니다.</p>
@@ -766,12 +766,12 @@
             <p class="i18n-en">Ask "run again with seed 2 and compare" to open a <strong>run card</strong>.</p>
             <ol class="steps i18n-ko">
                 <li>대화의 첫 실행은 카드의 <strong>Run</strong>을 눌러 시작합니다. 같은 대화의 다음 실행부터는 바로 시작합니다.</li>
-                <li>실행 카드에서 진행률을 확인합니다. 빠른 시뮬레이션은 <strong>결과 → NextSIM</strong>에서도 볼 수 있습니다.</li>
+                <li>실행 카드에서 진행률을 확인합니다. 끝난 실행은 <strong>실행</strong> 단계의 왼쪽 목록에서도 볼 수 있습니다.</li>
                 <li>중단하려면 <strong>Stop run</strong>을 누릅니다.</li>
             </ol>
             <ol class="steps i18n-en">
                 <li>Press <strong>Run</strong> for the conversation's first run. Later runs in that conversation start immediately.</li>
-                <li>Follow progress on the run card. Native quick simulations are also available under <strong>Results → NextSIM</strong>.</li>
+                <li>Follow progress on the run card. Finished runs also appear in the list on the left of the <strong>Run</strong> step.</li>
                 <li>Press <strong>Stop run</strong> to stop it.</li>
             </ol>
             <ul class="i18n-ko">

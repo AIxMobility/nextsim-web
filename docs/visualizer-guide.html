@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<title>NextSIM Experiment &amp; Results Guide</title>
+<title>NextSIM Run Guide</title>
 <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
 <script>
     // Use the same language preference and English default as NextSimUI.
@@ -496,17 +496,17 @@
 <a class="skip-link" href="#main-content"><span class="i18n-ko">본문 바로가기</span><span class="i18n-en">Skip to content</span></a>
 <div class="shell">
     <nav class="nav" id="docNav" aria-label="Guide">
-        <div class="nav__brand">NextSIM<small><span class="i18n-ko">실험·결과 가이드</span><span class="i18n-en">Experiment &amp; Results Guide</span></small></div>
+        <div class="nav__brand"><span class="nav__logo"><img class="nav__logo-light" src="../assets/logo/NextSIM_horizontal_color_on-light.svg" alt="NextSIM" width="100" height="28"><img class="nav__logo-dark" src="../assets/logo/NextSIM_horizontal_color_on-dark.svg" alt="NextSIM" width="100" height="28"></span><span class="nav__product"><span class="i18n-ko">실행</span><span class="i18n-en">Run</span></span><small><span class="i18n-ko">사용자 가이드 · KAIST AIxMobility Lab</span><span class="i18n-en">User guide · KAIST AIxMobility Lab</span></small></div>
         <div class="lang-switch" role="group" aria-label="Language / 언어"><button type="button" data-lang="ko" aria-pressed="false">한국어</button><button type="button" data-lang="en" aria-pressed="true">English</button></div>
         <div class="nav__links">
-            <div class="nav__group doc-set"><a href="index.html"><span class="i18n-ko">개요</span><span class="i18n-en">Overview</span></a><a href="installation.html"><span class="i18n-ko">설치</span><span class="i18n-en">Installation</span></a><a href="editor-guide.html"><span class="i18n-ko">도로망·수요·시나리오</span><span class="i18n-en">Network, demand &amp; scenario</span></a><a href="visualizer-guide.html" aria-current="page"><span class="i18n-ko">실험·결과</span><span class="i18n-en">Experiment &amp; results</span></a><a href="assistant-guide.html">Assistant</a></div>
+            <div class="nav__group doc-set"><a href="index.html"><span class="i18n-ko">개요</span><span class="i18n-en">Overview</span></a><a href="installation.html"><span class="i18n-ko">설치</span><span class="i18n-en">Installation</span></a><a href="editor-guide.html"><span class="i18n-ko">도로망·수요·시나리오</span><span class="i18n-en">Network, demand &amp; scenario</span></a><a href="visualizer-guide.html" aria-current="page"><span class="i18n-ko">실행</span><span class="i18n-en">Run</span></a><a href="assistant-guide.html">Assistant</a></div>
             <div class="nav__group">
                 <a href="#overview"><span class="i18n-ko">작업 흐름</span><span class="i18n-en">Workflow</span></a>
-                <a href="#getting-started"><span class="i18n-ko">실험·설정·시드</span><span class="i18n-en">Experiments, settings &amp; seeds</span></a>
+                <a href="#getting-started"><span class="i18n-ko">테스트·조건·시드</span><span class="i18n-en">Tests, conditions and seeds</span></a>
                 <a href="#experiment-features">V2X · Guide · ToC</a>
                 <a href="#run-check"><span class="i18n-ko">점검·대기열</span><span class="i18n-en">Checks &amp; queue</span></a>
-                <a href="#scenario-results"><span class="i18n-ko">실험 결과·비교</span><span class="i18n-en">Experiment results &amp; comparison</span></a>
-                <a href="#native-results"><span class="i18n-ko">NextSIM 결과 이력</span><span class="i18n-en">NextSIM history</span></a>
+                <a href="#scenario-results"><span class="i18n-ko">테스트 결과·비교</span><span class="i18n-en">Test results and comparison</span></a>
+                <a href="#native-results"><span class="i18n-ko">빠른 실행·결과 이력</span><span class="i18n-en">Quick runs and result history</span></a>
                 <a href="#switch-to-edit"><span class="i18n-ko">입력과 결과 구분</span><span class="i18n-en">Inputs versus results</span></a>
                 <a href="#playback"><span class="i18n-ko">재생</span><span class="i18n-en">Playback</span></a>
                 <a href="#display">Display</a><a href="#bims">BIMS</a><a href="#basemap"><span class="i18n-ko">위성 배경</span><span class="i18n-en">Basemap</span></a>
@@ -518,17 +518,17 @@
     </nav>
     <main class="content" id="main-content" tabindex="-1">
         <div class="masthead">
-            <h1><span class="i18n-ko">실험과 결과</span><span class="i18n-en">Experiments and results</span></h1>
-            <p class="i18n-ko">NextScenario의 설정별 반복 실험과 NextSIM 일반 실행 결과를 구분해 사용합니다. 2026-12-01 화면 기준으로 입력 설정, 점검, 실행, 비교, 지도 재생을 안내합니다.</p>
-            <p class="i18n-en">Use NextScenario for repeated experiments by setting, and NextSIM native results for ordinary runs. This guide covers settings, checks, execution, comparison and map replay in the 2026-12-01 interface.</p>
+            <h1><span class="i18n-ko">실행</span><span class="i18n-en">Run</span></h1>
+            <p class="i18n-ko">실행 단계에서 빠른 단일 실행과 NextScenario 테스트를 돌리고, 끝난 결과를 재생·비교합니다. 2026-12-06 화면 기준으로 점검, 실행, 저장, 비교, 지도 재생을 안내합니다.</p>
+            <p class="i18n-en">In the Run step you start quick simulations and NextScenario tests, then replay and compare finished results. This guide covers checks, execution, saving, comparison and map replay in the 2026-12-06 interface.</p>
         </div>
         <section id="overview">
             <h2><span class="i18n-ko">작업 흐름과 화면</span><span class="i18n-en">Workflow and layout</span></h2>
-            <p><strong>Network → Demand → Scenario → Experiment → Results</strong></p>
-            <p class="i18n-ko"><code>/nextsim/</code> 왼쪽 단계에서 <strong>실험</strong> 또는 <strong>결과</strong>를 고릅니다. 입력 폴더는 상단 네트워크 버튼으로 선택합니다. 도로망·수요·시나리오 작성은 <a href="editor-guide.html">입력 가이드</a>를 참고하세요. <code>/scenariolab/</code>에서도 NextScenario를 직접 엽니다.</p>
-            <p class="i18n-en">Choose <strong>Experiment</strong> or <strong>Results</strong> in the left rail of <code>/nextsim/</code>. The header's network button selects the input folder. See the <a href="editor-guide.html">input guide</a> for network, demand and scenario editing. <code>/scenariolab/</code> also opens NextScenario directly.</p>
-            <p class="i18n-ko">왼쪽 트리는 <strong>실험 → 기본 설정·실험 설정 → 실행</strong> 계층이며 펼침 화살표로 설정과 과거 실행을 나눠 봅니다. 기능 창은 지도와 함께 사용하며 제목줄로 이동하고 모서리로 크기를 조절합니다. 창은 내용 크기를 따르되 직접 조절한 크기는 유지합니다. 상단 EN/한으로 언어를 바꾸고 Search·Assistant·도움말을 사용합니다.</p>
-            <p class="i18n-en">The tree follows <strong>experiment → default settings / experiment settings → runs</strong>. Expand branches to distinguish editable settings from recorded runs. Use feature windows beside the map, move them by the title bar and resize from a corner. They follow content size while retaining a manually chosen size. Use EN/한, Search, Assistant and Help in the header.</p>
+            <p><strong>Network → Demand → Scenario → Run</strong></p>
+            <p class="i18n-ko"><code>/nextsim/</code> 왼쪽 단계에서 <strong>실행</strong>을 고릅니다. 입력 폴더는 상단 네트워크 버튼으로 선택합니다. 도로망·수요·시나리오 작성은 <a href="editor-guide.html">입력 가이드</a>를 참고하세요. <code>/scenariolab/</code>에서도 NextScenario를 직접 엽니다.</p>
+            <p class="i18n-en">Choose <strong>Run</strong> in the left rail of <code>/nextsim/</code>. The header's network button selects the input folder. See the <a href="editor-guide.html">input guide</a> for network, demand and scenario editing. <code>/scenariolab/</code> also opens NextScenario directly.</p>
+            <p class="i18n-ko">왼쪽에는 <strong>새 실행</strong>·<strong>새 테스트</strong> 단추 아래로 <strong>저장 안 됨 · 저장됨 · 테스트 · 결과 이력</strong> 목록이 있습니다. 저장하지 않은 실행은 네트워크마다 최근 3개만 남으니 필요한 실행은 별표로 저장합니다. 기능 창은 지도와 함께 사용하며 제목줄로 이동하고 모서리로 크기를 조절합니다. 창은 내용 크기를 따르되 직접 조절한 크기는 유지합니다. 상단 EN/한으로 언어를 바꾸고 Search·Assistant·도움말을 사용합니다.</p>
+            <p class="i18n-en">The left rail has <strong>New run</strong> and <strong>New test</strong>, then the lists <strong>Not saved · Saved · Tests · Result history</strong>. Only the last 3 unsaved runs per network are kept; star the runs you need. Use feature windows beside the map, move them by the title bar and resize from a corner. They follow content size while retaining a manually chosen size. Use EN/한, Search, Assistant and Help in the header.</p>
             <h3 id="window-rules"><span class="i18n-ko">창 배치와 하단 독</span><span class="i18n-en">Window placement and bottom dock</span></h3>
             <ul class="i18n-ko">
                 <li>새 창은 내용 크기를 유지한 채 기존 창 제목줄이 완전히 가려지지 않는 계단식 위치를 찾을 뿐 다른 창은 밀지 않습니다. 제목줄 이동·크기 조절·내용 증가 중에는 창끼리 자유롭게 겹치되 작업 영역 밖으로는 나가지 않습니다.</li>
@@ -546,28 +546,26 @@
             </ul>
         </section>
         <section id="getting-started">
-            <h2><span class="i18n-ko">실험 → 설정 × 시드 → 실행</span><span class="i18n-en">Experiment → settings × seeds → runs</span></h2>
+            <h2><span class="i18n-ko">테스트 → 조건 × 시드 → 실행</span><span class="i18n-en">Test → conditions × seeds → runs</span></h2>
             <ol class="steps i18n-ko">
-                <li><strong>실험</strong>에서 저장된 테스트를 열거나 <strong>새 테스트</strong>를 만듭니다. 기본 설정에서는 이름·시작점·시나리오 시각·길이·워밍업·수요 배율·시드가 맞는지 봅니다.</li>
-                <li>시작점은 원본 시나리오의 현재 입력을 복사합니다. 저장한 뒤 원본을 바꿔도 실험 스냅샷이나 과거 실행은 자동 갱신되지 않습니다.</li>
-                <li>필요한 만큼 독립 설정을 추가하고 설정마다 V2X·Guide·ToC·돌발 상황을 고릅니다. 설정을 복사한 뒤 한쪽을 수정해도 다른 설정은 그대로입니다.</li>
-                <li>반복 시드에 <code>42, 43, 44</code> 같은 목록이나 개수를 지정하면 <strong>설정 수 × 시드 수</strong>가 총 실행 수가 됩니다. 기본 시드는 보정값이 아닌 시작값이며 편집할 수 있습니다.</li>
-                <li>기능 값을 편집하고 실행 점검을 읽은 뒤 명시적으로 저장하고 실행합니다. 결과가 있어도 설정을 열어 입력부터 볼 수 있습니다.</li>
+                <li>왼쪽 <strong>테스트</strong> 목록에서 저장된 테스트를 열거나 <strong>새 테스트</strong>를 누릅니다. 테스트 창은 <strong>1 기본 설정 · 2 기능 · 3 기능 설정 · 4 실행</strong>의 네 단계입니다. 기본 설정에서는 모든 조건이 함께 쓰는 이름·시작점·시나리오 시각·길이·워밍업·수요 배율·시드를 봅니다.</li>
+                <li>시작점은 원본 시나리오의 현재 입력을 복사합니다. 저장한 뒤 원본을 바꿔도 테스트에 저장된 입력이나 과거 실행은 바뀌지 않습니다.</li>
+                <li>필요한 만큼 조건을 추가하고 기능 단계에서 조건마다 V2X·Guide·ToC·돌발 상황을 고릅니다. 조건을 복사한 뒤 한쪽을 수정해도 다른 조건은 그대로입니다.</li>
+                <li>반복 시드에 <code>42, 43, 44</code> 같은 목록이나 개수를 지정하면 <strong>조건 수 × 시드 수</strong>가 총 실행 수가 됩니다. 기본 시드는 보정값이 아닌 시작값이며 편집할 수 있습니다.</li>
+                <li>기능 설정 단계에서 값을 편집하고, 실행 단계에서 실행 점검을 읽은 뒤 명시적으로 저장하고 실행합니다. 결과가 있어도 조건을 열어 입력부터 볼 수 있습니다.</li>
             </ol>
             <ol class="steps i18n-en">
-                <li>Open a saved test under <strong>Experiment</strong> or choose <strong>New test</strong>. Check its name, starting point, scenario clock, duration, warm-up, demand multiplier and seed.</li>
-                <li>A starting point copies the source scenario's current input. Later source edits do not refresh saved experiment snapshots or previous runs.</li>
-                <li>Add independent settings as needed; select V2X, Guide, ToC and incidents for each. Editing one copied setting does not update another.</li>
-                <li>Enter repeat seeds as a list such as <code>42, 43, 44</code> or a count. <strong>Settings × seeds</strong> gives the run count. The default seed is an editable starting value, not a calibration value.</li>
-                <li>Edit feature values, read the run check, then explicitly save and run. Settings remain inspectable even when results exist.</li>
+                <li>Open a saved test from the <strong>Tests</strong> list on the left, or click <strong>New test</strong>. A test has four steps: <strong>1 Basic settings · 2 Features · 3 Feature settings · 4 Run</strong>. Basic settings hold what every condition shares: name, starting point, scenario clock, duration, warm-up, demand multiplier and seed.</li>
+                <li>A starting point copies the source scenario's current input. Later source edits do not change the inputs saved in the test or earlier runs.</li>
+                <li>Add conditions as needed, and in Features select V2X, Guide, ToC and incidents for each. Editing one copied condition does not update another.</li>
+                <li>Enter repeat seeds as a list such as <code>42, 43, 44</code> or a count. <strong>Conditions × seeds</strong> gives the run count. The default seed is an editable starting value, not a calibration value.</li>
+                <li>Edit values in Feature settings, read the run check in Run, then explicitly save and run. Conditions stay open for inspection even when results exist.</li>
             </ol>
-            <p class="i18n-ko">단일/비교 모드를 먼저 고르는 선택기는 따로 없고 설정 수와 상관없이 같은 흐름을 쓰며 비교 대상은 결과에서 정합니다. 저장된 테스트 이름에 쓰인 과거 용어는 모드 선택을 뜻하지 않습니다.</p>
-            <p class="i18n-en">There is no up-front single/comparison mode selector. Any number of settings uses the same workflow; select comparisons in Results. Older wording in a saved test name is not a mode selection.</p>
             <h3><span class="i18n-ko">템플릿·값 목록·반복</span><span class="i18n-en">Templates, parameter sweeps and repeats</span></h3>
-            <p class="i18n-ko">템플릿은 시작 설정을 만듭니다. <strong>값 목록으로 설정 만들기</strong>에서는 기준 설정·한 파라미터·여러 값을 고른 뒤 생성할 이름을 살핍니다. 방금 만든 미실행 설정은 해당 도구에서 되돌릴 수 있습니다. 수용률·장착률은 %, 속도는 km/h, 거리는 m입니다. 템플릿·범위 스윕은 모델 RSU를 만들거나 옮기지 않습니다.</p>
-            <p class="i18n-en">Templates create starting settings. In <strong>Create settings from a value list</strong>, choose a reference, one parameter and several values, then review generated names. The tool can undo newly generated, unrun settings. Acceptance/penetration use %, speed km/h and distance m. Templates and range sweeps do not create or move network RSUs.</p>
-            <p class="i18n-ko">같은 조건·시드로는 난수 추출을 재현하고 여러 시드로는 변동성을 확인합니다. 반복 목록이 비면 설정 시드로 한 번 실행하고 그 시드도 비면 새 값을 뽑습니다. 같은 시드라도 수요 분할이 달라지면 동일 차량끼리 대응하지 않을 수 있습니다.</p>
-            <p class="i18n-en">A fixed seed reproduces random draws for the same conditions; several seeds show variability. An empty repeat list uses the setting seed once; if that is blank too, a new seed is drawn. Equal seeds do not imply matched vehicles when demand splitting changes.</p>
+            <p class="i18n-ko">템플릿은 시작 조건을 만듭니다. <strong>값 목록으로 조건 만들기</strong>에서는 기준 조건·한 파라미터·여러 값을 고른 뒤 생성할 이름을 살핍니다. 방금 만든 미실행 조건은 해당 도구에서 되돌릴 수 있습니다. 수용률·장착률은 %, 속도는 km/h, 거리는 m입니다. 템플릿·범위 스윕은 모델 RSU를 만들거나 옮기지 않습니다.</p>
+            <p class="i18n-en">Templates create starting conditions. In <strong>Create conditions from values</strong>, choose a base condition, one parameter and several values, then review the generated names. The tool can undo newly generated conditions that have not run. Acceptance/penetration use %, speed km/h and distance m. Templates and range sweeps do not create or move network RSUs.</p>
+            <p class="i18n-ko">같은 조건·시드로는 난수 추출을 재현하고 여러 시드로는 변동성을 확인합니다. 반복 목록이 비면 조건의 시드로 한 번 실행하고 그 시드도 비면 새 값을 뽑습니다. 같은 시드라도 수요 분할이 달라지면 동일 차량끼리 대응하지 않을 수 있습니다.</p>
+            <p class="i18n-en">A fixed seed reproduces random draws for the same conditions; several seeds show variability. An empty repeat list uses the condition seed once; if that is blank too, a new seed is drawn. Equal seeds do not imply matched vehicles when demand splitting changes.</p>
         </section>
         <section id="experiment-features">
             <h2><span class="i18n-ko">기능 설정</span><span class="i18n-en">Feature settings</span></h2>
@@ -575,18 +573,18 @@
             <p class="i18n-en">Spacing between groups of rule/incident selectors, add/delete actions and RSU display switches expands or contracts with the window width. Expanding a Guide response-time distribution reveals aligned label and input columns below its summary.</p>
             <h3>V2X</h3>
             <div class="tablewrap i18n-ko"><table><tr><th>항목</th><th>설정·주의</th></tr>
-                <tr><td>도로망 RSU</td><td>모델 노드·이름·기본 통신 범위를 확인하고 실험에서 활성 RSU를 고릅니다. 생성·이름·위치·기본 범위는 도로망 → 시설에서 편집합니다. 통신 범위 보기는 기본으로 꺼져 있으며 선택한 RSU 범위는 점선으로 표시됩니다.</td></tr>
-                <tr><td>OBU 수요 기본값</td><td>차종·OD 장착값과 출처는 읽기 전용입니다. 장착률·자동 응답 비율은 실험에서 덮어쓰는 값이며 비워 두면 원본을 유지하고 0을 넣으면 명시적인 0이 됩니다. ToC 적용 차종과 OBU 장착은 별개입니다.</td></tr>
+                <tr><td>도로망 RSU</td><td>모델 노드·이름·기본 통신 범위를 확인하고 테스트에서 활성 RSU를 고릅니다. 생성·이름·위치·기본 범위는 도로망 → 시설에서 편집합니다. 통신 범위 보기는 기본으로 꺼져 있으며 선택한 RSU 범위는 점선으로 표시됩니다.</td></tr>
+                <tr><td>OBU 수요 기본값</td><td>차종·OD 장착값과 출처는 읽기 전용입니다. 장착률·자동 응답 비율은 테스트에서 덮어쓰는 값이며 비워 두면 원본을 유지하고 0을 넣으면 명시적인 0이 됩니다. ToC 적용 차종과 OBU 장착은 별개입니다.</td></tr>
                 <tr><td>메시지</td><td>종류별로 사용·주기·지연·손실을 정하고 지연이 0.1 s의 배수가 아니면 적용값 경고를 읽습니다. 메시지 수신 자체가 모든 종류의 차량 반응을 뜻하지는 않습니다.</td></tr>
                 <tr><td>메시지 기록</td><td><strong>Record messages</strong>는 기본값이 꺼짐이며 끄면 전달 지표는 0이 아니라 <strong>기록 없음</strong>입니다. 기능 지원·이벤트·기록 여부는 각각 따로 봅니다.</td></tr>
-                <tr><td>저장된 실험 입력</td><td>현재 모델과 다른 RSU·범위·장착 차종 스냅샷은 구분해서 봅니다. 현재 모델로 초기화하면 확인을 거친 뒤 초안이 바뀌며 저장은 명시적으로 해야 합니다. 조회·언어 전환·모델 갱신을 해도 과거 실행은 그대로 남습니다.</td></tr>
+                <tr><td>테스트에 저장된 입력</td><td>현재 모델과 다른 RSU·범위·장착 차종 스냅샷은 구분해서 봅니다. 현재 모델로 초기화하면 확인을 거친 뒤 초안이 바뀌며 저장은 명시적으로 해야 합니다. 조회·언어 전환·모델 갱신을 해도 과거 실행은 그대로 남습니다.</td></tr>
             </table></div>
             <div class="tablewrap i18n-en"><table><tr><th>Item</th><th>Settings and limits</th></tr>
-                <tr><td>Network RSUs</td><td>Inspect model nodes, names and default ranges; choose active RSUs for the experiment. Edit assets under Network → Facilities. Range display starts off; selected RSU coverage uses a dashed outline.</td></tr>
-                <tr><td>OBU demand defaults</td><td>Vehicle-type/OD equipment values and sources are read-only. Penetration and automated-response percentages are experiment overrides: blank preserves source input; 0 is explicit zero. ToC applicability differs from OBU equipment.</td></tr>
+                <tr><td>Network RSUs</td><td>Inspect model nodes, names and default ranges; choose active RSUs for the test. Edit assets under Network → Facilities. Range display starts off; selected RSU coverage uses a dashed outline.</td></tr>
+                <tr><td>OBU demand defaults</td><td>Vehicle-type/OD equipment values and sources are read-only. Penetration and automated-response percentages are test overrides: blank preserves source input; 0 is explicit zero. ToC applicability differs from OBU equipment.</td></tr>
                 <tr><td>Messages</td><td>Set enabled types, interval, delay and loss per type. Delay not divisible by 0.1 s warns with the applied value. Message reception does not imply that every message type changes vehicle behaviour.</td></tr>
                 <tr><td>Recording</td><td><strong>Record messages</strong> is off by default. Delivery metrics then show <strong>Not recorded</strong>, not zero. Feature support, events and recording availability differ.</td></tr>
-                <tr><td>Saved experiment input</td><td>Distinguish frozen RSUs, ranges and equipped types from current assets. Reset to current model requires confirmation and explicit saving. Reading, language changes and network refresh never rewrite earlier runs.</td></tr>
+                <tr><td>Inputs saved in the test</td><td>Distinguish frozen RSUs, ranges and equipped types from current assets. Reset to current model requires confirmation and explicit saving. Reading, language changes and network refresh never rewrite earlier runs.</td></tr>
             </table></div>
             <h3>Guide</h3>
             <p class="i18n-ko">규칙을 고르고 <strong>동작 / 위치 / 시간 / 반응</strong> 탭을 봅니다. 동작은 속도·차로 변경, 강도는 권고·의무이며 속도는 km/h입니다. 반응은 <strong>사람 운전자 / 자동 운전자</strong> 탭에서 수용 확률·반응시간 등을 정합니다. Guide를 켜면 필요한 V2X도 켜집니다.</p>
@@ -611,8 +609,8 @@
             <h3><span class="i18n-ko">돌발 상황</span><span class="i18n-en">Incidents</span></h3>
             <p class="i18n-ko"><strong>위치 → 시간 → 효과</strong> 순서입니다. 지도에서 도로를 고르면 구간으로 확대되고 시작·끝 손잡이·진행 방향이 나타납니다. 시작 손잡이로는 구간을 옮기고 끝 손잡이·길이로는 시작을 유지한 채 크기를 바꿉니다. 위치·길이는 m, 시작·종료는 <code>HH:MM:SS</code>입니다. 통제 차로는 체크 목록에서 고르며 하나 이상 유지해야 합니다. <strong>기존 네트워크 돌발 상황 유지</strong>도 확인합니다. 드래그 한 번은 실행 취소 한 번에 해당하며 <kbd>Esc</kbd>로 취소합니다.</p>
             <p class="i18n-en">Use <strong>Location → Time → Effect</strong>. Picking a road zooms to the incident with start/end handles and direction markers. The start handle moves the section; the end handle/length resizes without moving the start. Position/length use m; start/end use <code>HH:MM:SS</code>. Pick affected lanes in the checklist, keeping at least one. Check <strong>Keep existing network incidents</strong>. One drag is one undo action; <kbd>Esc</kbd> cancels it.</p>
-            <p class="i18n-ko">기능 구간은 해당 기능·선택 규칙에서만 표시합니다. 시계로 편집해도 파일은 경과 초를 유지합니다. 원본 도로망 저장과 실험 설정 저장은 서로 다른 작업입니다.</p>
-            <p class="i18n-en">Feature sections appear for their feature/selected rule. Clock-based editing preserves elapsed seconds in files. Saving source network inputs differs from saving experiment settings.</p>
+            <p class="i18n-ko">기능 구간은 해당 기능·선택 규칙에서만 표시합니다. 시계로 편집해도 파일은 경과 초를 유지합니다. 원본 도로망 저장과 테스트 설정 저장은 서로 다른 작업입니다.</p>
+            <p class="i18n-en">Feature sections appear for their feature/selected rule. Clock-based editing preserves elapsed seconds in files. Saving source network inputs differs from saving test settings.</p>
         </section>
         <section id="run-check">
             <h2><span class="i18n-ko">실행 점검·대기열</span><span class="i18n-en">Run checks and queue</span></h2>
@@ -626,8 +624,8 @@
         </section>
         <section id="scenario-results">
             <h2><span class="i18n-ko">NextScenario 결과·비교</span><span class="i18n-en">NextScenario results and comparison</span></h2>
-            <p class="i18n-ko"><strong>결과</strong>에서 완료 실행을 고를 때는 설정 선택과 실행 선택을 구분하고 이름·시드·시각을 확인합니다. <strong>요약</strong>으로 시작하고 전체 지표·차트·이벤트·상세·지도 재생은 필요할 때 엽니다.</p>
-            <p class="i18n-en">Choose a completed run under <strong>Results</strong>. Distinguish setting selection from run selection and check name, seed and time. Start with <strong>Summary</strong>, then open all metrics, charts, events, detail and replay as needed.</p>
+            <p class="i18n-ko">왼쪽 <strong>테스트</strong> 목록에서 완료 실행을 고를 때는 설정 선택과 실행 선택을 구분하고 이름·시드·시각을 확인합니다. <strong>요약</strong>으로 시작하고 전체 지표·차트·이벤트·상세·지도 재생은 필요할 때 엽니다.</p>
+            <p class="i18n-en">Choose a completed run from the <strong>Tests</strong> list on the left. Distinguish setting selection from run selection and check name, seed and time. Start with <strong>Summary</strong>, then open all metrics, charts, events, detail and replay as needed.</p>
             <p class="i18n-ko">설정·실행 선택, 차트 제목·도로 선택, 재생 실행 선택은 그룹끼리 간격이 창 너비에 따라 늘거나 줄어들며 창이 좁으면 다음 행으로 이어집니다.</p>
             <p class="i18n-en">Spacing between groups of setting and run selectors, chart titles and road selectors, and the replay run selector expands or contracts with the window width; narrow windows wrap the groups onto the next row.</p>
             <div class="tablewrap i18n-ko"><table><tr><th>보기</th><th>사용 방법</th></tr>
@@ -652,8 +650,8 @@
             <p class="i18n-ko">설정 두 개 이상과 기준 설정을 고릅니다. 비교 축은 <strong>설정</strong>이며 반복 시드는 해당 설정 안에서만 집계하므로 서로 다른 설정을 같은 시드라는 이유로 합치지 않습니다. 기준은 첫 열에 놓이고 차이는 작은 보조 값으로 붙습니다. 요약에 나오는 <strong>공통 시드 평균</strong>, 상세에 나오는 <strong>전체 평균</strong>, 공통 시드끼리 짝지은 차이는 서로 다른 값입니다. 안내·툴팁에서 시드 쌍·빠진 시드·표본·신뢰구간을 확인합니다. 효과 추정에서 빼는 설정은 확인용 실행으로 명시한 것뿐이며 이름만 보고 제외하지는 않습니다.</p>
             <p class="i18n-en">Select at least two settings and a reference. The axis is <strong>setting</strong>; seeds aggregate only within their setting, never across different settings because seeds match. The reference is first, with small secondary differences. Distinguish Summary's <strong>Common-seed means</strong>, detailed <strong>Overall mean</strong> and shared-seed paired differences. Notes/tooltips show pairs, missing seeds, samples and confidence intervals. Only explicitly marked check-run settings are excluded from effect estimates, not particular names.</p>
             <h3><span class="i18n-ko">표 조작·내보내기·상세</span><span class="i18n-en">Tables, exports and detail</span></h3>
-            <div class="tablewrap i18n-ko"><table><tr><th>조작</th><th>방법</th></tr><tr><td>정렬·필터</td><td>열 머리글로 정렬하고 검색 필터로 지표·구간·실행을 찾아도 그룹 제목은 그대로 남습니다.</td></tr><tr><td>숨김·순서</td><td><strong>표시 열</strong>에서 열을 고르고 머리글을 끌어 순서를 바꿉니다.</td></tr><tr><td>행열 전환</td><td>전치하면 열 도구는 현재 지표 축을 따릅니다. 전치 전후 상태는 따로 유지하며 넓은 표는 표 안에서 가로 스크롤합니다.</td></tr><tr><td>내보내기</td><td>지표 CSV·비교 CSV·실험 기록·진단 다운로드는 목적에 맞게 고르고 화면 공통 시드 요약과 비교 CSV의 전체 평균 정의를 구분합니다.</td></tr><tr><td>실행 상세</td><td>시나리오·범위·시드·기능·입력 차이를 먼저 봅니다. 엔진·기술 식별 정보·원문은 필요할 때 펼치거나 복사하거나 다운로드합니다. 실행 상세는 실행 당시 기록이며 현재 초안을 반영하지 않습니다.</td></tr></table></div>
-            <div class="tablewrap i18n-en"><table><tr><th>Action</th><th>Method</th></tr><tr><td>Sort / filter</td><td>Use column headers and search filters for metrics, sections or runs. Group headings remain.</td></tr><tr><td>Hide / reorder</td><td>Choose <strong>Columns</strong>; drag headers to reorder.</td></tr><tr><td>Transpose</td><td>Column tools follow the current metric axis. Normal/transposed states persist separately. Scroll wide tables internally.</td></tr><tr><td>Export</td><td>Choose metric CSV, comparison CSV, experiment records or diagnostics. Distinguish the common-seed screen summary from overall means in comparison CSV.</td></tr><tr><td>Run detail</td><td>Read scenario, range, seed, features and input differences first. Expand/copy/download engine information, technical identity and original records as needed. These are recorded run facts, not today's draft.</td></tr></table></div>
+            <div class="tablewrap i18n-ko"><table><tr><th>조작</th><th>방법</th></tr><tr><td>정렬·필터</td><td>열 머리글로 정렬하고 검색 필터로 지표·구간·실행을 찾아도 그룹 제목은 그대로 남습니다.</td></tr><tr><td>숨김·순서</td><td><strong>표시 열</strong>에서 열을 고르고 머리글을 끌어 순서를 바꿉니다.</td></tr><tr><td>행열 전환</td><td>전치하면 열 도구는 현재 지표 축을 따릅니다. 전치 전후 상태는 따로 유지하며 넓은 표는 표 안에서 가로 스크롤합니다.</td></tr><tr><td>내보내기</td><td>지표 CSV·비교 CSV·테스트 기록·진단 다운로드는 목적에 맞게 고르고 화면 공통 시드 요약과 비교 CSV의 전체 평균 정의를 구분합니다.</td></tr><tr><td>실행 상세</td><td>시나리오·범위·시드·기능·입력 차이를 먼저 봅니다. 엔진·기술 식별 정보·원문은 필요할 때 펼치거나 복사하거나 다운로드합니다. 실행 상세는 실행 당시 기록이며 현재 초안을 반영하지 않습니다.</td></tr></table></div>
+            <div class="tablewrap i18n-en"><table><tr><th>Action</th><th>Method</th></tr><tr><td>Sort / filter</td><td>Use column headers and search filters for metrics, sections or runs. Group headings remain.</td></tr><tr><td>Hide / reorder</td><td>Choose <strong>Columns</strong>; drag headers to reorder.</td></tr><tr><td>Transpose</td><td>Column tools follow the current metric axis. Normal/transposed states persist separately. Scroll wide tables internally.</td></tr><tr><td>Export</td><td>Choose metric CSV, comparison CSV, test records or diagnostics. Distinguish the common-seed screen summary from overall means in comparison CSV.</td></tr><tr><td>Run detail</td><td>Read scenario, range, seed, features and input differences first. Expand/copy/download engine information, technical identity and original records as needed. These are recorded run facts, not today's draft.</td></tr></table></div>
             <h3><span class="i18n-ko">지도 재생·이벤트 로그</span><span class="i18n-en">Map replay and event log</span></h3>
             <p class="i18n-ko"><strong>교통 / V2X / Guide / ToC</strong> 보기 중 하나를 고릅니다. 교통은 중립색·속도, V2X는 장착 여부, Guide는 안내 상태, ToC는 자동화 모드입니다. 레이어·분류·시간 따라가기는 스위치로 켜고 끄며 경로는 <strong>경로</strong>를 켜야 표시됩니다. NextScenario는 신호 현시를 기록하지 않으므로 신호 재생도 없습니다.</p>
             <p class="i18n-en">Choose one <strong>Traffic / V2X / Guide / ToC</strong> view. Traffic shows neutral/speed colours, V2X equipment, Guide advice state and ToC automation mode. Layers, categories and time-follow use switches; enable <strong>Route</strong> to show paths. NextScenario does not record/replay signal phases.</p>
@@ -661,9 +659,9 @@
             <p class="i18n-en">Expand logs and filter by <strong>All events / Up to now / Selected vehicle</strong> and categories. The vehicle panel separates <strong>Now / Events</strong> and past/current/future facts. Manual scrolling suspends time-follow; <strong>Back to now</strong> restores it. Times use scenario clock, exact elapsed seconds appear in tooltips, and durations remain s. Displayed lane change 1 → 2 is stored as 0 → 1.</p>
         </section>
         <section id="native-results">
-            <h2><span class="i18n-ko">NextSIM 일반 실행·결과 이력</span><span class="i18n-en">NextSIM native execution and history</span></h2>
-            <p class="i18n-ko"><strong>실험 → 빠른 실행</strong>에서 원본 시나리오·시간·경로 생성·실행 중 재생을 확인합니다. 웹은 미리 빌드된 엔진을 씁니다. 일반 결과는 <strong>결과 → NextSIM 결과 이력</strong>의 <strong>이력 / 비교</strong> 탭에서 열며 실행 준비·입력 점검·진행 로그와 분리되어 있습니다.</p>
-            <p class="i18n-en">Under <strong>Experiment → Quick run</strong>, check source scenario, time, route generation and Play while running. The web uses a pre-built engine. Open ordinary results in <strong>Results → NextSIM result history</strong>, with <strong>Result history / Compare</strong> tabs separate from launch setup, input checks and logs.</p>
+            <h2><span class="i18n-ko">빠른 단일 실행·결과 이력</span><span class="i18n-en">Quick simulation and result history</span></h2>
+            <p class="i18n-ko"><strong>새 실행</strong>을 누르면 <strong>빠른 단일 실행</strong> 창이 열립니다. <strong>Setup</strong>에서 시나리오·시간·경로 생성·실행 중 재생을 확인합니다. 웹은 미리 빌드된 엔진을 씁니다. 지난 결과는 왼쪽 목록이나 <strong>결과 이력</strong>의 <strong>이력 / 비교</strong> 탭에서 엽니다.</p>
+            <p class="i18n-en"><strong>New run</strong> opens the <strong>Quick simulation</strong> window. Use <strong>Setup</strong> to check the source scenario, time, route generation and Play while running. The web uses a pre-built engine. Open earlier results from the list on the left or from <strong>Result history</strong>, with its <strong>History / Compare</strong> tabs.</p>
             <ol class="i18n-ko"><li>이력에서 실행을 고르고 고정 조작줄의 <strong>결과 불러오기</strong>로 재생합니다. 실패·중단된 실행은 사유를 확인하며 완료 결과처럼 불러오거나 보관하거나 비교할 수 없습니다.</li><li>선택한 실행에서 네트워크·시나리오·범위·시드·입력 차이를 살핍니다. 번호는 삭제·정리한 뒤에도 재사용하지 않습니다.</li><li>비교 탭에서 완료 실행을 체크하고 기준을 고른 뒤 값·차이·변화율·단위·분모를 봅니다. 이력·비교·요약에서도 정렬·필터·숨김·재배치·전치를 쓸 수 있습니다.</li><li>이력 문서를 열면 지도 재생·배속·슬라이더가 숨었다가 닫으면 복원되며 문서를 열기만 해서는 재생 상태·저장 결과가 바뀌지 않습니다.</li></ol>
             <ol class="i18n-en"><li>Select a run in History and use <strong>Load result</strong> in its fixed footer. Failed/cancelled runs show reasons and cannot be loaded, kept or compared as completed results.</li><li>Check network, scenario, range, seed and input differences. Numbers are never reused after deletion/pruning.</li><li>In Compare, check completed runs and choose a reference. Read value, difference, percentage change, unit and denominator. History/comparison/summary support sort, filter, hide, reorder and transpose.</li><li>The document hides map playback, speed and slider controls while open; closing restores them without changing playback state or saved results.</li></ol>
             <p class="i18n-ko"><strong>Select DB file</strong>은 서버 실행의 구간별 스트리밍과 달리 <code>.db / .sqlite / .sqlite3</code>를 최대 512 MB까지 전체 읽은 뒤 재생합니다. 실행 중 재생은 확정 데이터까지만 진행하며 새 기록을 기다리고 실행이 완료되면 같은 시점에서 최종 결과로 이어집니다.</p>
@@ -673,8 +671,8 @@
         </section>
         <section id="switch-to-edit">
             <h2><span class="i18n-ko">입력 수정과 기록된 결과</span><span class="i18n-en">Input edits and recorded results</span></h2>
-            <p class="i18n-ko">원본은 <strong>도로망 / 수요 / 시나리오</strong>에서 수정하고 저장합니다. 저장해도 완료 결과나 실험 스냅샷은 자동 갱신되지 않으므로 새 조건의 효과는 실험 입력을 확인해 새 실행으로 측정합니다. 결과의 네트워크·시나리오·입력 해시를 살피고 불일치 경고를 읽으세요. <strong>Load anyway</strong>는 불일치를 없애지 않으며 다음 실행 시나리오를 골라도 현재 결과의 신호·이벤트 기준은 그대로입니다.</p>
-            <p class="i18n-en">Edit/save source inputs under <strong>Network / Demand / Scenario</strong>. This does not refresh completed results or experiment snapshots. Review experiment inputs and create a new run to measure changed conditions. Check recorded network, scenario and fingerprints; read mismatch warnings. <strong>Load anyway</strong> does not remove a mismatch. Choosing the next run's scenario does not change the current result's signal/event context.</p>
+            <p class="i18n-ko">원본은 <strong>도로망 / 수요 / 시나리오</strong>에서 수정하고 저장합니다. 저장해도 완료 결과나 테스트에 저장된 입력은 바뀌지 않으므로 새 조건의 효과는 새 실행으로 측정합니다. 결과의 네트워크·시나리오·입력 해시를 살피고 불일치 경고를 읽으세요. <strong>Load anyway</strong>는 불일치를 없애지 않으며 다음 실행 시나리오를 골라도 현재 결과의 신호·이벤트 기준은 그대로입니다.</p>
+            <p class="i18n-en">Edit/save source inputs under <strong>Network / Demand / Scenario</strong>. This does not change completed results or the inputs saved in tests. Start a new run to measure the changed conditions. Check recorded network, scenario and fingerprints; read mismatch warnings. <strong>Load anyway</strong> does not remove a mismatch. Choosing the next run's scenario does not change the current result's signal/event context.</p>
         </section>
         <section id="playback">
             <h2><span class="ws-badge" style="--ws: var(--hue-play)">Playback</span> <span class="i18n-ko">재생 컨트롤</span><span class="i18n-en">Playback controls</span></h2>
@@ -756,7 +754,7 @@
                 <tr><td><strong>Real vehicle color</strong> (3D)</td><td>Color by 대신 일상적인 차 색으로 칠합니다.</td></tr>
                 <tr><td><strong>Detailed vehicle</strong> · <strong>버스 색 무늬</strong> (3D)</td><td>가까이서 보이는 자세한 차량 모델과 버스 색 무늬(두 가지 색 · 줄무늬 · 한 가지 색)입니다. 자세한 차량 모델은 재생이 느리면 끕니다.</td></tr>
                 <tr><td><strong>Scene</strong> (3D)</td>
-                    <td colspan="2"><strong>Background</strong>(None · Ground and trees · Natural colors, <kbd>E</kbd>), <strong>Detailed buildings</strong>(건물 창·벽 색·1층 상점, 건물이 있을 때), <strong>Street tree</strong>와 <strong>Trees in view</strong>(보도가 있는 네트워크), <strong>Sidewalk paving</strong>, <strong>Walking passenger</strong>(정류장·역 사이를 걷는 승객) 항목이 있습니다. <strong>Sun by time of day</strong> 항목은 재생 시각의 시나리오 시계로 해 높이·하늘·밝기를 바꾸고 해가 지면 가로등과 차량 전조등·미등을 켭니다. 밤에는 어둡습니다. <strong>Sun shadow</strong>(보는 곳 둘레의 건물·나무·차량 그림자) 항목은 GPU를 더 씁니다. <strong>Power saver (30 fps)</strong>도 있습니다. 가로등·보행 신호등과 차량 브레이크등·방향지시등은 늘 보입니다. 엔진에 보행 현시가 없으므로 보행 신호는 건너는 도로의 차량 신호로 정합니다. 브레이크등은 멈추거나 감속할 때, 방향지시등은 차로를 바꾸거나 회전하는 동안 켜집니다.</td></tr>
+                    <td colspan="2"><strong>Background</strong>(None · Ground and trees · Natural colors, <kbd>E</kbd>), <strong>Detailed buildings</strong>(건물 창·벽 색·1층 상점, 건물이 있을 때), <strong>Street tree</strong>와 <strong>Trees in view</strong>(보도가 있는 네트워크), <strong>Sidewalk paving</strong>, <strong>Walking passenger</strong>(정류장·역 사이를 걷는 승객) 항목이 있습니다. <strong>Sun by time of day</strong> 항목은 재생 시각의 시나리오 시계로 해 높이·하늘·밝기를 바꾸고 해가 지면 가로등과 차량 전조등·미등을 켭니다. 밤에는 어둡습니다. <strong>Sun shadow</strong>(화면에 보이는 땅 전체에 드리우는 건물·나무·차량 그림자, 먼 곳에서는 옅어집니다) 항목은 GPU를 더 씁니다. <strong>Power saver (30 fps)</strong>도 있습니다. 가로등·보행 신호등과 차량 브레이크등·방향지시등은 늘 보입니다. 엔진에 보행 현시가 없으므로 보행 신호는 건너는 도로의 차량 신호로 정합니다. 브레이크등은 멈추거나 감속할 때, 방향지시등은 차로를 바꾸거나 회전하는 동안 켜집니다.</td></tr>
                 <tr><td rowspan="9"><strong>Overlays</strong></td>
                     <td><strong>Congestion colors</strong></td>
                     <td>재생 시점의 밀도(속도 정보가 있으면 속도도 함께)를 기준으로 링크를 혼잡도 색으로 칠합니다(기본 켜짐). 데이터가 있는 링크만 칠하고 CI 범례를 함께 보여 줍니다.</td></tr>
@@ -808,7 +806,7 @@
                     <td colspan="2"><strong>Background</strong> (None · Ground and trees · Natural colors, <kbd>E</kbd>), <strong>Detailed buildings</strong> (windows, wall colours and shop fronts, when there are buildings),
                         <strong>Street tree</strong> and <strong>Trees in view</strong> (networks with sidewalks), <strong>Sidewalk paving</strong>, <strong>Walking passenger</strong> (passengers walking between stops and stations)
                         <strong>Sun by time of day</strong> (the sun height, sky and light follow the scenario clock at the playback time, and street lights and vehicle head and tail lamps come on after sunset; night is dark),
-                        <strong>Sun shadow</strong> (shadows of buildings, trees and vehicles around where you look; uses more GPU) and <strong>Power saver (30 fps)</strong>.
+                        <strong>Sun shadow</strong> (shadows of buildings, trees and vehicles across the visible ground, fading in the distance; uses more GPU) and <strong>Power saver (30 fps)</strong>.
                         Street lights, pedestrian signals and vehicle brake lights and turn signals are always shown. Pedestrian signals follow the vehicle signals of the road they cross
                         (the engine has no pedestrian phase); brake lights come on when a vehicle stops or slows down, turn signals while it changes lanes or turns.</td></tr>
                 <tr><td rowspan="9"><strong>Overlays</strong></td>
@@ -1223,13 +1221,13 @@
             <ul class="i18n-ko">
                 <li>링크나 노드를 클릭하면 <strong>Network information</strong> 플로팅 패널이 열리고 속성이 나옵니다.</li>
                 <li><strong>This result</strong>(결과가 열렸을 때 링크 속성 아래):<ul><li><strong>Vehicle</strong>: 링크를 끝까지 지난 차량 수. 미완주 차량이 있으면 들어온 수도 표시합니다.</li><li><strong>Mean speed</strong>: km/h</li><li><strong>Mean travel time</strong>: s</li><li><strong>Mean delay</strong>: 차량 한 대당 s</li></ul></li>
-                <li>이 값은 서버에 남아 있는 현재 실행 결과에서 계산하므로 방금 끝난 실행이나 <strong>Results › Current result › Load result</strong>로 연 결과에서만 보입니다.</li>
+                <li>이 값은 서버에 남아 있는 현재 실행 결과에서 계산하므로 방금 끝난 실행이나 <strong>Result history › Load result</strong>로 연 결과에서만 보입니다.</li>
                 <li>신호가 설치된 노드에서는 적용 중인 신호계획(주기·옵셋)이 함께 표시되고 <strong>🚦 View signal plan</strong> 버튼으로 현시 구성 다이어그램을 팝업으로 볼 수 있습니다.</li>
             </ul>
             <ul class="i18n-en">
                 <li>Clicking a link or node opens the floating <strong>Network information</strong> panel with its attributes.</li>
                 <li><strong>This result</strong> (below link attributes when a result is open):<ul><li><strong>Vehicle</strong>: vehicles that passed the whole link; also entrants if some did not finish</li><li><strong>Mean speed</strong>: km/h</li><li><strong>Mean travel time</strong>: s</li><li><strong>Mean delay</strong>: s per vehicle</li></ul></li>
-                <li>They come from the current run stored on the server, so they appear for a run that just finished or the result opened with <strong>Results › Current result › Load result</strong>.</li>
+                <li>They come from the current run stored on the server, so they appear for a run that just finished or the result opened with <strong>Result history › Load result</strong>.</li>
                 <li>Signalized nodes also show the plan in effect (cycle and offset), and the <strong>🚦 View signal plan</strong> button opens a phase diagram.</li>
             </ul>
 
@@ -1343,12 +1341,12 @@
         <section id="input-files">
             <h2><span class="i18n-ko">입력 파일 점검</span><span class="i18n-en">Viewing input files</span></h2>
             <ul class="i18n-ko">
-                <li>네트워크 창의 <strong>View input file</strong>로 현재 폴더 입력을 확인합니다. 실행 당시 입력은 <strong>실행 상세</strong>·실험 기록·진단 묶음에서 구분합니다.</li>
-                <li>수정할 때는 <a href="editor-guide.html">도로망·수요·시나리오 가이드</a>를 따릅니다. 새 실행 전에는 실험 스냅샷을 확인합니다.</li>
+                <li>네트워크 창의 <strong>View input file</strong>로 현재 폴더 입력을 확인합니다. 실행 당시 입력은 <strong>실행 상세</strong>·테스트 기록·진단 묶음에서 구분합니다.</li>
+                <li>수정할 때는 <a href="editor-guide.html">도로망·수요·시나리오 가이드</a>를 따릅니다. 새 테스트를 실행하기 전에는 테스트에 저장된 입력을 확인합니다.</li>
             </ul>
             <ul class="i18n-en">
-                <li><strong>View input file</strong> in the Network dialog describes the current folder. Use <strong>Run detail</strong>, experiment records or diagnostics for the inputs actually used by a run.</li>
-                <li>Follow the <a href="editor-guide.html">network, demand and scenario guide</a> to edit; inspect experiment snapshots before a new run.</li>
+                <li><strong>View input file</strong> in the Network dialog describes the current folder. Use <strong>Run detail</strong>, test records or diagnostics for the inputs actually used by a run.</li>
+                <li>Follow the <a href="editor-guide.html">network, demand and scenario guide</a> to edit; check the inputs saved in a test before running it again.</li>
             </ul>
         </section>
         <section id="other-tools">
@@ -1376,7 +1374,7 @@
             <ul class="i18n-en">
                 <li>Check that a result DB is loaded (status in the Simulation panel) and that the current time is
                     inside the scenario's range.</li>
-                <li>Reopen a completed run under Results → NextSIM result history if needed.</li>
+                <li>Reopen a completed run from the list on the left or from Result history if needed.</li>
                 <li>Check that <strong>Micro vehicle</strong> / <strong>Meso vehicle</strong> are still
                     enabled in the Display panel.</li>
                 <li>Large DBs load in chunks — the data for the time you just jumped to may still be loading.</li>
@@ -1428,12 +1426,12 @@
             <h3><span class="i18n-ko">네트워크·수요를 고치고 다시 실행하고 싶어요</span><span class="i18n-en">I want to change the network or demand and re-run</span></h3>
             <ol class="steps i18n-ko">
                 <li>도로망·수요·시나리오 단계에서 원본 입력을 수정하고 저장합니다.</li>
-                <li>실험 단계에서 저장된 스냅샷과 실행할 설정을 확인합니다.</li>
+                <li>테스트 설정에서 저장된 입력과 실행할 조건을 확인합니다.</li>
                 <li>실행 점검을 읽고 새 실행을 만듭니다.</li>
             </ol>
             <ol class="steps i18n-en">
                 <li>Edit/save source inputs under Network, Demand and Scenario.</li>
-                <li>Inspect the experiment's saved snapshot and target settings.</li>
+                <li>In the test setup, check the saved inputs and the conditions to run.</li>
                 <li>Read Run check and create a new run.</li>
             </ol>
             <p class="i18n-ko">편집 방법: <a href="editor-guide.html">입력 가이드</a>.</p>
@@ -1441,7 +1439,7 @@
         </section>
 
         <footer>
-            NextSIM Experiment &amp; Results Guide · KAIST AIxMobility Lab —
+            NextSIM Run guide · KAIST AIxMobility Lab —
             <span class="i18n-ko"><a href="editor-guide.html">도로망·수요·시나리오 가이드</a></span>
             <span class="i18n-en"><a href="editor-guide.html">Network, demand and scenario guide</a></span>
         </footer>
