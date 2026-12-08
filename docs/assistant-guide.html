@@ -723,6 +723,7 @@
                     <tr><td><code>/bottleneck</code></td><td>[시간대] [개수]</td><td>지체가 큰 링크 순위, 지도에 번호 핀</td></tr>
                     <tr><td><code>/why</code></td><td>[링크 또는 노드 id] [시간대]</td><td>막히는 원인 추정과 근거, 하류 대기 행렬이면 시작점까지</td></tr>
                     <tr><td><code>/compare</code></td><td>[실행 A] [실행 B]</td><td>두 실행 비교(기본: 이전 실행과 지금 결과)</td></tr>
+                    <tr><td><code>/law</code></td><td>[검색어]</td><td>교통 법령과 설계·평가 지침 조회. 예시 <code>/law 회전교차로 양보</code></td></tr>
                     <tr><td><code>/run</code></td><td>[시나리오] [seed]</td><td>화면의 네트워크를 실행한 뒤 KPI 카드</td></tr>
                     <tr><td><code>/batch</code></td><td>[실행 수] [시나리오 A] [시나리오 B]</td><td>seed 여러 개로 반복해 평균과 95% 구간</td></tr>
                     <tr><td><code>/closure</code></td><td>&lt;링크 id&gt; [차로] [시작 시각] [지속 분]</td><td>차로를 막았을 때의 영향: 지체, 대기 행렬 범위, 우회, 회복. 입력 파일은 그대로</td></tr>
@@ -738,6 +739,7 @@
                     <tr><td><code>/bottleneck</code></td><td>[time window] [count]</td><td>Links ranked by delay, pinned on the map</td></tr>
                     <tr><td><code>/why</code></td><td>[link or node id] [time window]</td><td>Likely cause of the congestion with its evidence, traced to where a downstream queue starts</td></tr>
                     <tr><td><code>/compare</code></td><td>[run A] [run B]</td><td>Compare two runs (default: the previous run and the current one)</td></tr>
+                    <tr><td><code>/law</code></td><td>[Korean keywords]</td><td>Look up Korean traffic rules and design or assessment guidance. Example <code>/law 회전교차로 양보</code></td></tr>
                     <tr><td><code>/run</code></td><td>[scenario] [seed]</td><td>Run the network on screen, then its KPI card</td></tr>
                     <tr><td><code>/batch</code></td><td>[runs] [scenario A] [scenario B]</td><td>Repeat with several seeds: mean and 95% interval</td></tr>
                     <tr><td><code>/closure</code></td><td>&lt;link id&gt; [lanes] [start time] [duration min]</td><td>Impact of closing lanes: delay, queue reach, detours and recovery. The input files stay unchanged</td></tr>
